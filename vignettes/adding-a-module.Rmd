@@ -1,0 +1,173 @@
+---
+title: "Adding a module to BEATOX"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Adding a module to BEATOX}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+BEATOX is built from independent modules: one module per biochemical
+endpoint (Proteins, Catalase activity, GST activity...), plus the
+Statistical models and Multivariate analyses modules. The sidebar, the tabs, the servers
+and the R script of the R code module are all generated from the list of
+modules returned by `beatox_modules()`. To process a new biomarker, you
+write a new module; the existing modules do not need to be changed.
+
+```{r}
+library(BEATOX)
+names(beatox_modules())
+```
+
+## What a module is
+
+A module is created with `beatox_module()`:
+
+| Argument | Content |
+|---|---|
+| `id` | Unique identifier (letters, digits, `_`), e.g., `"cs"`. |
+| `label` | Label of the sidebar, e.g., `"Citrate synthase activity"`. |
+| `ui` | `function(example)` returning the content of the tab. |
+| `server` | `function(input, output, session, context)`: server logic. |
+| `rcode` | Optional `function(state, example, states)` returning the R code of the module. |
+| `icon` | Font Awesome icon of the sidebar (default `"vial"`). |
+
+The `context` given to the server is shared by all the modules:
+
+* `context$example`: `TRUE` when the application runs with the example data;
+* `context$proteins()`: protein concentrations calculated in the Proteins
+  module (`NULL` until they are calculated), to normalize an activity;
+* `context$log`: analysis log used by the R code module;
+* `context$results`: values returned by the servers of the previous modules
+  (e.g., `context$results$stats` for the results of the Statistical models).
+
+## A first module
+
+```{r}
+hello <- beatox_module(
+  id = "hello",
+  label = "Hello",
+  ui = function(example) {
+    shiny::tagList(
+      shiny::h1("Hello"),
+      shiny::numericInput("hello_n", "A number", 2),
+      shiny::textOutput("hello_text")
+    )
+  },
+  server = function(input, output, session, context) {
+    output$hello_text <- shiny::renderText(paste("Twice the number:", 2 * input$hello_n))
+  }
+)
+hello
+
+mods <- add_beatox_module(beatox_modules(), hello, after = "looh")
+names(mods)
+```
+
+```{r, eval = FALSE}
+run_app(modules = mods)
+```
+
+`run_app(modules = ...)` also removes or reorders modules, e.g.,
+`run_app(modules = beatox_modules()[c("proteins", "catalase")])`.
+
+## A complete assay module
+
+For a real assay, follow the structure of the modules of the package (the
+Catalase activity module, files `R/fct_catalase.R`, `R/ui_catalase.R` and
+`R/server_catalase.R`, is a good starting point):
+
+1. **Calculation functions** (`R/fct_<assay>.R`): import of the reader or
+   spectrophotometer exports, regression, blank correction, activity. They
+   do not use Shiny, so that they can be tested and called from a script.
+2. **User interface** (`R/ui_<assay>.R`): one tab per step, named
+   `01. ...`, `02. ...` (layout or data import, calculation, specific
+   activity, export). Write the formulas with `calc_step()` and the
+   parameters with `param_table()`, as in the other modules.
+3. **Server** (`R/server_<assay>.R`): write it as a Shiny module
+   (`shiny::moduleServer()`), and create the identifiers of the user
+   interface with `shiny::NS("<id>")`, so that they cannot clash with those
+   of the other modules.
+4. **Specific activity**: use `protein_source_ui()` and
+   `protein_source_server(input, output, "", context$proteins)`; the user
+   then chooses between a protein file and the Proteins module of the
+   session.
+5. **Kinetic assays**: use the common regression framework of the
+   package (`R/utils_kinetics.R`): a fixed regression window per assay
+   (default: the reading of the protocol) with `kinetic_window_fit()`,
+   the optional automatic selection of the most linear part of the window,
+   the R² alert `kinetic_r2_ok()` (not applied to the Blank), the block of
+   parameters `regression_parameters_ui()` and the "Data visualization"
+   block `kinetic_view_ui()` / `kinetic_view_server()`.
+6. **Export**: an Excel workbook with every intermediate table and an
+   "Analysis Parameters" sheet.
+7. **Reproducibility** (optional but recommended): a pipeline function
+   (`beatox_<assay>()` in `R/pipelines.R`) that runs the whole calculation,
+   a `context$log$register(id, function() list(...))` call in the server
+   that returns the parameters of the current results (or `NULL` while the
+   module has not been calculated), and an `rcode` function that writes
+   the call of the pipeline with these parameters. Write the section titles
+   as `"# {N}. Title ----"`: they are numbered automatically and appear in
+   the outline of RStudio.
+8. **Registration**: add the module to the list of `beatox_modules()` in
+   `R/modules.R`, at its place in the sidebar, and add the new files to the
+   `Collate` field of `DESCRIPTION`.
+9. **References**: add the method to the `REFERENCES` table
+   (`R/references.R`); it then appears in the Bibliography module and can
+   be cited with `ref_link()`.
+10. **Example data and tests**: add simulated files to `inst/extdata`
+   (ideally generated by a script kept in `data-raw/`, which is excluded
+   from the package build), and tests to `tests/testthat`
+   that check that known simulated values are recovered.
+
+A skeleton of an assay module:
+
+```{r, eval = FALSE}
+cs_module <- beatox_module(
+  id = "cs",
+  label = "Citrate synthase activity",
+  ui = function(example) {
+    ns <- shiny::NS("cs")
+    shiny::tagList(
+      shiny::h1("Citrate synthase activity"),
+      bs4Dash::tabsetPanel(
+        shiny::tabPanel("01. Data Import", shiny::fileInput(ns("file"), "Plate reader export")),
+        shiny::tabPanel("02. Enzyme Activity", shiny::actionButton(ns("calculate"), "Calculate")),
+        shiny::tabPanel("03. Specific Activity", protein_source_ui(ns(""))),
+        shiny::tabPanel("04. Export", shiny::downloadButton(ns("download"), "Download"))
+      )
+    )
+  },
+  server = function(input, output, session, context) {
+    shiny::moduleServer("cs", function(input, output, session) {
+      proteins <- protein_source_server(input, output, "", context$proteins)
+      results <- shiny::reactiveVal(NULL)
+      # ... calculations ...
+      context$log$register("cs", function() {
+        if (is.null(results())) return(NULL)
+        list(file = input$file$name)
+      })
+      results
+    })
+  },
+  rcode = function(state, example, states) {
+    paste0("\n\n# {N}. Citrate synthase activity ----\n",
+           "cs <- my_cs_pipeline(\"", state$file, "\")\n")
+  }
+)
+```
+
+(`protein_source_ui()` and `protein_source_server()` are internal
+functions: inside the package they are available directly; from a script,
+use `BEATOX:::protein_source_ui()`.)
+
+## Contributing a module
+
+Modules that may be useful to other laboratories are welcome in the
+package: open an issue or a pull request on the GitHub repository, with the
+protocol of the assay (formulas and default parameters), an example
+dataset and tests.

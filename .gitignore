@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+BEATOX_*.tar.gz
+docs/
+Rplots.pdf
+.DS_Store
+inst/doc

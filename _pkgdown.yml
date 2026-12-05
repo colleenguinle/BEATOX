@@ -1,0 +1,44 @@
+url: https://colleenguinle.github.io/BEATOX/
+template:
+  bootstrap: 5
+
+reference:
+  - title: Application
+    contents:
+      - run_app
+      - beatox_example
+      - beatox_example_file
+      - beatox_template_file
+  - title: Assay modules
+    contents:
+      - beatox_proteins
+      - beatox_catalase
+      - beatox_sod
+      - beatox_gst
+      - beatox_ache
+      - beatox_looh
+      - beatox_plate
+  - title: Statistical and multivariate analyses
+    contents:
+      - beatox_univariate
+      - beatox_stats
+      - beatox_multivariate
+      - beatox_ibrt
+      - ibrt_calculate
+  - title: Extending the application
+    contents:
+      - beatox_module
+      - beatox_modules
+      - add_beatox_module
+  - title: Other
+    contents:
+      - BEATOX-package
+
+articles:
+  - title: Articles
+    navbar: ~
+    contents:
+      - getting-started
+      - statistical-strategy
+      - modules-and-formats
+      - adding-a-module

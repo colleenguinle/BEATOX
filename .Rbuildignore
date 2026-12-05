@@ -1,0 +1,12 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^LICENSE\.md$
+^CITATION\.cff$
+^CONTRIBUTING\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^paper$
+^data-raw$
+^codecov\.yml$

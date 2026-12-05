@@ -1,0 +1,163 @@
+---
+title: "Getting started with BEATOX"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with BEATOX}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+BEATOX processes the raw data of the biochemical assays used in
+ecotoxicology, from the export of the plate reader (or spectrophotometer) to
+the comparison of the experimental conditions and an integrated index
+(IBR-T). This tutorial follows the example dataset of the package through
+the application, then shows the same analysis in an R script.
+
+## 1. Installation and start
+
+```{r, eval = FALSE}
+# from GitHub
+remotes::install_github("colleenguinle/BEATOX")
+# or from a package file (offline computer)
+install.packages("BEATOX_1.0.0.tar.gz", repos = NULL)
+
+library(BEATOX)
+run_app()          # your own data
+beatox_example()   # the example dataset already loaded in every module
+```
+
+Restart R after installing a new version, so that the new version is used.
+
+## 2. The example dataset
+
+The example simulates a 28-day exposure of blue mussels (*Mytilus edulis*)
+to trifluoroacetic acid (TFA): a Control, Low TFA (1 µg/L) and High TFA
+(100 µg/L), three tanks of eight mussels per condition. The data were
+simulated from realistic values and variability; a few anomalies were added
+on purpose (an air bubble in a well, a well without extract, a cuvette mixed
+too late, a sample measured with two volumes, an abnormally high value),
+described in the file `README_example_data.txt`:
+
+```{r}
+library(BEATOX)
+head(beatox_example_file())
+```
+
+![Home page of the application in example mode.](figures/home.png){width=100%}
+
+## 3. A plate module: Proteins
+
+Every plate module (Proteins, SOD, GST, AChE, LOOH) follows the same tabs:
+
+1. **Plate Layout**: the names of the wells are typed or pasted on 96-well
+   plates (`Blank`, standards `Std<concentration>`, samples), painted with
+   the brush (choose a name, then click or drag over the wells), with the
+   dilution factor (and volume) of each sample. This step can be skipped when the data files
+   contain the plate layout: sheet `Layout definitions` of the Varioskan
+   exports (filled in the software, or edited in Excel after the
+   measurement), or a sheet named `Layout` for other plate readers.
+2. **Data Import**: the export of the plate reader (.csv, .txt, .xlsx or
+   .xls). The exports of the Thermo Scientific Varioskan LUX are read directly; for other
+   readers, use the generic formats of the Home page
+   (`beatox_template_file()`).
+3. **Calibration curve or kinetic regressions**, with blank corrections,
+   an R² alert and, for the kinetics, a plot of each well with the points
+   used in the regression.
+4. **Results per technical replicate**, optional removal of a well (with an
+   undo history), and means per sample.
+5. **Normalization to the proteins** (specific activity), from the
+   Proteins module of the session or from a protein file.
+6. **Export** of an Excel workbook with every intermediate table and the
+   parameters used (those that differ from the default values are flagged).
+
+![Calibration curve of the Proteins module.](figures/proteins_calibration.png){width=100%}
+
+## 4. The CAT activity module
+
+Catalase is measured in spectrophotometer cuvettes, one sample at a time:
+the data are one kinetic file per measurement, or one file with all the
+measurements. A measurement table gives the SampleID (`Blank` for the
+blank), the volume of extract and the dilution factor of each measurement.
+The absorbance at the start of the kinetic should be between 0.8 and 1.0;
+the measurements outside this range are flagged.
+
+![Regression of each measurement in the Catalase module.](figures/catalase_kinetic.png){width=100%}
+
+## 5. Comparison of groups: Univariate tests and Statistical models
+
+The data table has one row per individual, with the columns `Sample`,
+`Group` (or `Groupe`, `Condition` or `Site`), `Tank` (optional) and one column per variable
+(any numeric data). Two modules compare the groups for each variable:
+
+* **Univariate tests**: the conventional approach. The test is chosen from
+  the normality of the residuals (Shapiro-Wilk) and the homogeneity of the
+  variances (Levene): t-test, ANOVA or Welch ANOVA when the residuals are
+  normal, Wilcoxon-Mann-Whitney or Kruskal-Wallis test otherwise, followed
+  by Tukey, Dunnett, Games-Howell or Dunn tests.
+* **Statistical models**: one generalized linear (mixed) model per variable
+  (tank as random effect, Gamma distribution by default), with effect sizes
+  and a test of the inter-individual variability.
+
+The tab "00. Statistical strategy" of each module and the vignette
+`vignette("statistical-strategy")` explain every choice.
+
+![Comparison of the groups: mean estimated by the model, 95 % CI and individual values.](figures/stats_comparison.png){width=100%}
+
+## 6. Multivariate analyses
+
+The Multivariate analyses module explores several variables measured on
+the same individuals: principal component analysis, correlation matrix and
+heatmap with hierarchical clustering, PERMANOVA with PERMDISP. It also
+integrates the variables into one index per group: the IBR-T index
+(Catteau et al., 2023), which integrates the variables that differ
+significantly from a reference group, or the original IBR (Beliaeff and
+Burgeot, 2002) when there is no reference group.
+
+![Star plot of the IBR-T index (Multivariate analyses module).](figures/ibrt.png){width=100%}
+
+## 7. The R code of the analysis
+
+The **R code** module writes the R script that reproduces the analysis done
+in the application: files, plate layouts, sample tables, parameters, wells
+and values removed. Keep it with your data: it documents every step.
+
+![R script generated by the R code module.](figures/rcode.png){width=100%}
+
+## 8. The same analysis in an R script
+
+Each module has an analysis function. For example, the catalase activity
+and the statistical analysis of the example:
+
+```{r}
+cat_res <- beatox_catalase(
+  combined_file = beatox_example_file("Catalase_kinetics_all_samples.xlsx"),
+  removed_measurements = "T5-I2"
+)
+head(cat_res$means)
+```
+
+```{r, eval = FALSE}
+stats <- beatox_stats(beatox_example_file("Statistics_example.csv"), reference = "Control")
+stats$summary
+ibrt <- beatox_ibrt(stats)
+ibrt$ibrt
+```
+
+The other functions are `beatox_proteins()`, `beatox_sod()`,
+`beatox_gst()`, `beatox_ache()` and `beatox_looh()`, with `beatox_plate()`
+to write plate layouts.
+
+## 9. Preparing your own data
+
+* Name the blank wells or measurements `Blank` (`Blank1` and `Blank2` for
+  SOD) and use the same SampleIDs in every module, so that the protein
+  concentrations are matched automatically.
+* Technical replicates share the same SampleID (and, for the catalase, the
+  same volume of extract and dilution factor).
+* Decide the parameters of the analysis (regression windows, thresholds,
+  volumes) and the criteria for removing a value before looking at the
+  results, and apply them to all the samples.

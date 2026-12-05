@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use BEATOX, please cite it as below."
+type: software
+title: "BEATOX: Biochemical Endpoint Analysis Toolkit for Ecotoxicology"
+version: 1.0.0
+license: GPL-3.0-or-later
+authors:
+  - family-names: Guinle
+    given-names: Colleen
+    orcid: "https://orcid.org/0009-0004-5287-6087"
+    affiliation: "ISOMer laboratory, Nantes Université, France"
+repository-code: "https://github.com/colleenguinle/BEATOX"
+keywords:
+  - ecotoxicology
+  - biomarkers
+  - microplate reader
+  - enzyme activity
+  - R
+  - Shiny
+  - reproducibility

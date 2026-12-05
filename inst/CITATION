@@ -1,0 +1,13 @@
+bibentry(
+  bibtype = "Manual",
+  title = "{BEATOX}: Biochemical Endpoint Analysis Toolkit for Ecotoxicology",
+  author = person("Colleen", "Guinle", comment = c(ORCID = "0009-0004-5287-6087")),
+  year = "2026",
+  note = "R package version 1.0.0",
+  url = "https://github.com/colleenguinle/BEATOX",
+  textVersion = paste(
+    "Guinle C (2026). BEATOX: Biochemical Endpoint Analysis Toolkit",
+    "for Ecotoxicology. R package version 1.0.0.",
+    "https://github.com/colleenguinle/BEATOX"
+  )
+)

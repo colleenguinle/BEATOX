@@ -1,0 +1,60 @@
+Package: BEATOX
+Type: Package
+Title: Biochemical Endpoint Analysis Toolkit for Ecotoxicology
+Version: 1.0.0
+Authors@R: c(
+    person("Colleen", "Guinle", email = "364498661+colleenguinle@users.noreply.github.com",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0009-0004-5287-6087",
+                       affiliation = "ISOMer laboratory, Nantes Université, France")),
+    person("Nantes Université", role = "cph"))
+Description: Simplifies and automates the analysis of biochemical assays
+    commonly used in ecotoxicology (quantification of proteins and lipid
+    hydroperoxides; activities of catalase, superoxide dismutase,
+    glutathione S-transferase and acetylcholinesterase), from the raw
+    exports of 96-well microplate readers or spectrophotometers to the
+    statistical comparison of experimental groups. Provides an interactive
+    'Shiny' application and the underlying calculation functions, which
+    can also be used in R scripts. Plate modules handle plate layouts,
+    end-point or kinetic readings, calibration curves, blank corrections,
+    quality control of technical replicates, normalization to protein
+    concentrations and traceable Excel exports. Statistical modules compare
+    groups with conventional univariate tests (assumption tests, global
+    tests and post hoc comparisons) or with generalized linear (mixed)
+    models fitted with 'glmmTMB' (Brooks et al., 2017)
+    <doi:10.32614/RJ-2017-066>, with effect sizes and analysis of
+    inter-individual variability. A multivariate module provides principal
+    component analysis, correlation matrices, heatmaps with clustering,
+    PERMANOVA (Anderson, 2001) <doi:10.1111/j.1442-9993.2001.01070.pp.x>
+    and integrated biomarker response indices, including IBR-T (Catteau et
+    al., 2023) <doi:10.1016/j.jenvman.2023.118049>. A traceability module
+    writes the R script that reproduces the analysis done in the
+    application. The application works offline once installed.
+License: GPL (>= 3)
+URL: https://github.com/colleenguinle/BEATOX, https://colleenguinle.github.io/BEATOX/
+BugReports: https://github.com/colleenguinle/BEATOX/issues
+Depends: R (>= 4.1.0)
+Imports: bs4Dash (>= 2.3.0), DT, dplyr (>= 1.1.0), fmsb, fresh,
+        ggplot2 (>= 3.4.0), glmmTMB, grDevices, graphics, grid, htmltools,
+        htmlwidgets, ggdendro, multcomp, openxlsx, patchwork, qpdf,
+        readxl, rhandsontable, rlang, shiny (>= 1.7.0), shinyWidgets,
+        stats, stringr, tidyr, tools, utils, zip
+Suggests: knitr, ragg, rmarkdown, testthat (>= 3.0.0), withr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
+Collate: 'utils_shared.R' 'utils_ggplot.R' 'utils_kinetics.R' 'references.R'
+        'utils_plates.R' 'utils_layout_tools.R' 'example_mode.R' 'fct_proteins.R'
+        'utils_enzymes.R' 'fct_ache.R' 'fct_gst.R' 'fct_catalase.R'
+        'fct_sod.R' 'fct_looh.R' 'fct_stats.R' 'fct_univariate.R'
+        'utils_graph_style.R' 'utils_group_graph.R' 'utils_figure_composer.R' 'fct_ibrt.R' 'fct_multivariate.R'
+        'pipelines.R' 'rcode.R' 'app_assets.R' 'ui_proteins.R'
+        'ui_catalase.R' 'ui_ache.R' 'ui_gst.R' 'ui_sod.R' 'ui_looh.R'
+        'ui_univariate.R' 'ui_stats.R' 'ui_multivariate.R' 'app_ui.R' 'server_proteins.R'
+        'server_catalase.R' 'server_ache.R' 'server_gst.R'
+        'server_sod.R' 'server_looh.R' 'server_univariate.R' 'server_stats.R' 'server_multivariate.R' 'app_server.R'
+        'modules.R' 'run_app.R' 'BEATOX-package.R' 'globals.R'
+NeedsCompilation: no
