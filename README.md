@@ -95,8 +95,7 @@ citation("BEATOX")
 
 Developed by Colleen Guinle (ORCID
 [0009-0004-5287-6087](https://orcid.org/0009-0004-5287-6087)), ISOMer
-laboratory, Nantes Université, France. License GPL (≥ 3), copyright Nantes
-Université.
+laboratory, Nantes Université, France. License GPL (≥ 3).
 
 Questions, bug reports and suggestions: open an
 [issue](https://github.com/colleenguinle/BEATOX/issues) (a free GitHub

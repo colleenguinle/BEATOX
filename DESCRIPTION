@@ -6,8 +6,7 @@ Authors@R: c(
     person("Colleen", "Guinle", email = "364498661+colleenguinle@users.noreply.github.com",
            role = c("aut", "cre"),
            comment = c(ORCID = "0009-0004-5287-6087",
-                       affiliation = "ISOMer laboratory, Nantes Université, France")),
-    person("Nantes Université", role = "cph"))
+                       affiliation = "ISOMer laboratory, Nantes Université, France")))
 Description: Simplifies and automates the analysis of biochemical assays
     commonly used in ecotoxicology (quantification of proteins and lipid
     hydroperoxides; activities of catalase, superoxide dismutase,
