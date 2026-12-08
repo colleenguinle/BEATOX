@@ -68,34 +68,92 @@ BEATOX::run_app()
   per individual and the columns `Sample`, `Group` (or `Groupe`, `Condition` or `Site`), `Tank`
   (optional) and one column per variable.
 
-## Screenshots
+## Tutorial
+
+This walkthrough uses the example dataset (`BEATOX::beatox_example()`). All
+the assay modules follow the same steps; the screenshots show the LOOH
+assay.
+
+### 1. Fill in the plate layout
+
+In the module of the assay (here **LOOH**), tab **01. Plate Layout**, type or
+paste the name of each well into the 96-well plate: `Blank`, the standards
+(`Std` followed by their concentration, e.g., `Std1600`) and the sample
+names. The technical replicates of a sample share the same name. With the
+**Brush**, choose a name and click on a well, or drag over several wells, to
+fill them. If the plate layout is already in the data files, choose the
+option to skip this step.
+
+<p align="center"><img src="man/figures/README-layout.png" width="85%" alt="Plate layout of the LOOH assay, filled with the brush tool."></p>
+
+### 2. Import the raw data
+
+In tab **02. Data Import**, upload the exports of the plate reader (for the
+LOOH assay, the readings before and after the addition of Fe(II)) and click
+**Import and validate data**. The exports of the Thermo Scientific Varioskan
+LUX are read directly; for other instruments, use the templates that can be
+downloaded from the Home page.
+
+### 3. Check the calibration curve
+
+In tab **03. Calibration Curve**, click **Calculate calibration curve**. The
+equation and the R² are shown on the graph; filled points are the standards
+used in the regression. To remove an aberrant standard, right-click on its
+point (or select it and click **Remove selected wells**). Every removed well
+is recorded and can be restored.
+
+<p align="center"><img src="man/figures/README-calibration.png" width="85%" alt="TBH calibration curve of the LOOH assay."></p>
+
+### 4. Calculate the concentrations or activities
+
+The next tabs convert the absorbances of the samples: TBH equivalents, then
+LOOH concentrations per mg of proteins, using the protein concentrations
+calculated in the **Proteins** module. For the enzyme activities (CAT, SOD,
+GST, AChE), the slope of each well is calculated from the kinetic
+measurements. At each step, the variability of the technical replicates is
+shown and aberrant replicates can be removed. The **Export** tab saves every
+step in one Excel file.
+
+### 5. Compare the groups
+
+The statistical modules use a data table with one row per individual and the
+columns `Sample`, `Group`, `Tank` (optional) and one column per variable. In
+**Univariate tests**, tab **02. Statistical tests**, choose a variable: the
+test is chosen from the normality of the residuals and the homogeneity of the
+variances (see tab **00. Statistical strategy**). The summary gives the test,
+its effect size and the significant pairwise comparisons; on the graph, two
+groups sharing a letter are not significantly different.
 
 <table>
   <tr>
-    <td width="50%"><img src="man/figures/README-layout.png" alt="Plate layout of the LOOH assay, filled with the brush tool."></td>
-    <td width="50%"><img src="man/figures/README-calibration.png" alt="TBH calibration curve of the LOOH assay."></td>
-  </tr>
-  <tr>
-    <td align="center">Plate layout (LOOH assay)</td>
-    <td align="center">Calibration curve (LOOH assay)</td>
-  </tr>
-  <tr>
-    <td><img src="man/figures/README-stats.png" alt="Summary of a Kruskal-Wallis test in the Univariate tests module."></td>
-    <td><img src="man/figures/README-stats-graph.png" alt="Boxplot of LOOH by group with the letters of the pairwise comparisons."></td>
-  </tr>
-  <tr>
-    <td align="center">Univariate tests: summary</td>
-    <td align="center">Univariate tests: graph</td>
-  </tr>
-  <tr>
-    <td><img src="man/figures/README-ibrt.png" alt="Settings of the IBR-T index in the Multivariate analyses module."></td>
-    <td><img src="man/figures/README-ibrt-graph.png" alt="Star plot of the IBR-T index of each group."></td>
-  </tr>
-  <tr>
-    <td align="center">IBR-T index: settings</td>
-    <td align="center">IBR-T index: star plot</td>
+    <td width="55%"><img src="man/figures/README-stats.png" alt="Summary of a Kruskal-Wallis test in the Univariate tests module."></td>
+    <td width="45%"><img src="man/figures/README-stats-graph.png" alt="Boxplot of LOOH by group with the letters of the pairwise comparisons."></td>
   </tr>
 </table>
+
+**Statistical models** fits generalized linear (mixed) models, with the tank
+as a random effect when individuals were kept in several tanks per group.
+
+### 6. Integrate the biomarkers
+
+**Multivariate analyses** gathers the PCA, the correlations, the heatmap, the
+PERMANOVA and the integrated biomarker indices. In tab **06. IBR-T index**,
+choose the reference group and click **Calculate the index**: each variable
+that differs significantly from the reference is integrated in the IBR-T
+(filled points on the star plot).
+
+<table>
+  <tr>
+    <td width="55%"><img src="man/figures/README-ibrt.png" alt="Settings of the IBR-T index in the Multivariate analyses module."></td>
+    <td width="45%"><img src="man/figures/README-ibrt-graph.png" alt="Star plot of the IBR-T index of each group."></td>
+  </tr>
+</table>
+
+### 7. Export and reproduce
+
+Each module exports its results and parameters to Excel, the **Figure
+composer** assembles several graphs into one figure, and the **R code** page
+gives a script that reproduces the analysis in R.
 
 ## Documentation
 
