@@ -293,3 +293,12 @@ test_that("the stars of the correlation matrix have their own size", {
   expect_true(gg_geom_text(5) %in% sizes)
   expect_true(gg_geom_text(MULTI_COR_TEXT[["values"]] * 0.6) %in% sizes)
 })
+
+test_that("the scale values of the star plots are written between the first two axes", {
+  theta <- seq(90, 450, length.out = 5)[1:4] * pi / 180
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  graphics::plot.new()
+  graphics::plot.window(c(-1.2, 1.2), c(-1.2, 1.2), asp = 1)
+  expect_silent(star_scale_labels(theta, -2:2, (-2:2 + 2) / 4, 1, "black"))
+})

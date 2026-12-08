@@ -23,9 +23,10 @@ No programming skills are needed.
 * **Offline**: the application runs locally, and the data never leave the
   computer.
 
-<!-- Screenshot of the application (to add: man/figures/README-app.png)
-![BEATOX with the example dataset loaded.](man/figures/README-app.png)
--->
+![Workflow of BEATOX: input data, data processing, output data, then data handling and statistical analyses.](man/figures/README-workflow.png)
+
+The modules are independent: the statistical modules can be used on their own
+with any data table (one row per individual, one column per variable).
 
 ## Installation
 
@@ -67,12 +68,34 @@ BEATOX::run_app()
   per individual and the columns `Sample`, `Group` (or `Groupe`, `Condition` or `Site`), `Tank`
   (optional) and one column per variable.
 
-## Workflow
+## Screenshots
 
-![Workflow of BEATOX: raw data, assay modules, data table, statistics and outputs.](man/figures/README-workflow.png)
-
-The modules are independent: the statistical modules can be used on their own
-with any data table (one row per individual, one column per variable).
+<table>
+  <tr>
+    <td width="50%"><img src="man/figures/README-layout.png" alt="Plate layout of the LOOH assay, filled with the brush tool."></td>
+    <td width="50%"><img src="man/figures/README-calibration.png" alt="TBH calibration curve of the LOOH assay."></td>
+  </tr>
+  <tr>
+    <td align="center">Plate layout (LOOH assay)</td>
+    <td align="center">Calibration curve (LOOH assay)</td>
+  </tr>
+  <tr>
+    <td><img src="man/figures/README-stats.png" alt="Summary of a Kruskal-Wallis test in the Univariate tests module."></td>
+    <td><img src="man/figures/README-stats-graph.png" alt="Boxplot of LOOH by group with the letters of the pairwise comparisons."></td>
+  </tr>
+  <tr>
+    <td align="center">Univariate tests: summary</td>
+    <td align="center">Univariate tests: graph</td>
+  </tr>
+  <tr>
+    <td><img src="man/figures/README-ibrt.png" alt="Settings of the IBR-T index in the Multivariate analyses module."></td>
+    <td><img src="man/figures/README-ibrt-graph.png" alt="Star plot of the IBR-T index of each group."></td>
+  </tr>
+  <tr>
+    <td align="center">IBR-T index: settings</td>
+    <td align="center">IBR-T index: star plot</td>
+  </tr>
+</table>
 
 ## Documentation
 

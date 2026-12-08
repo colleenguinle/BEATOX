@@ -312,14 +312,14 @@ ibr_plot_original <- function(x, style = list(), title = NULL) {
   old <- par(mar = mar, family = st$font, bg = st$bg, xpd = NA)
   on.exit(par(old))
   fmsb::radarchart(
-    df, axistype = 1, seg = lim, caxislabels = seq(0, lim), axislabcol = st$col_axis_text,
-    calcex = st$size_axis_text * 0.7, pcol = pal$dark, plwd = st$line_lwd, plty = 1,
+    df, axistype = 0, seg = lim, centerzero = TRUE, pcol = pal$dark, plwd = st$line_lwd, plty = 1,
     pfcol = grDevices::adjustcolor(pal$fill, alpha.f = 0.15), pty = 32,
     cglcol = st$col_grid, cglty = 1, cglwd = 1.2, vlabels = rep("", n), title = ""
   )
   graphics::mtext(graph_text(title, "IBR star plot (S values; no reference group)"), side = 3, line = 0.5,
                   cex = st$size_title, col = st$col_title, font = if (isTRUE(st$bold_title)) 2 else 1)
   theta <- seq(90, 450, length.out = n + 1)[seq_len(n)] * pi / 180
+  star_scale_labels(theta, seq(0, lim), seq(0, lim) / lim, st$size_axis_text * 0.7, st$col_axis_text)
   text(1.18 * cos(theta), 1.1 * sin(theta), vars, cex = st$size_axis_title, col = st$col_axis_title)
   for (k in seq_along(levs)) {
     r <- M[k, ] / lim
@@ -351,6 +351,18 @@ ibr_plot_original <- function(x, style = list(), title = NULL) {
 #   the condition, gray axis names for the variables never selected.
 # The grid is made of polygons (one per value of A); the reference
 # (A = 0) is the dashed black polygon.
+
+# Values of the scale of a star plot: written on the bisector of the first
+# two axes (where no point is drawn), just outside each grid polygon, and
+# slightly off the center so that the points drawn at the center do not
+# hide the lowest value. theta: angles of the axes; r: radius of each
+# value (0 = center, 1 = outer polygon).
+star_scale_labels <- function(theta, values, r, cex, col) {
+  n <- length(theta)
+  phi <- theta[1] + pi / n
+  rr <- pmax(r * cos(pi / n) + 0.05, 0.11)
+  graphics::text(rr * cos(phi), rr * sin(phi), values, cex = cex, col = col)
+}
 
 ibrt_plot_stars <- function(x, colours = NULL, all_variables = FALSE, style = list(), title = NULL) {
   st <- graph_style_complete(style)
@@ -439,8 +451,7 @@ ibrt_plot_stars <- function(x, colours = NULL, all_variables = FALSE, style = li
 
   fmsb::radarchart(
     df,
-    axistype = 1, seg = 2 * lim, centerzero = TRUE,
-    caxislabels = seq(-lim, lim), axislabcol = st$col_axis_text, calcex = st$size_axis_text * 0.8,
+    axistype = 0, seg = 2 * lim, centerzero = TRUE,
     pcol = c("black", pal$dark), plwd = c(3.5, rep(st$line_lwd * 1.3, length(conds))),
     plty = c(2, rep(1, length(conds))), pty = 32,
     cglcol = st$col_grid, cglty = 1, cglwd = 1.4,
@@ -459,6 +470,9 @@ ibrt_plot_stars <- function(x, colours = NULL, all_variables = FALSE, style = li
   rad <- function(a) (a + lim) / (2 * lim)
   px <- function(a) rad(a) * cos(theta)
   py <- function(a) rad(a) * sin(theta)
+
+  # values of the scale, between the first two axes (not hidden by the points)
+  star_scale_labels(theta, seq(-lim, lim), rad(seq(-lim, lim)), st$size_axis_text * 0.8, st$col_axis_text)
 
   # names of the variables (gray: not integrated for any condition)
   text(1.18 * cos(theta), 1.1 * sin(theta), resp,

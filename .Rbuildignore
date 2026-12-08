@@ -10,3 +10,4 @@
 ^paper$
 ^data-raw$
 ^codecov\.yml$
+^man/figures/README-
