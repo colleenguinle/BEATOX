@@ -146,7 +146,7 @@ stats_strategy_ui <- function() tagList(
       "A p-value only indicates how compatible the data are with no effect, not ",
       "how large the effect is. Each comparison is therefore expressed as a ",
       strong("% change vs the control with its confidence interval"),
-      " (1 − α, i.e., 95% by default)",
+      " (1 \u2212 \u03b1, i.e., 95% by default)",
       " (the range of plausible values for the true effect). A wide interval ",
       "means that the effect size is poorly known, usually because of a limited ",
       "number of experimental units (tanks or individuals). The R\u00b2 coefficient ",
@@ -161,7 +161,7 @@ stats_strategy_ui <- function() tagList(
     p(
       "The recommended graph displays, for each group, the ", strong("mean "),
       strong("estimated by the model along with its confidence interval"),
-      " (1 − α, 95% by default)",
+      " (1 \u2212 \u03b1, 95% by default)",
       " (colored point and bar). The individual values (biological ",
       "replicates) can be added next to it. When the sample size is small, displaying ",
       "every observation is highly recommended, as a summary alone does not highlight ",
@@ -288,7 +288,7 @@ stats_reading_help_ui <- function() div(
       strong("Global test: "), "does the group have an effect at all? It is ",
       "written ", code("F(df1, df2) = value, p = ..."), ": df1 = number of ",
       "groups - 1; df2 = number of experimental units (tanks, or biological ",
-      "replicates without tanks) - number of groups. p < α (0.05 by default) = significant effect."
+      "replicates without tanks) - number of groups. p < \u03b1 (0.05 by default) = significant effect."
     ),
     tags$li(
       strong("Pairwise comparisons: "), "which groups differ? Read the ",
@@ -699,7 +699,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
       ),
       p(
         "For reliable estimates, we recommend at least 4 degrees of freedom within each ",
-        "group (e.g., 5 individuals, or 3 tanks × 3 individuals: (3 − 1) × 3 = 6) and, ",
+        "group (e.g., 5 individuals, or 3 tanks \u00d7 3 individuals: (3 \u2212 1) \u00d7 3 = 6) and, ",
         "when individuals are kept in tanks, at least 2 individuals per tank (a tank ",
         "containing a single individual provides no information on inter-individual ",
         "variability). The module warns when there are fewer than 4."
@@ -710,7 +710,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "How to read these results"),
         tags$ol(
           tags$li(
-            strong("Global test: "), "p < α (0.05 by default) means that at least one group has an ",
+            strong("Global test: "), "p < \u03b1 (0.05 by default) means that at least one group has an ",
             "inter-individual variability different from the others."
           ),
           tags$li(
