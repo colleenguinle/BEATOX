@@ -26,7 +26,7 @@ CAT_DEFAULTS <- list(
 CAT_INITIAL_ABS_RANGE <- c(0.8, 1.0)
 
 CAT_ACTIVITY_UNIT <- "U/mL"
-CAT_SPECIFIC_UNIT <- "U/mg proteins"
+CAT_SPECIFIC_UNIT <- "U/mg protein"
 CAT_ACTIVITY_COL <- paste0("CAT activity (", CAT_ACTIVITY_UNIT, ")")
 CAT_RATE_COL <- "\u0394[H2O2]/\u0394t (mM/min)"
 CAT_SPECIFIC_COL <- paste0("CAT specific activity (", CAT_SPECIFIC_UNIT, ")")

@@ -160,9 +160,8 @@ cat_tab_ui <- function(example = FALSE) {
             "Catalase decomposes hydrogen peroxide into water and oxygen ",
             "(2 H\u2082O\u2082 \u2192 2 H\u2082O + O\u2082). The decrease of the ",
             "absorbance of H\u2082O\u2082 at 240 nm is followed in a quartz cuvette ",
-            "(kinetics of 120 s). The first minute (or two) follows a decreasing ",
-            "slope, until a plateau is reached: the activity is calculated from ",
-            "this initial slope. 1 U of catalase decomposes 1 \u00b5mol of H\u2082O\u2082 per minute."
+            "(kinetic run of 120 s). The decrease slows down as H\u2082O\u2082 is consumed: ",
+            "the activity is calculated from the initial, near-linear part of the decrease. 1 U of catalase decomposes 1 \u00b5mol of H\u2082O\u2082 per minute."
           )
         ),
 
@@ -355,7 +354,7 @@ cat_tab_ui <- function(example = FALSE) {
             HTML("CAT specific activity = Mean CAT activity<sub>pure extract</sub> / [Proteins]")
           ),
           param_table(list(
-            c("CAT specific activity", CAT_SPECIFIC_UNIT, "Activity per mg of proteins."),
+            c("CAT specific activity", CAT_SPECIFIC_UNIT, "Activity per mg of protein."),
             c("Mean CAT activity<sub>pure extract</sub>", CAT_ACTIVITY_UNIT, "Mean of the technical replicates (tab 02. Enzyme Activity)."),
             c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
           )),

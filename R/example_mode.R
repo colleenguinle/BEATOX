@@ -66,11 +66,11 @@ EXAMPLE_SETTINGS <- list(
   # Y-axis titles of the graphs)
   stats_units = c(
     "Proteins" = "mg/mL",
-    "CAT" = "U/mg proteins",
-    "SOD" = "U/mg proteins",
-    "GST" = "nmol GS-DNB/min/mg proteins",
-    "AChE" = "nmol ASCh/min/mg proteins",
-    "LOOH" = "nmol TBH/mg proteins"
+    "CAT" = "U/mg protein",
+    "SOD" = "U/mg protein",
+    "GST" = "nmol GS-DNB/min/mg protein",
+    "AChE" = "nmol ASCh/min/mg protein",
+    "LOOH" = "nmol TBH/mg protein"
   ),
   layouts_file = "Plate_layouts_example.xlsx"
 )

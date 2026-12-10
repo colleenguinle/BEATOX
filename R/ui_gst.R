@@ -319,7 +319,7 @@ gst_tab_ui <- function(example = FALSE) {
             HTML("GST specific activity = Mean GST activity<sub>pure extract</sub> / [Proteins]")
           ),
           param_table(list(
-            c("GST specific activity", "nmol GS-DNB/min/mg proteins", "Activity per mg of proteins."),
+            c("GST specific activity", "nmol GS-DNB/min/mg protein", "Activity per mg of protein."),
             c("Mean GST activity<sub>pure extract</sub>", "nmol GS-DNB/min/mL", "Mean of the technical replicates (tab 03. Enzyme Activity)."),
             c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
           )),

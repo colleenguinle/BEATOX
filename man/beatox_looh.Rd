@@ -54,7 +54,7 @@ list named by plate).
 Runs the complete calculation of the LOOH module: import of the
 readings before and after Fe(II), TBH calibration curve(s), TBH
 equivalents of the technical replicates, means per sample and, when
-protein concentrations are given, LOOH per mg of proteins.
+protein concentrations are given, LOOH per mg of protein.
 }
 \details{
 Every plate may hold blanks, standards and samples, in any combination

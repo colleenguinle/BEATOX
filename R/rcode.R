@@ -292,7 +292,7 @@ rcode_looh <- function(s, example, have_proteins) {
     "looh_layouts <- ", rc_layouts(s$layouts), "\n\n",
     rc_sub(2, "Sample table (dilution factors and sample volumes)"),
     "looh_sample_table <- ", rc_sample_table(s$sample_table), "\n",
-    rc_sub(3, "Calculation (calibration curve(s), TBH equivalents and LOOH per mg of proteins)"),
+    rc_sub(3, "Calculation (calibration curve(s), TBH equivalents and LOOH per mg of protein)"),
     "looh <- ", rc_call("beatox_looh", c(
       paste0("  files_before = ", rc_files(s$files$before, example)),
       paste0("  files_after = ", rc_files(s$files$after, example)),

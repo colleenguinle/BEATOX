@@ -447,7 +447,7 @@ stats_server <- function(input, output, session, example = FALSE, log = NULL) {
     ci <- paste0(round(100 * (1 - stats_alpha_value())), "%")
     p(
       if (identical(input$stats_plot_type, "box")) {
-        "Boxes: median and interquartile range of the individual values; whiskers: 1.5 \u00d7 interquartile range. "
+        "Boxes: median and interquartile range of the individual values; whiskers: most extreme values within 1.5 \u00d7 interquartile range of the box. "
       } else {
         paste0("Colored point and bar: mean of each group estimated by the model and its ", ci,
                " confidence interval. ")
@@ -532,7 +532,7 @@ stats_server <- function(input, output, session, example = FALSE, log = NULL) {
     tagList(
       h3("Robustness check: permutation test"),
       p(
-        "Distribution-free test (no assumption on the distribution): ",
+        "Distribution-free test (no assumption on the distribution; exchangeable experimental units): ",
         if (res$use_tank) "whole tanks are exchanged between groups (individuals stay in their tank). "
         else "individuals are exchanged between groups. ",
         "If it agrees with the model, the conclusion does not depend on the chosen distribution."

@@ -967,10 +967,10 @@ looh_server <- function(input, output, session, prot_tab_means, example = FALSE,
 
     # µmol TBH/mg values are very small: shown in scientific notation.
     df <- format_table_sig4(looh_final_data())
-    df[["LOOH (\u00b5mol TBH/mg proteins)"]] <- ifelse(
-      is.na(looh_final_data()[["LOOH (\u00b5mol TBH/mg proteins)"]]),
+    df[["LOOH (\u00b5mol TBH/mg protein)"]] <- ifelse(
+      is.na(looh_final_data()[["LOOH (\u00b5mol TBH/mg protein)"]]),
       NA_character_,
-      formatC(looh_final_data()[["LOOH (\u00b5mol TBH/mg proteins)"]], format = "e", digits = 4)
+      formatC(looh_final_data()[["LOOH (\u00b5mol TBH/mg protein)"]], format = "e", digits = 4)
     )
 
     datatable(
@@ -1084,9 +1084,9 @@ looh_server <- function(input, output, session, prot_tab_means, example = FALSE,
           # µmol TBH/mg values are very small: kept with 4 significant
           # digits instead of 4 decimals.
           final <- looh_final_data()
-          umol <- final[["LOOH (\u00b5mol TBH/mg proteins)"]]
+          umol <- final[["LOOH (\u00b5mol TBH/mg protein)"]]
           final <- round_numeric(final)
-          final[["LOOH (\u00b5mol TBH/mg proteins)"]] <- signif(umol, 4)
+          final[["LOOH (\u00b5mol TBH/mg protein)"]] <- signif(umol, 4)
           add_sheet("LOOH Concentrations", final)
         }
       }

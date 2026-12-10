@@ -266,3 +266,58 @@ test_that("the letters are ordered by decreasing mean by default", {
   expect_equal(share(uni_letters(levs, sig, means = means)),
                share(uni_letters(levs, sig, means = means, order = "groups")))
 })
+
+test_that("the letters handle ties, missing means, factors and unknown groups", {
+  sp <- function(...) {
+    x <- matrix(c(...), ncol = 2, byrow = TRUE)
+    data.frame(Group_1 = x[, 1], Group_2 = x[, 2])
+  }
+  share <- function(l) outer(l, l, Vectorize(function(a, b) any(strsplit(a, "")[[1]] %in% strsplit(b, "")[[1]])))
+  # factor levels: same result as character levels
+  expect_equal(
+    uni_letters(factor(c("A", "B", "C")), sp("A", "C"), means = c(A = 1, B = 2, C = 3)),
+    uni_letters(c("A", "B", "C"), sp("A", "C"), means = c(A = 1, B = 2, C = 3))
+  )
+  # the highest mean gets "a"
+  expect_equal(unname(uni_letters(c("A", "B", "C"), sp("A", "C"), means = c(A = 1, B = 2, C = 3))["C"]), "a")
+  # unnamed means: in the order of the groups
+  expect_equal(uni_letters(c("A", "B", "C"), sp("A", "C"), means = c(1, 2, 3)),
+               uni_letters(c("A", "B", "C"), sp("A", "C"), means = c(A = 1, B = 2, C = 3)))
+  # pairs naming a group that is not in the graph are ignored
+  expect_equal(unname(uni_letters(c("A", "B"), sp("A", "Z"))), c("a", "a"))
+  # random designs: same pairs sharing a letter in both orders, and exactly
+  # the non-significant pairs
+  set.seed(42)
+  for (r in 1:200) {
+    k <- sample(3:7, 1)
+    lev <- LETTERS[seq_len(k)]
+    pairs <- t(utils::combn(lev, 2))
+    s <- pairs[stats::runif(nrow(pairs)) < 0.4, , drop = FALSE]
+    d <- data.frame(Group_1 = s[, 1], Group_2 = s[, 2])
+    m <- stats::setNames(round(stats::rnorm(k), 1), lev)
+    m[sample(k, 1)] <- NA
+    l1 <- uni_letters(lev, d, m)
+    l2 <- uni_letters(lev, d, m, order = "groups")
+    expect_identical(unname(share(l1)), unname(share(l2)))
+    sig <- matrix(FALSE, k, k, dimnames = list(lev, lev))
+    if (nrow(s) > 0) {
+      sig[s] <- TRUE
+      sig[s[, 2:1, drop = FALSE]] <- TRUE
+    }
+    expect_identical(unname(share(l1)), unname(!sig))
+  }
+})
+
+test_that("reordering the groups keeps the letters by decreasing mean", {
+  spec <- list(
+    levels = c("A", "B", "C"),
+    data = data.frame(Condition = factor(c("A", "B", "C")), value = 1:3),
+    estimates = data.frame(Condition = c("A", "B", "C"), estimate = 1:3),
+    annotation = list(type = "letters", labels = c(A = "b", B = "ab", C = "a"), order = "mean")
+  )
+  out <- group_graph_reorder(spec, c("C", "B", "A"))
+  expect_equal(out$annotation$labels[c("A", "B", "C")], c(A = "b", B = "ab", C = "a"))
+  spec$annotation$order <- "groups"
+  out <- group_graph_reorder(spec, c("C", "B", "A"))
+  expect_equal(unname(out$annotation$labels["C"]), "a")
+})

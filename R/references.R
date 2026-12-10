@@ -20,7 +20,7 @@ REFERENCES <- data.frame(
     "Arab K, Steghens JP (2004) Plasma lipid hydroperoxides measurement by an automated xylenol orange method. Analytical Biochemistry 325:158-163.",
     "Hurlbert SH (1984) Pseudoreplication and the design of ecological field experiments. Ecological Monographs 54:187-211.",
     "Bolker BM, Brooks ME, Clark CJ, Geange SW, Poulsen JR, Stevens MHH, White JSS (2009) Generalized linear mixed models: a practical guide for ecology and evolution. Trends in Ecology and Evolution 24:127-135.",
-    "Daniels B, Gr\u00e4ff T, Kotschik P, Walter-Rohde S (2025) High time to update statistical guidance in ecotoxicology: a workshop synthesis on the revision of OECD document no. 54. Integrated Environmental Assessment and Management 22:706-716.",
+    "Daniels B, Gr\u00e4ff T, Kotschik P, Walter-Rohde S (2026) High time to update statistical guidance in ecotoxicology: a workshop synthesis on the revision of OECD document no. 54. Integrated Environmental Assessment and Management 22:706-716.",
     "Moe SJ, Fox DR, Wolf R (2025) Updating statistical practice in ecotoxicology: reflections and recommendations. Integrated Environmental Assessment and Management 21:475-476.",
     "Dunn PK, Smyth GK (1996) Randomized quantile residuals. Journal of Computational and Graphical Statistics 5:236-244.",
     "Nakagawa S, Johnson PCD, Schielzeth H (2017) The coefficient of determination R\u00b2 and intra-class correlation coefficient from generalized linear mixed-effects models revisited and expanded. Journal of the Royal Society Interface 14:20170213.",

@@ -31,7 +31,7 @@ test_that("LOOH pipeline recovers the simulated TBH equivalents (3 plates)", {
                data = setNames(data.frame(truth$SampleID, truth$`Protein concentration (mg/mL)`),
                                c("SampleID", PROTEIN_VALUE_COLUMN)))
   fin <- looh_normalise_to_proteins(means, prot)$data
-  expect_equal(fin$`LOOH (nmol TBH/mg proteins)`,
+  expect_equal(fin$`LOOH (nmol TBH/mg protein)`,
                fin$`Mean TBH equivalents (µM)` / fin[[PROTEIN_VALUE_COLUMN]])
 })
 

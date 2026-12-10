@@ -54,7 +54,7 @@ test_that("GST pipeline: the well without extract is visible, then removed", {
                                c("SampleID", PROTEIN_VALUE_COLUMN)))
   sa <- enz_calculate_specific_activity(r$means, prot, "GST")
   expect_length(sa$missing, 0)
-  col <- "GST specific activity (nmol GS-DNB/min/mg proteins)"
+  col <- "GST specific activity (nmol GS-DNB/min/mg protein)"
   expect_equal(sa$data[[col]], sa$data$`Mean GST activity (nmol GS-DNB/min/mL)` / sa$data[[PROTEIN_VALUE_COLUMN]])
 })
 
@@ -97,7 +97,7 @@ test_that("the kinetic of a well is drawn with the points of its regression", {
   d <- imp$data_long[imp$data_long$Well == well, ]
   d <- d[order(d$Time_min), ]
   expect_equal(sum(kinetic_used_points(d$Time_min, reg[1, ])), reg$N[1])
-  expect_no_error(enz_plot_kinetic(imp$data_long, reg, well, 405))
-  expect_no_error(enz_plot_kinetic(imp$data_long, NULL, well, 405))
+  expect_no_error(enz_plot_kinetic(imp$data_long, reg, well, 412))
+  expect_no_error(enz_plot_kinetic(imp$data_long, NULL, well, 412))
   expect_true(all(names(kinetic_well_choices(imp$data_long)) != ""))
 })

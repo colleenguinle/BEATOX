@@ -328,10 +328,17 @@ LETTER_ORDER_CHOICES <- c("By decreasing mean (a = highest)" = "mean",
                           "By order of the groups" = "groups")
 
 uni_letters <- function(levs, sig_pairs, means = NULL, order = "mean") {
+  levs <- as.character(levs)
   graph_levs <- levs
   if (identical(order, "mean") && !is.null(means)) {
-    m <- unname(means[levs])
-    levs <- levs[order(-m, seq_along(levs), na.last = TRUE)]
+    # means named by group, or given in the order of levs
+    m <- if (is.null(names(means))) as.numeric(means) else unname(means[levs])
+    if (length(m) == length(levs)) levs <- levs[order(-m, seq_along(levs), na.last = TRUE)]
+  }
+  # pairs of groups that are not in levs are ignored
+  if (!is.null(sig_pairs) && nrow(sig_pairs) > 0) {
+    sig_pairs <- sig_pairs[as.character(sig_pairs$Group_1) %in% levs &
+                             as.character(sig_pairs$Group_2) %in% levs, , drop = FALSE]
   }
   k <- length(levs)
   cols <- list(rep(TRUE, k))
@@ -349,8 +356,8 @@ uni_letters <- function(levs, sig_pairs, means = NULL, order = "mean") {
   }
   if (!is.null(sig_pairs) && nrow(sig_pairs) > 0) {
     for (p in seq_len(nrow(sig_pairs))) {
-      i <- match(sig_pairs$Group_1[p], levs)
-      j <- match(sig_pairs$Group_2[p], levs)
+      i <- match(as.character(sig_pairs$Group_1[p]), levs)
+      j <- match(as.character(sig_pairs$Group_2[p]), levs)
       new <- list()
       for (cl in cols) {
         if (cl[i] && cl[j]) {
@@ -366,10 +373,18 @@ uni_letters <- function(levs, sig_pairs, means = NULL, order = "mean") {
       cols <- absorb(new)
     }
   }
-  first <- vapply(cols, function(cl) which(cl)[1], integer(1))
-  cols <- cols[order(first)]
+  # letters in the order of the groups: columns sorted by their first
+  # member, then by the following ones
+  key <- lapply(seq_len(k), function(i) !vapply(cols, `[`, logical(1), i))
+  cols <- cols[do.call(base::order, key)]
+  # beyond 26 letters: a to z, then A to Z, then a1, b1...
+  symbols <- c(letters, LETTERS)
+  if (length(cols) > length(symbols)) {
+    symbols <- c(symbols, paste0(rep(letters, ceiling(length(cols) / 26)),
+                                 rep(seq_len(ceiling(length(cols) / 26)), each = 26)))
+  }
   lab <- vapply(seq_len(k), function(g) {
-    paste(letters[which(vapply(cols, function(cl) cl[g], logical(1)))], collapse = "")
+    paste(symbols[which(vapply(cols, function(cl) cl[g], logical(1)))], collapse = "")
   }, character(1))
   stats::setNames(lab, levs)[graph_levs]
 }
@@ -549,7 +564,8 @@ uni_analyse <- function(data, variable, alpha = UNI_DEFAULT_ALPHA, comparisons =
     lab[pairwise$Group_2] <- if (show_pairs) pairwise$Significance else "ns"
     list(type = "stars", labels = lab, reference = reference)
   } else {
-    list(type = "letters", labels = uni_letters(levs, sig, means = tapply(x, g, mean), order = letter_order))
+    list(type = "letters", labels = uni_letters(levs, sig, means = tapply(x, g, mean), order = letter_order),
+         order = letter_order)
   }
 
   # Text of the decision (for the interface and the export)

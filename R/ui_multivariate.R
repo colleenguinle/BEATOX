@@ -150,7 +150,7 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
           tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), "): experimental condition, or sampling site / station."),
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): experimental condition, or sampling site / station."),
           tags$li(strong("Column "), code("Tank"), " (optional): used by the statistical models of the IBR-T index only."),
           tags$li(strong("Following columns: "), "one column per numeric variable (at least two)."),
           tags$li(strong("File formats: "), code(".csv"), " / ", code(".txt"), " or ", code(".xlsx"), " / ", code(".xls"), " (first sheet).")
@@ -261,7 +261,7 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
       br(),
       p(
         "Pairwise correlations between the variables (all the individuals with values for both ",
-        "variables). Spearman correlations (on the ranks) are robust to outliers and to non-linear ",
+        "variables). Spearman correlations (on the ranks) are robust to outliers and detect non-linear ",
         "monotonic relations; Pearson correlations measure linear relations. The p-values are ",
         "corrected for the number of pairs of variables. A correlation does not mean a causal link. ",
         "By default, as in MetaboAnalyst, the variables are ordered by hierarchical clustering (distance 1 \u2212 r, ",
@@ -391,7 +391,7 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
         "Multivariate test of the differences between groups on all the variables together ",
         "(", ref_link("Anderson, 2001", "anderson2001"), "): Euclidean distances between the ",
         "individuals (on the standardized variables), pseudo-F statistic, p-value from permutations ",
-        "of the groups. A significant PERMANOVA can come from different positions (centroids) or ",
+        "of the individuals among the groups. A significant PERMANOVA can come from different positions (centroids) or ",
         "from different dispersions of the groups: the PERMDISP test (",
         ref_link("Anderson, 2006", "anderson2006"), ") checks the homogeneity of the dispersions."
       ),
@@ -495,7 +495,7 @@ multi_ibr_ui <- function() tagList(
       calc_step(2, "Induction / inhibition index", "Y<sub>j,k</sub> = log<sub>10</sub>(X\u0305<sub>j,k</sub> / X\u0305<sub>j,0</sub>)",
                 "X\u0305", tags$sub("j,0"), " = mean of the reference group. The means must be positive."),
       calc_step(3, "Standard deviation of Y", "sd(Y<sub>j</sub>) over all the groups, reference included (Y<sub>j,0</sub> = 0)",
-                "Divisor m (worked example of Catteau et al., 2023, Fig. 2)."),
+                "m + 1 values (m exposed groups and the reference), divided by m (worked example of Catteau et al., 2023, Fig. 2)."),
       calc_step(4, "Deviation index", "A<sub>j,k</sub> = Y<sub>j,k</sub> / sd(Y<sub>j</sub>)", "A > 0: induction; A < 0: inhibition."),
       calc_step(5, "IBR-T of each group", "IBR-T<sub>k</sub> = (1/J) \u03a3<sub>j</sub> |A<sub>j,k</sub>|",
                 "Mean over the J variables that differ significantly from the reference for group k ",
@@ -519,7 +519,8 @@ multi_ibr_ui <- function() tagList(
     div(
       class = "check-details-body",
       calc_step(1, "Mean of each variable in each group", "X\u0305<sub>j,k</sub>", ""),
-      calc_step(2, "Standardization over the groups", "Y<sub>j,k</sub> = (X\u0305<sub>j,k</sub> \u2212 mean<sub>k</sub>) / sd<sub>k</sub>", ""),
+      calc_step(2, "Standardization over the groups", "Y<sub>j,k</sub> = (X\u0305<sub>j,k</sub> \u2212 m<sub>j</sub>) / s<sub>j</sub>",
+                "m<sub>j</sub> and s<sub>j</sub>: mean and standard deviation of the group means of variable j."),
       calc_step(3, "Direction of the effect", "Z<sub>j,k</sub> = \u2212Y<sub>j,k</sub> (inhibition) or Y<sub>j,k</sub> (activation)",
                 "Variables whose biological effect is an inhibition: chosen in the settings above."),
       calc_step(4, "Score", "S<sub>j,k</sub> = Z<sub>j,k</sub> + |min<sub>k</sub>(Z<sub>j,k</sub>)|", "S \u2265 0: 0 for the group with the lowest value."),
@@ -529,8 +530,9 @@ multi_ibr_ui <- function() tagList(
         "The area depends on the order of the variables: the mean area over all the orders is also ",
         "given, as well as IBR / n to compare indices calculated with different numbers of variables (",
         ref_link("Broeg and Lehtonen, 2006", "broeg"), "). All the variables are integrated (no test): ",
-        "a high IBR means that the group has high values compared with the other groups, whatever the ",
-        "direction of the effect for each variable."
+        "a high IBR means that, compared with the other groups, the group responds strongly in the ",
+        "expected direction of each variable (an increase, or a decrease for the variables marked as ",
+        "inhibited)."
       )
     )
   ),

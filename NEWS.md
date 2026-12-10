@@ -12,7 +12,7 @@ First public release.
 * Plate layouts typed, pasted or painted on up to six 96-well plates
   (blanks, standards and samples in any combination, one calibration curve
   per plate of standards), or read from the data files.
-* Import of the exports of the Thermo Varioskan and of any plate reader
+* Import of the exports of the Thermo Scientific Varioskan LUX and of any plate reader
   through generic formats (.csv, .txt, .xlsx, .xls); catalase kinetics from
   spectrophotometer files.
 * Calibration curves and kinetic regressions with blank corrections,
@@ -42,8 +42,9 @@ First public release.
 * Multivariate analyses: principal component analysis, correlation matrix
   and heatmap (horizontal or vertical) with hierarchical clustering, groups
   included chosen for each analysis, PERMANOVA with PERMDISP, and
-  integrated indices IBR-T (Catteau et al., 2023; variables selected by
-  tests against the reference group of the study; checked against the
+  integrated indices IBR-T (adapted from Catteau et al., 2023: variables
+  selected by tests against the reference group of the study instead of
+  thresholds; checked against the
   worked example of the article, Fig. 2) and IBR (Beliaeff and Burgeot,
   2002; direction of the effect of each variable, checked against the
   worked example of the article, Table 3).

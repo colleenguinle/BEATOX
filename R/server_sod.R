@@ -1280,7 +1280,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
 
     attached$data <- attached$data |>
       mutate(
-        `SOD specific activity (U/mg proteins)` =
+        `SOD specific activity (U/mg protein)` =
           `Mean SOD activity (U/mL)` / `Protein concentration (mg/mL)`
       )
 

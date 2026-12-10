@@ -9,9 +9,12 @@ Benjamini
 Biochem
 Blank1
 Blank2
+Boca
 Bolker
+Broeg
 Burgeot
 CMD
+CRC
 Catteau
 DNB
 Dismutase
@@ -21,6 +24,7 @@ Ecotoxicology
 Ellman
 Forsythe
 GST
+Greenwald
 Gräff
 H2O2
 HSD
@@ -29,11 +33,15 @@ Hochberg
 Hotelling
 Hurlbert
 IBR
+IBRv2
 ISOMer
 Integr
+JM
+KK
 Kotschik
 Kövér
 LOOH
+Lehtonen
 Levene
 Lifecycle
 Log10
@@ -53,8 +61,10 @@ PERMDISP
 Paoletti
 Pharmacol
 Pollut
+Porcher
 RJ
 RStudio
+Raton
 Rohde
 Rtools
 S7
@@ -68,6 +78,7 @@ Szabó
 T2
 TBH
 TFA
+TNB
 Thermo
 Toxicol
 Université
@@ -121,8 +132,10 @@ v3
 walkthrough
 xls
 xlsx
+xylenol
 µL
 µM
 µg
 µmol
 α
+ε

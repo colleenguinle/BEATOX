@@ -15,7 +15,7 @@ sod_blank_roles_ui <- function() div(
 
   tags$ul(
     tags$li(
-      strong("Blank1 (with mercaptoethanol): 100 % oxidation reference. "),
+      strong("Blank1 (with mercaptoethanol): maximal oxidation rate (0 % inhibition). "),
       "Its corrected slope is the maximal NADH oxidation rate, i.e., ",
       "100 % oxidation = 0 % inhibition. It sets the scale used to ",
       "express the % inhibition of every other well."
@@ -52,10 +52,12 @@ sod_unit_ui <- function() div(
 
   tags$ul(
     tags$li(
-      strong("U/mL: unit of SOD activity"), " (result). 1 U of SOD is the ",
-      "amount of enzyme that inhibits the rate of NADH oxidation by 50 % ",
-      "under the assay conditions (", ref_link("Paoletti et al., 1986", "paoletti"),
-      "; ", ineris_link(), ")."
+      strong("U/mL: unit of SOD activity"), " (result). The unit is based on the ",
+      "50 % inhibition of the rate of NADH oxidation under the assay conditions (",
+      ref_link("Paoletti et al., 1986", "paoletti"), "; ", ineris_link(), "): an extract ",
+      "has an activity of 1 U/mL when, loaded at the volume of the standards, it ",
+      "inhibits the rate of NADH oxidation by 50 %, like the standard at [SOD]",
+      tags$sub("50 %"), "."
     ),
     tags$li(
       strong("U std/mL: unit of the SOD standard"), " (commercial unit, ",
@@ -647,7 +649,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
           HTML("SOD specific activity = Mean SOD activity<sub>pure extract</sub> / [Proteins]")
         ),
         param_table(list(
-          c("SOD specific activity", "U/mg proteins", "Activity per mg of proteins."),
+          c("SOD specific activity", "U/mg protein", "Activity per mg of protein."),
           c("Mean SOD activity<sub>pure extract</sub>", "U/mL", "Mean of the technical replicates (tab 04. Enzyme Activity)."),
           c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
         )),

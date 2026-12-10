@@ -17,7 +17,7 @@ enz_activity_unit <- function(assay_name) {
 }
 enz_specific_unit <- function(assay_name) {
   cfg <- enz_settings(assay_name)
-  if (is.null(cfg)) "nmol/min/mg proteins" else cfg$specific_unit
+  if (is.null(cfg)) "nmol/min/mg protein" else cfg$specific_unit
 }
 
 
@@ -551,7 +551,7 @@ enz_blank_correction_one <- function(
 #   x 1000                                -> nmol/min/mL of (diluted) extract
 #   x dilution factor                     -> nmol/min/mL of pure extract
 # Specific activity = activity (nmol/min/mL) / [proteins] (mg/mL)
-#                   -> nmol/min/mg proteins
+#                   -> nmol/min/mg protein
 # The nmol are those of the product quantified (GS-DNB conjugate for the
 # GST activity) or of the substrate hydrolyzed (acetylthiocholine, ASCh,
 # for the AChE activity): see enz_activity_unit().

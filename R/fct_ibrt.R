@@ -4,12 +4,14 @@
 # from the reference exceeds a threshold. Here, as the sample sizes of
 # laboratory exposures do not allow robust threshold values to be
 # defined, a variable is integrated for a condition when it
-# differs significantly from the reference condition in the
-# Statistical models module (adjusted p-value < alpha).
+# differs significantly from the reference condition (adjusted p-value
+# < alpha), with the tests of the Univariate tests module or the models
+# of the Statistical models module (choice of the user).
 #
 # For each variable j and each condition k:
-#   1. X_jk : mean of condition k ESTIMATED BY THE MODEL of the
-#             Statistical models module (it accounts for the tanks);
+#   1. X_jk : mean of condition k: arithmetic mean (univariate tests) or
+#             mean estimated by the model (statistical models, which
+#             account for the tanks);
 #   2. Y_jk = log10(X_jk / X_j0), X_j0 = mean of the reference (Y_j0 = 0);
 #   3. sd(Y_j): standard deviation of Y_jk over all the conditions,
 #      reference included (Y_j0 = 0; m + 1 values, divisor m), as in the
@@ -307,7 +309,9 @@ ibr_plot_original <- function(x, style = list(), title = NULL) {
   side_in <- if (pos %in% c("right", "left")) {
     min(0.45 * graphics::par("din")[1], max(nchar(leg)) * 0.5 * st$size_legend * 0.8 * csi + 1.2)
   } else 0
-  mar <- c(if (pos == "bottom") 2 + 1.3 * length(levs) * st$size_legend * 0.6 else 1, 1, 1.2 + st$size_title * 1.3, 1)
+  # bottom legend: title + one line per group, drawn in the bottom margin
+  cex_leg <- st$size_legend * 0.8
+  mar <- c(if (pos == "bottom") 1 + (length(levs) + 1.8) * 1.25 * cex_leg else 1, 1, 1.2 + st$size_title * 1.3, 1)
   if (side_in > 0) mar[if (pos == "right") 4 else 2] <- side_in / csi
   old <- par(mar = mar, family = st$font, bg = st$bg, xpd = NA)
   on.exit(par(old))
@@ -319,6 +323,8 @@ ibr_plot_original <- function(x, style = list(), title = NULL) {
   graphics::mtext(graph_text(title, "IBR star plot (S values; no reference group)"), side = 3, line = 0.5,
                   cex = st$size_title, col = st$col_title, font = if (isTRUE(st$bold_title)) 2 else 1)
   theta <- seq(90, 450, length.out = n + 1)[seq_len(n)] * pi / 180
+  # spokes from the center (fmsb starts them at the first grid polygon)
+  graphics::segments(0, 0, cos(theta), sin(theta), col = st$col_grid, lwd = 1.2)
   star_scale_labels(theta, seq(0, lim), seq(0, lim) / lim, st$size_axis_text * 0.7, st$col_axis_text)
   text(1.18 * cos(theta), 1.1 * sin(theta), vars, cex = st$size_axis_title, col = st$col_axis_title)
   for (k in seq_along(levs)) {
@@ -327,9 +333,10 @@ ibr_plot_original <- function(x, style = list(), title = NULL) {
     hover_record(r * cos(theta), r * sin(theta), paste0(vars, " - ", levs[k], "\nS = ", round(M[k, ], 3)))
   }
   if (pos == "bottom") graphics::legend(
-    "bottom", inset = c(0, -0.02 - 0.05 * length(levs)), bty = "n",
+    x = mean(graphics::par("usr")[1:2]), y = graphics::grconvertY(0, "npc", "user"),
+    xjust = 0.5, yjust = 1, bty = "n",
     legend = leg, title = "Group", title.font = 2, title.col = st$col_legend_title,
-    col = pal$dark, lwd = st$line_lwd, cex = st$size_legend * 0.8, text.col = "#000000", xpd = NA
+    col = pal$dark, lwd = st$line_lwd, cex = cex_leg, text.col = "#000000", xpd = NA
   ) else if (side_in > 0) graphics::legend(
     x = graphics::grconvertX(if (pos == "right") 1 - side_in / graphics::par("din")[1] + 0.01 else 0.01, "ndc", "user"),
     y = 0, xjust = 0, yjust = 0.5, bty = "n",
@@ -360,7 +367,16 @@ ibr_plot_original <- function(x, style = list(), title = NULL) {
 star_scale_labels <- function(theta, values, r, cex, col) {
   n <- length(theta)
   phi <- theta[1] + pi / n
-  rr <- pmax(r * cos(pi / n) + 0.05, 0.11)
+  rr <- r * cos(pi / n) + 0.05
+  # when the values are too close to be read, one value in two is written
+  # (always the extremes)
+  gap <- if (length(rr) > 1) min(diff(rr)) else Inf
+  if (gap < 1.3 * graphics::strheight("0", cex = cex) && length(values) > 3) {
+    keep <- seq_along(values) %% 2 == length(values) %% 2
+    keep[c(1, length(values))] <- TRUE
+    values <- values[keep]; rr <- rr[keep]
+  }
+  rr <- pmax(rr, 0.11)
   graphics::text(rr * cos(phi), rr * sin(phi), values, cex = cex, col = col)
 }
 
@@ -470,6 +486,9 @@ ibrt_plot_stars <- function(x, colours = NULL, all_variables = FALSE, style = li
   rad <- function(a) (a + lim) / (2 * lim)
   px <- function(a) rad(a) * cos(theta)
   py <- function(a) rad(a) * sin(theta)
+
+  # spokes from the center (fmsb starts them at the first grid polygon)
+  graphics::segments(0, 0, cos(theta), sin(theta), col = st$col_grid, lwd = 1.4)
 
   # values of the scale, between the first two axes (not hidden by the points)
   star_scale_labels(theta, seq(-lim, lim), rad(seq(-lim, lim)), st$size_axis_text * 0.8, st$col_axis_text)

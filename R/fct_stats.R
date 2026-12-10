@@ -15,7 +15,7 @@
 # Tank = random effect when the Tank column is present
 # (the tank is the experimental unit, Hurlbert 1984).
 # 2. Distribution chosen by the type of response, not by
-# transforming the data (Daniels et al. 2025): continuous,
+# transforming the data (Daniels et al. 2026): continuous,
 # strictly positive responses -> Gamma GLMM with log link by
 # default (Gaussian as documented alternative). The choice is
 # checked with randomized quantile residuals (Dunn & Smyth
@@ -294,29 +294,27 @@ stats_prepare_data <- function(raw, positive_only = TRUE) {
   }
 
   # The group column can be named 'Group', 'Groupe', 'Condition' or
-  # 'Site' (case ignored). When several are present, the first one in
-  # STATS_GROUP_NAMES is used and the others are treated as variables.
+  # 'Site' (case ignored). When several are present, the first one in the
+  # order of STATS_GROUP_NAMES is used and the other ones are not used
+  # (removed from the table, with a warning).
   lower <- tolower(names(raw))
-  group_found <- STATS_GROUP_NAMES[STATS_GROUP_NAMES %in% lower]
-  if (length(group_found) > 0) {
-    original <- names(raw)[match(group_found, lower)]
-    # A second column named 'Condition' would clash with the group
-    clash <- match("condition", lower)
-    if (group_found[1] != "condition" && !is.na(clash)) {
-      names(raw)[clash] <- paste0(names(raw)[clash], " (not used as group)")
-    }
-    names(raw)[match(group_found[1], lower)] <- "Condition"
-    lower <- tolower(names(raw))
-    if (length(original) > 1) {
+  is_group <- which(lower %in% STATS_GROUP_NAMES)
+  if (length(is_group) > 0) {
+    used <- is_group[order(match(lower[is_group], STATS_GROUP_NAMES), is_group)][1]
+    others <- setdiff(is_group, used)
+    if (length(others) > 0) {
       warnings <- c(
         warnings,
         paste0(
-          "Several group columns found: '", original[1], "' is used as the ",
-          "group; ", paste0("'", original[-1], "'", collapse = ", "),
-          " treated as variable column(s)."
+          "Several group columns found: '", names(raw)[used], "' is used as the group; ",
+          paste0("'", names(raw)[others], "'", collapse = ", "), " not used (order of priority: ",
+          "Group, Groupe, Condition, Site)."
         )
       )
     }
+    names(raw)[used] <- "Condition"
+    if (length(others) > 0) raw <- raw[, -others, drop = FALSE]
+    lower <- tolower(names(raw))
   }
   missing_id <- STATS_REQUIRED_COLUMNS[!tolower(STATS_REQUIRED_COLUMNS) %in% lower]
   if (length(missing_id) > 0) {

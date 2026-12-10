@@ -153,7 +153,7 @@ round_numeric <- function(df, digits = 4) {
 # "a.u." (arbitrary units) is used as the conventional unit label of
 # absorbance, which is a dimensionless quantity.
 AU_NOTE <- paste0(
-  "Absorbance is dimensionless: a.u. (arbitrary units) ",
+  "Absorbance is dimensionless: a.u. (absorbance units) ",
   "is the conventional label used for absorbance values, not an SI unit."
 )
 
@@ -1027,7 +1027,7 @@ sample_table_server <- function(
 
 
 ## Protein concentrations for the normalization of the other modules -------
-# modules (specific activities, LOOH per mg of proteins)
+# modules (specific activities, LOOH per mg of protein)
 # Two sources:
 #   - "file": a protein file, i.e., the Excel workbook exported by the
 #     Proteins module (sheet 'Mean Results') or any table with a
@@ -1464,11 +1464,11 @@ UNITS_TABLE <- data.frame(
   ),
   `Result normalized to the proteins` = c(
     "-",
-    "CAT specific activity (U/mg proteins)",
-    "SOD specific activity (U/mg proteins)",
-    "GST specific activity (nmol GS-DNB/min/mg proteins)",
-    "AChE specific activity (nmol ASCh/min/mg proteins)",
-    "LOOH (nmol TBH/mg proteins)"
+    "CAT specific activity (U/mg protein)",
+    "SOD specific activity (U/mg protein)",
+    "GST specific activity (nmol GS-DNB/min/mg protein)",
+    "AChE specific activity (nmol ASCh/min/mg protein)",
+    "LOOH (nmol TBH/mg protein)"
   ),
   check.names = FALSE,
   stringsAsFactors = FALSE

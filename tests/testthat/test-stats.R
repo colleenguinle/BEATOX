@@ -117,3 +117,15 @@ test_that("the group column can be named Group, Groupe, Condition or Site", {
   expect_true(any(grepl("Several group columns", res$warnings)))
   expect_error(stats_prepare_data(mk("Treatment")), "Missing required column\\(s\\): Group")
 })
+
+test_that("only one group column is used when several are present", {
+  base <- data.frame(Sample = paste0("S", 1:6), x = c(1, 2, 3, 4, 5, 6))
+  t1 <- cbind(base, Group = rep(c("A", "B"), 3), Site = rep(1:3, 2))
+  res <- stats_prepare_data(t1)
+  expect_equal(res$variables, "x")
+  expect_true(any(grepl("'Site' not used", res$warnings)))
+  t2 <- cbind(base, Group = rep(c("A", "B"), 3), group = rep(c("C", "D"), 3))
+  res <- stats_prepare_data(t2)
+  expect_equal(sort(unique(as.character(res$data$Condition))), c("A", "B"))
+  expect_equal(res$variables, "x")
+})

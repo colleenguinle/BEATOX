@@ -140,7 +140,7 @@ ache_tab_ui <- function(example = FALSE) {
           p(
             "Acetylcholinesterase hydrolyzes acetylthiocholine; the thiocholine ",
             "produced reacts with DTNB and forms the yellow TNB anion, which can be ",
-            "quantified at 405 nm."
+            "quantified at its absorption maximum, 412 nm (Ellman et al., 1961)."
           )
         ),
 
@@ -265,7 +265,11 @@ ache_tab_ui <- function(example = FALSE) {
             " mM\u207b\u00b9\u00b7cm\u207b\u00b9 for TNB, total volume = ",
             cfg$total_volume, " \u00b5L, l = ", cfg$path, " cm. The optical path ",
             "of a microplate well depends on the volume in the well: adjust ",
-            "it to your conditions."
+            "it to your conditions. \u03b5 is the value of Ellman et al. (1961) at 412 nm, ",
+            "the absorption maximum of TNB. If the plates are read at 405 nm (fixed filter ",
+            "of some plate readers), the absorbance of TNB is slightly lower and the ",
+            "activities are slightly underestimated with this \u03b5: report the wavelength, ",
+            "and do not mix data read at 405 and 412 nm in the same study."
           )
         ),
 
@@ -320,7 +324,7 @@ ache_tab_ui <- function(example = FALSE) {
             HTML("AChE specific activity = Mean AChE activity<sub>pure extract</sub> / [Proteins]")
           ),
           param_table(list(
-            c("AChE specific activity", "nmol ASCh/min/mg proteins", "Activity per mg of proteins."),
+            c("AChE specific activity", "nmol ASCh/min/mg protein", "Activity per mg of protein."),
             c("Mean AChE activity<sub>pure extract</sub>", "nmol ASCh/min/mL", "Mean of the technical replicates (tab 03. Enzyme Activity)."),
             c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
           )),

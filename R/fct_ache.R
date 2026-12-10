@@ -11,14 +11,14 @@ ACHE_ASSAY <- list(
   tab = "AChE activity",
   reference = "Ellman et al., 1961",
   ref_key = "ellman",
-  wavelength = 405,
+  wavelength = 412,
   window_start = 2,    # kinetic reading of the protocol: 15 min, one
   window_end = 15,     # reading per minute; the first 2 minutes are excluded
   epsilon = 13.6,
   path = 0.8,
   total_volume = 300,
   activity_unit = "nmol ASCh/min/mL",              # unit of the activity
-  specific_unit = "nmol ASCh/min/mg proteins",     # unit of the specific activity
+  specific_unit = "nmol ASCh/min/mg protein",     # unit of the specific activity
   sample_volume = 5
 )
 

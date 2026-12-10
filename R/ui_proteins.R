@@ -36,7 +36,7 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
           tags$li(
             strong("Blank: "),
             code("Blank"),
-            " (0 mg/mL of proteins)"
+            " (0 mg/mL of protein)"
           ),
 
           tags$li(

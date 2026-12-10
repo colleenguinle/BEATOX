@@ -8,7 +8,7 @@
 # - Delta Abs = Abs after Fe(II) - Abs before Fe(II)
 # - Calibration: tert-butyl hydroperoxide (TBH), standards
 # named with their concentration IN THE TUBES (µM).
-# - LOOH (µmol TBH/mg proteins) =
+# - LOOH (µmol TBH/mg protein) =
 # [(DeltaAbs sample - DeltaAbs Blank - intercept) / slope]
 # x (V standard / V sample) x dilution factor
 # / ([proteins] (g/L) x 10^3)
@@ -119,7 +119,7 @@ looh_validate_plate <- function(
         "Unrecognized IDs on the calibration plate: ",
         paste(unique(ids[is_smp]), collapse = ", "),
         ". Use 'Blank' and 'Std<TBH concentration in the tube, \u00b5M>' ",
-        "(e.g., Std1600, Std6.25)."
+        "(e.g., Std800, Std6.25)."
       )
     }
 
@@ -128,7 +128,7 @@ looh_validate_plate <- function(
     if (length(standard_ids) < 2) {
       stop(
         "The plate of a calibration curve must contain at least two distinct ",
-        "standards (e.g., Std1600, Std800, ...)."
+        "standards (e.g., Std800, Std400, ...)."
       )
     }
 
@@ -138,7 +138,7 @@ looh_validate_plate <- function(
       anyDuplicated(standard_conc)) {
       stop(
         "Standard names must correspond to distinct, strictly positive ",
-        "TBH concentrations in the tubes (e.g., Std1600, Std800)."
+        "TBH concentrations in the tubes (e.g., Std800, Std400)."
       )
     }
 
@@ -702,9 +702,9 @@ looh_create_mean_results <- function(replicate_results, include_outside = FALSE)
 
 
 ## LOOH concentration normalized to proteins -------------------------------
-#   LOOH (µmol TBH/mg proteins) =
+#   LOOH (µmol TBH/mg protein) =
 #     TBH equivalents (µM = µmol/L) / ([proteins] (mg/mL = g/L) x 10^3)
-#   LOOH (nmol TBH/mg proteins) = LOOH (µmol TBH/mg proteins) x 10^3
+#   LOOH (nmol TBH/mg protein) = LOOH (µmol TBH/mg protein) x 10^3
 
 looh_normalise_to_proteins <- function(mean_results, protein_source) {
   attached <- attach_proteins(
@@ -719,11 +719,11 @@ looh_normalise_to_proteins <- function(mean_results, protein_source) {
   )
   attached$data <- attached$data |>
     mutate(
-      "LOOH (\u00b5mol TBH/mg proteins)" =
+      "LOOH (\u00b5mol TBH/mg protein)" =
         .data[["Mean TBH equivalents (\u00b5M)"]] /
           (`Protein concentration (mg/mL)` * 1000),
-      `LOOH (nmol TBH/mg proteins)` = .data[["LOOH (\u00b5mol TBH/mg proteins)"]] * 1000,
-      `SD LOOH (nmol TBH/mg proteins)` =
+      `LOOH (nmol TBH/mg protein)` = .data[["LOOH (\u00b5mol TBH/mg protein)"]] * 1000,
+      `SD LOOH (nmol TBH/mg protein)` =
         .data[["SD TBH equivalents (\u00b5M)"]] / `Protein concentration (mg/mL)`
     )
   attached

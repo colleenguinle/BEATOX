@@ -43,5 +43,5 @@ Abnormal values included on purpose:
 Statistics_example.csv: one row per mussel, values obtained by processing the
 plates with BEATOX (default parameters; abnormal AChE well P2-D01, GST well P1-A12
 catalase measurements T5-I2 and T7-I4 10UL removed; column CAT = catalase specific activity in
-U/mg proteins). True values of the simulation: sheet 'True values (simulation)' of
+U/mg protein). True values of the simulation: sheet 'True values (simulation)' of
 Plate_layouts_example.xlsx.

@@ -6,11 +6,11 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 <!-- badges: end -->
 
-**BEATOX** (Biochemical Endpoint Analysis toolkit for ecoTOXicology) is an R
-package and Shiny application for the analysis of the biochemical assays
+**BEATOX** (Biochemical Endpoint Analysis Toolkit for ecoTOXicology) is an R
+package and Shiny application for the analysis of biochemical assays
 commonly used in ecotoxicology, from the raw exports of microplate readers
 and spectrophotometers to the statistical comparison of experimental groups.
-No programming skills are needed.
+No programming is needed beyond installing the package.
 
 * **Six assays**: quantification of proteins and lipid hydroperoxides (LOOH),
   and activities of catalase (CAT), superoxide dismutase (SOD), glutathione
@@ -31,7 +31,7 @@ with any data table (one row per individual, one column per variable).
 ## Installation
 
 BEATOX requires R (≥ 4.1); RStudio is recommended. Install it once by
-pasting these lines in the R console:
+pasting these lines into the R console:
 
 ```r
 install.packages("remotes")
@@ -51,7 +51,7 @@ The application opens in the web browser with a simulated dataset loaded in
 every module (exposure of blue mussels to trifluoroacetic acid): run the
 calculation steps to discover each module.
 
-## Run the app for your own data
+## Run the app with your own data
 
 ```r
 BEATOX::run_app()
@@ -80,7 +80,7 @@ In the module of the assay (here **LOOH**), tab **01. Plate Layout**, type or
 paste the name of each well into the 96-well plate: `Blank`, the standards
 (`Std` followed by their concentration, e.g., `Std1600`) and the sample
 names. The technical replicates of a sample share the same name. With the
-**Brush**, choose a name and click on a well, or drag over several wells, to
+**Brush**, choose a name and click a well, or drag over several wells, to
 fill them. If the plate layout is already in the data files, choose the
 option to skip this step.
 
@@ -88,7 +88,7 @@ option to skip this step.
 
 ### 2. Import the raw data
 
-In tab **02. Data Import**, upload the exports of the plate reader (for the
+In tab **02. Data Import**, upload the plate reader exports (for the
 LOOH assay, the readings before and after the addition of Fe(II)) and click
 **Import and validate data**. The exports of the Thermo Scientific Varioskan
 LUX are read directly; for other instruments, use the templates that can be
@@ -107,7 +107,7 @@ is recorded and can be restored.
 ### 4. Calculate the concentrations or activities
 
 The next tabs convert the absorbances of the samples: TBH equivalents, then
-LOOH concentrations per mg of proteins, using the protein concentrations
+LOOH concentrations per mg of protein, using the protein concentrations
 calculated in the **Proteins** module. For the enzyme activities (CAT, SOD,
 GST, AChE), the slope of each well is calculated from the kinetic
 measurements. At each step, the variability of the technical replicates is
@@ -117,12 +117,20 @@ step in one Excel file.
 ### 5. Compare the groups
 
 The statistical modules use a data table with one row per individual and the
-columns `Sample`, `Group`, `Tank` (optional) and one column per variable. In
-**Univariate tests**, tab **02. Statistical tests**, choose a variable: the
-test is chosen from the normality of the residuals and the homogeneity of the
-variances (see tab **00. Statistical strategy**). The summary gives the test,
-its effect size and the significant pairwise comparisons; on the graph, two
-groups sharing a letter are not significantly different.
+columns `Sample`, `Group`, `Tank` (optional) and one column per variable.
+Two modules compare the groups:
+
+* **Univariate tests** follows the conventional approach: in tab
+  **02. Statistical tests**, choose a variable; the test (ANOVA, Welch ANOVA
+  or Kruskal-Wallis, then post hoc tests) is chosen from the normality of the
+  residuals and the homogeneity of the variances. The summary gives the test,
+  its effect size and the significant pairwise comparisons; on the graph, two
+  groups sharing a letter are not significantly different. These tests treat
+  each individual as independent.
+* **Statistical models** fits generalized linear (mixed) models. When
+  individuals were kept in several tanks per group, the tank is the
+  experimental unit: use this module, which includes the tank as a random
+  effect (see the vignette *Statistical strategy of BEATOX*).
 
 <table>
   <tr>
@@ -131,16 +139,15 @@ groups sharing a letter are not significantly different.
   </tr>
 </table>
 
-**Statistical models** fits generalized linear (mixed) models, with the tank
-as a random effect when individuals were kept in several tanks per group.
-
 ### 6. Integrate the biomarkers
 
 **Multivariate analyses** gathers the PCA, the correlations, the heatmap, the
 PERMANOVA and the integrated biomarker indices. In tab **06. IBR-T index**,
 choose the reference group and click **Calculate the index**: each variable
-that differs significantly from the reference is integrated in the IBR-T
-(filled points on the star plot).
+that differs significantly from the reference is integrated into the
+IBR-T (filled points on the star plot). BEATOX adapts the IBR-T of Catteau
+et al. (2023): variables are selected by statistical tests instead of
+thresholds.
 
 <table>
   <tr>

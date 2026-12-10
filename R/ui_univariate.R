@@ -35,7 +35,7 @@ uni_strategy_ui <- function() tagList(
         "not normal."
       ),
       tags$li(
-        strong("Threshold: "), "an assumption is accepted when p > 0.05."
+        strong("Threshold: "), "an assumption is not rejected when p > 0.05."
       )
     ),
     p(class = "warning-text",
@@ -112,9 +112,9 @@ uni_strategy_ui <- function() tagList(
       tags$li(
         strong("Letters (all pairs, more than 2 groups): "), "two groups that share a ",
         "letter are not significantly different (",
-        ref_link("Piepho, 2004", "piepho"), "). By default, the groups are ranked by ",
-        "decreasing mean: the group with the highest mean gets the letter 'a'. The letters ",
-        "only name groups of similar values and do not rank them."
+        ref_link("Piepho, 2004", "piepho"), "). By default, the group with the highest mean (arithmetic mean, ",
+        "also after a Kruskal-Wallis test) gets the letter 'a' (option: order of the groups). ",
+        "Only the shared letters carry meaning: the letters are not a statistical ranking."
       ),
       tags$li(
         strong("Stars (2 groups, or each group vs the reference): "),
@@ -196,7 +196,7 @@ uni_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
           tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), "): group of the individual: experimental condition (e.g., ",
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual: experimental condition (e.g., ",
                   code("Control"), ") or sampling site / station."),
           tags$li(strong("Column "), code("Tank"), " (optional): not used by the univariate tests (each individual is an experimental unit)."),
           tags$li(strong("Following columns: "), "one column per variable, one numeric value per cell."),

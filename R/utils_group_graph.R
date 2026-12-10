@@ -37,8 +37,10 @@ group_graph_spec <- function(data, estimates, annotation = list(type = "none"),
   )
 }
 
-# Groups in the order chosen in the graph editor (style$group_order). The
-# letters are renamed so that the first group on the left gets "a".
+# Groups in the order chosen in the graph editor (style$group_order). With
+# the letters in the order of the groups (annotation$order "groups"), the
+# letters are renamed so that the first group on the left gets "a"; with
+# the letters by decreasing mean (default), they are kept.
 group_graph_reorder <- function(spec, order = NULL) {
   levs <- spec$levels
   if (is.null(order) || length(order) == 0) return(spec)
@@ -48,7 +50,7 @@ group_graph_reorder <- function(spec, order = NULL) {
   spec$estimates <- spec$estimates[match(new, levs), , drop = FALSE]
   spec$levels <- new
   ann <- spec$annotation
-  if (identical(ann$type, "letters")) {
+  if (identical(ann$type, "letters") && !identical(ann$order, "mean")) {
     lab <- ann$labels[new]
     map <- character(0)
     for (l in lab) {
@@ -271,5 +273,6 @@ group_graph_annotation <- function(levs, pairwise, comparisons, reference = NULL
     if (!is.null(reference)) lab[reference] <- ""
     return(list(type = "stars", labels = lab, reference = reference))
   }
-  list(type = "letters", labels = uni_letters(levs, sig, means = means, order = letter_order))
+  list(type = "letters", labels = uni_letters(levs, sig, means = means, order = letter_order),
+       order = letter_order)
 }

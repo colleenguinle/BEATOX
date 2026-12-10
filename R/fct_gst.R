@@ -18,7 +18,7 @@ GST_ASSAY <- list(
   path = 0.5,
   total_volume = 198,
   activity_unit = "nmol GS-DNB/min/mL",              # unit of the activity
-  specific_unit = "nmol GS-DNB/min/mg proteins",     # unit of the specific activity
+  specific_unit = "nmol GS-DNB/min/mg protein",     # unit of the specific activity
   sample_volume = 20
 )
 

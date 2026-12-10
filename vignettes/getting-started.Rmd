@@ -21,7 +21,7 @@ the application, then shows the same analysis in an R script.
 
 ```{r, eval = FALSE}
 # from GitHub
-remotes::install_github("colleenguinle/BEATOX")
+remotes::install_github("colleenguinle/BEATOX", dependencies = TRUE, build_vignettes = TRUE)
 # or from a package file (offline computer)
 install.packages("BEATOX_1.0.0.tar.gz", repos = NULL)
 
@@ -35,11 +35,13 @@ Restart R after installing a new version, so that the new version is used.
 ## 2. The example dataset
 
 The example simulates a 28-day exposure of blue mussels (*Mytilus edulis*)
-to trifluoroacetic acid (TFA): a Control, Low TFA (1 µg/L) and High TFA
-(100 µg/L), three tanks of eight mussels per condition. The data were
-simulated from realistic values and variability; a few anomalies were added
-on purpose (an air bubble in a well, a well without extract, a cuvette mixed
-too late, a sample measured with two volumes, an abnormally high value),
+to trifluoroacetic acid (TFA) in three conditions: Control, Low TFA (1 µg/L)
+and High TFA (100 µg/L), with three tanks of eight mussels per condition. The
+data are fictitious: they were simulated from known values (sheet
+"True values (simulation)" of the example layouts file); a few anomalies were added
+on purpose (a well outside the calibration range, an air bubble in a well, a
+well without extract, a cuvette mixed too late, an initial absorbance out of
+range, a sample measured with two volumes, an abnormally high value),
 described in the file `README_example_data.txt`:
 
 ```{r}
@@ -51,7 +53,8 @@ head(beatox_example_file())
 
 ## 3. A plate module: Proteins
 
-Every plate module (Proteins, SOD, GST, AChE, LOOH) follows the same tabs:
+Every plate module (Proteins, SOD, GST, AChE, LOOH) follows similar steps
+(the names and numbers of the tabs vary between assays):
 
 1. **Plate Layout**: the names of the wells are typed or pasted on 96-well
    plates (`Blank`, standards `Std<concentration>`, samples), painted with
@@ -69,8 +72,9 @@ Every plate module (Proteins, SOD, GST, AChE, LOOH) follows the same tabs:
    used in the regression.
 4. **Results per technical replicate**, optional removal of a well (with an
    undo history), and means per sample.
-5. **Normalization to the proteins** (specific activity), from the
-   Proteins module of the session or from a protein file.
+5. **Normalization to the protein concentration** (specific activity; not in
+   the Proteins module), from the Proteins module of the session or from a
+   protein file.
 6. **Export** of an Excel workbook with every intermediate table and the
    parameters used (those that differ from the default values are flagged).
 
@@ -79,13 +83,13 @@ Every plate module (Proteins, SOD, GST, AChE, LOOH) follows the same tabs:
 ## 4. The CAT activity module
 
 Catalase is measured in spectrophotometer cuvettes, one sample at a time:
-the data are one kinetic file per measurement, or one file with all the
+the data are one kinetic-run file per measurement, or one file with all the
 measurements. A measurement table gives the SampleID (`Blank` for the
 blank), the volume of extract and the dilution factor of each measurement.
-The absorbance at the start of the kinetic should be between 0.8 and 1.0;
+The absorbance at the start of the kinetic run should be between 0.8 and 1.0;
 the measurements outside this range are flagged.
 
-![Regression of each measurement in the Catalase module.](figures/catalase_kinetic.png){width=100%}
+![Regression of each measurement in the CAT activity module.](figures/catalase_kinetic.png){width=100%}
 
 ## 5. Comparison of groups: Univariate tests and Statistical models
 
@@ -102,19 +106,21 @@ The data table has one row per individual, with the columns `Sample`,
   (tank as random effect, Gamma distribution by default), with effect sizes
   and a test of the inter-individual variability.
 
-The tab "00. Statistical strategy" of each module and the vignette
-`vignette("statistical-strategy")` explain every choice.
+The tab "00. Statistical strategy" of each module explains its choices; the
+vignette `vignette("statistical-strategy")` details the strategy of the
+Statistical models module and when to use each module. With tanks, the
+tank is the experimental unit: use the Statistical models module.
 
-![Comparison of the groups: mean estimated by the model, 95 % CI and individual values.](figures/stats_comparison.png){width=100%}
+![Comparison of the groups: mean estimated by the model, 95% CI and individual values.](figures/stats_comparison.png){width=100%}
 
 ## 6. Multivariate analyses
 
 The Multivariate analyses module explores several variables measured on
 the same individuals: principal component analysis, correlation matrix and
 heatmap with hierarchical clustering, PERMANOVA with PERMDISP. It also
-integrates the variables into one index per group: the IBR-T index
-(Catteau et al., 2023), which integrates the variables that differ
-significantly from a reference group, or the original IBR (Beliaeff and
+integrates the variables into one index per group: an adaptation of the
+IBR-T index (Catteau et al., 2023) that integrates the variables differing
+significantly from a reference group (instead of using thresholds), or the original IBR (Beliaeff and
 Burgeot, 2002) when there is no reference group.
 
 ![Star plot of the IBR-T index (Multivariate analyses module).](figures/ibrt.png){width=100%}

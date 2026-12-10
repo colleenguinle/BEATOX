@@ -491,7 +491,7 @@ beatox_sod <- function(files, layouts, sample_table, curve_for = NULL,
       source
     )
     specific <- attached$data |>
-      mutate(`SOD specific activity (U/mg proteins)` = `Mean SOD activity (U/mL)` / `Protein concentration (mg/mL)`)
+      mutate(`SOD specific activity (U/mg protein)` = `Mean SOD activity (U/mL)` / `Protein concentration (mg/mL)`)
   }
   new_result(list(
     calibration = fits,
@@ -513,7 +513,7 @@ beatox_sod <- function(files, layouts, sample_table, curve_for = NULL,
 #' Runs the complete calculation of the LOOH module: import of the
 #' readings before and after Fe(II), TBH calibration curve(s), TBH
 #' equivalents of the technical replicates, means per sample and, when
-#' protein concentrations are given, LOOH per mg of proteins.
+#' protein concentrations are given, LOOH per mg of protein.
 #'
 #' Every plate may hold blanks, standards and samples, in any combination
 #' (see [beatox_proteins()]): each plate with standards gives a calibration

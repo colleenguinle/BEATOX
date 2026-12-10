@@ -8,8 +8,14 @@ looh_principle_ui <- function() div(
   p(
     "Lipid hydroperoxides (LOOH) oxidize Fe", tags$sup("2+"), " into Fe",
     tags$sup("3+"), " in acidic medium. Fe", tags$sup("3+"), " forms a ",
-    "purple complex with xylenol orange (XO), which can be quantified at 620 nm ",
-    "(", ref_link("Arab and Steghens, 2004", "arab"), ")."
+    "purple complex with xylenol orange (XO), with an absorption maximum at about ",
+    "560\u2013580 nm (", ref_link("Arab and Steghens, 2004", "arab"), ": 570 nm, with ",
+    "700 nm as reference wavelength). In tissue extracts the maximum can shift to ",
+    "longer wavelengths (phospholipids); the module was developed with readings at ",
+    "620 nm (protocol optimized for mussel digestive gland). The results are expressed ",
+    "in TBH equivalents from the calibration curve, so no extinction coefficient is ",
+    "needed and any wavelength of the complex can be used, provided that the TBH ",
+    "standards and the samples are read at the same wavelength, kept for the whole study."
   ),
 
   tags$ul(
@@ -23,7 +29,7 @@ looh_principle_ui <- function() div(
     tags$li(
       strong("\u0394Abs = Abs after Fe(II) \u2212 Abs before Fe(II): "),
       "calculated for every well, it removes the absorbance of the sample ",
-      "itself"
+      "itself."
     )
   )
 )
@@ -66,13 +72,13 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
             strong("Standards: "), code("Std"),
             " followed by the TBH concentration ", strong("in the tubes"),
             " (\u00b5M): ",
-            code("Std1600"), ", ", code("Std800"), ", ", code("Std400"), ", ",
+            code("Std800"), ", ", code("Std400"), ", ",
             code("Std200"), ", ", code("Std100"), ", ", code("Std50"), ", ",
             code("Std25"), ", ", code("Std12.5"), ", ", code("Std6.25")
           ),
           tags$li(strong("Samples: "), "any name chosen by the user. ",
           "Use the same SampleIDs as in the protein file (or the Proteins module), so that ",
-          "protein concentrations can be matched automatically to calculate the LOOH concentration per mg of proteins (tab 05. LOOH Concentration)."),
+          "protein concentrations can be matched automatically to calculate the LOOH concentration per mg of protein (tab 05. LOOH Concentration)."),
           tags$li(
             strong("Technical replicates: "),
             "replicate wells of the same sample must use the same SampleID."
@@ -86,7 +92,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
         "looh_", "plate_smp_table", "validate_plate_smp", "plate_smp_status",
         help = "Enter or paste the Blank, Std and sample identifiers directly into the 96-well plate.",
         n = if (example) 1 + length(EXAMPLE_SETTINGS$looh$smp_layouts) else 1,
-        brush_labels = c("Blank", "Std1600", "Std800", "Std400", "Std200", "Std100", "Std50", "Std25", "Std12.5", "Std6.25"),
+        brush_labels = c("Blank", "Std800", "Std400", "Std200", "Std100", "Std50", "Std25", "Std12.5", "Std6.25"),
         plate_label = "Plate",
         intro = p(em(
           "All the technical replicates of a sample must be on the same plate. With ",
@@ -435,7 +441,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
     ),
 
 
-    ## Tab 05 - Looh concentration (per mg of proteins) -----------------------
+    ## Tab 05 - Looh concentration (per mg of protein) -----------------------
 
     tabPanel(
       "05. LOOH Concentration",
@@ -448,18 +454,18 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
         h3("Calculation steps of the LOOH concentration"),
 
         calc_step(
-          1, "LOOH concentration expressed as \u00b5mol per mg of proteins",
+          1, "LOOH concentration expressed as \u00b5mol per mg of protein",
           "LOOH<sub>\u00b5mol</sub> = LOOH<sub>TBH eq</sub> / ([Proteins] \u00d7 10<sup>3</sup>)",
           "[Proteins] is multiplied by 10", tags$sup("3"), " to obtain mg/L.",
           extra = param_table(list(
-            c("LOOH<sub>\u00b5mol</sub>", "\u00b5mol TBH eq/mg proteins", "LOOH concentration per mg of proteins."),
+            c("LOOH<sub>\u00b5mol</sub>", "\u00b5mol TBH eq/mg protein", "LOOH concentration per mg of protein."),
             c("LOOH<sub>TBH eq</sub>", "\u00b5M (\u00b5mol/L of extract)", "Mean LOOH concentration of the sample, expressed as TBH equivalents (tab 04. TBH Equivalents)."),
             c("[Proteins]", "mg/mL (= g/L)", "Protein concentration of the pure extract.")
           ))
         ),
 
         calc_step(
-          2, "Conversion into nmol per mg of proteins",
+          2, "Conversion into nmol per mg of protein",
           "LOOH<sub>nmol</sub> = LOOH<sub>\u00b5mol</sub> \u00d7 10<sup>3</sup>"
         ),
 

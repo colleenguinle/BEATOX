@@ -134,11 +134,11 @@ test_that("the generated R script reproduces the results of every module", {
     expect_equal(a, b, tolerance = 1e-10)
   }
   same(env$prot$means, app$prot, c("SampleID", "Mean protein concentration (mg/mL)", "N_used"))
-  same(env$ache$specific, app$ache, c("SampleID", "AChE specific activity (nmol ASCh/min/mg proteins)"))
-  same(env$gst$specific, app$gst, c("SampleID", "GST specific activity (nmol GS-DNB/min/mg proteins)"))
+  same(env$ache$specific, app$ache, c("SampleID", "AChE specific activity (nmol ASCh/min/mg protein)"))
+  same(env$gst$specific, app$gst, c("SampleID", "GST specific activity (nmol GS-DNB/min/mg protein)"))
   same(env$catalase$specific, app$cat, c("SampleID", CAT_SPECIFIC_COL))
-  same(env$sod$specific, app$sod, c("SampleID", "SOD specific activity (U/mg proteins)"))
-  same(env$looh$final, app$looh, c("SampleID", "LOOH (nmol TBH/mg proteins)"))
+  same(env$sod$specific, app$sod, c("SampleID", "SOD specific activity (U/mg protein)"))
+  same(env$looh$final, app$looh, c("SampleID", "LOOH (nmol TBH/mg protein)"))
 
   cols <- c("Variable", "F", "p value", "Significant comparisons")
   expect_equal(env$stats$summary[, cols], app$stats[, cols], tolerance = 1e-8)

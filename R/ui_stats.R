@@ -22,7 +22,7 @@ stats_strategy_ui <- function() tagList(
       "these preliminary tests are very often unreliable. Experts now recommend another ",
       "approach: building ", strong("one statistical model"), " that describes ",
       "how the experiment was done and how the data vary, then comparing the experimental ",
-      "groups inside this model (", stats_cite("Daniels et al. 2025", STATS_DOI[["daniels"]]), "; ",
+      "groups inside this model (", stats_cite("Daniels et al. 2026", STATS_DOI[["daniels"]]), "; ",
       stats_cite("Moe et al. 2025", STATS_DOI[["moe"]]), "). ",
       "The models used here are generalized linear (mixed) models: ",
       strong("GLM"), " or ", strong("GLMM"), " (", stats_cite("Bolker et al. 2009", STATS_DOI[["bolker"]]),
@@ -70,7 +70,7 @@ stats_strategy_ui <- function() tagList(
       "this kind of data, hence it is the default model for our statistical strategy. ",
       "Your data are not transformed: the model works on the values you measured, ",
       "as recommended by ",
-      stats_cite("Daniels et al. (2025)", STATS_DOI[["daniels"]]), "."
+      stats_cite("Daniels et al. (2026)", STATS_DOI[["daniels"]]), "."
     ),
     p(
       "With the ", strong("Gamma model", .noWS = "after"), ", the effect of a group is expressed ",
@@ -95,10 +95,10 @@ stats_strategy_ui <- function() tagList(
     "4. Checking that the model fits",
     p(
       "Instead of a normality test, the module provides diagnostic plots of the ",
-      strong("residuals"), " (the part of the variance unexplained by the model). ",
-      "These are computed as randomized quantile residuals, ",
-      stats_cite("Dunn & Smyth 1996", STATS_DOI[["dunn"]]), " ensuring they can be ",
-      "interpreted identically regardless of the underlying distribution. ",
+      strong("residuals"), " (the part of each value not explained by the model). ",
+      "These are computed as (randomized) quantile residuals (",
+      stats_cite("Dunn & Smyth 1996", STATS_DOI[["dunn"]]), "), which can be ",
+      "interpreted in the same way whatever the distribution of the model. ",
       "If the model fits the data appropriately, the points of the Q-Q plot follow ",
       "the diagonal reference line and the residuals look similar (i.e., they display ", 
       "homoscedasticity) across all groups."
@@ -113,8 +113,9 @@ stats_strategy_ui <- function() tagList(
         "overall effect."
       ),
       tags$li(
-        "The tests rely on the number of ", strong("experimental units"), " (e.g., tanks or ",
-        "individuals), not the number of sampled individuals. Wald F and t tests are computed ",
+        "The tests rely on the number of ", strong("experimental units"), " (tanks, or ",
+        "individuals when there is no Tank column), not on the number of individuals ",
+        "sampled. Wald F and t tests are computed ",
         "using degrees of freedom, defined as the number of experimental units minus the number of groups ",
         "(e.g., for 3 groups \u00d7 3 tanks, it is 9 \u2212 3 = 6 degrees of freedom). ",
         "This is more cautious than the asymptotic tests, which would mistakenly treat the variability ",
@@ -127,11 +128,12 @@ stats_strategy_ui <- function() tagList(
       ),
       tags$li(
         "An optional ", strong("permutation test"), " (unchecked by default) re-evaluates ",
-        "the global test without any assumption on the distribution. It is a robustness check: ",
-        "if both tests agree, the conclusion is solid; if not, the module warns you. ",
+        "the global test without assuming a distribution (it only assumes exchangeable ",
+        "experimental units). It is a robustness check: if both tests agree, the conclusion ",
+        "does not depend on the chosen distribution; if not, the module warns you. ",
         "This permutation test is not required to conclude, and it needs at least four ",
         "tanks per group for the pairwise comparisons to reach p < 0.05. With fewer ",
-        "tanks, the number of unique combinations is limited (1,680 for 3 groups \u00d7 3 tanks). ",
+        "tanks, the number of distinct allocations is limited (280 for 3 groups \u00d7 3 tanks). ",
         "In such cases, the module enumerates all possible allocations via an exact test, ",
         "and reports the smallest achievable p-value."
       )
@@ -141,9 +143,10 @@ stats_strategy_ui <- function() tagList(
   stats_section(
     "6. How large is the effect?",
     p(
-      "A p-value only indicates whether an effect is likely to be real, not ",
-      "whether it is large. Each comparison is therefore expressed as a ",
-      strong("% change vs the control with its 95% confidence interval"),
+      "A p-value only indicates how compatible the data are with no effect, not ",
+      "how large the effect is. Each comparison is therefore expressed as a ",
+      strong("% change vs the control with its confidence interval"),
+      " (1 − α, i.e., 95% by default)",
       " (the range of plausible values for the true effect). A wide interval ",
       "means that the effect size is poorly known, usually because of a limited ",
       "number of experimental units (tanks or individuals). The R\u00b2 coefficient ",
@@ -157,7 +160,8 @@ stats_strategy_ui <- function() tagList(
     "7. How to read the graph",
     p(
       "The recommended graph displays, for each group, the ", strong("mean "),
-      strong("estimated by the model along with its 95% confidence interval"),
+      strong("estimated by the model along with its confidence interval"),
+      " (1 − α, 95% by default)",
       " (colored point and bar). The individual values (biological ",
       "replicates) can be added next to it. When the sample size is small, displaying ",
       "every observation is highly recommended, as a summary alone does not highlight ",
@@ -175,7 +179,7 @@ stats_strategy_ui <- function() tagList(
       "be excluded only if there is a clear ", strong("biological or technical reason"),
       " to question its validity (e.g., a pipetting error, a degraded sample), never ",
       "because it is extreme or alters the final statistical result (",
-      stats_cite("Daniels et al. 2025", STATS_DOI[["daniels"]]), "). ",
+      stats_cite("Daniels et al. 2026", STATS_DOI[["daniels"]]), "). ",
       "Every data removal must be explicitly justified, and a sensitivity analysis ",
       "should be performed to demonstrate its impact on the conclusions."
     )
@@ -195,7 +199,7 @@ stats_strategy_ui <- function() tagList(
     "10. Influence of protein normalization",
     p(
       "Biochemical variables (e.g., enzyme activities) are routinely normalized by the protein content of the ",
-      "extract (e.g., nmol/min/mg proteins), which inherently assumes a strict ",
+      "extract (e.g., nmol/min/mg protein), which inherently assumes a strict ",
       "proportionality between the two. However, if the protein content itself varies ",
       "significantly between groups, a treatment effect on protein levels may ",
       "artificially appear as an effect on the normalized variable. Consequently, ",
@@ -284,13 +288,15 @@ stats_reading_help_ui <- function() div(
       strong("Global test: "), "does the group have an effect at all? It is ",
       "written ", code("F(df1, df2) = value, p = ..."), ": df1 = number of ",
       "groups - 1; df2 = number of experimental units (tanks, or biological ",
-      "replicates without tanks) - number of groups. p < 0.05 = significant effect."
+      "replicates without tanks) - number of groups. p < α (0.05 by default) = significant effect."
     ),
     tags$li(
       strong("Pairwise comparisons: "), "which groups differ? Read the ",
-      strong("Change (%)"), " and its confidence interval (CI): if the CI does ",
-      "not include 0 %, the difference is significant. The p-values are ",
-      "adjusted because several comparisons are made."
+      strong("Change (%)"), " and its confidence interval (CI), which shows the size ",
+      "of the effect. Use the adjusted p-value to decide on significance: the CIs are ",
+      "simultaneous (Tukey or Bonferroni), slightly more conservative than the ",
+      "Holm-adjusted p-values, so a significant comparison can have a CI that just ",
+      "includes 0 %. The p-values are adjusted because several comparisons are made."
     ),
     tags$li(
       strong("Effect sizes: "), "how large is the effect? ",
@@ -303,7 +309,7 @@ stats_reading_help_ui <- function() div(
     tags$li(
       strong("Permutation test (optional): "), "a check that does not depend on the ",
       "distribution, useful when the distribution diagnostics are borderline. If it ",
-      "agrees with the model, the conclusion is solid; if not, report both and ",
+      "agrees with the model, the conclusion does not depend on the distribution; if not, report both and ",
       "interpret with caution. The tank effect itself is handled by the random ",
       "effect of the model (see the ICC), not by this test."
     )
@@ -392,7 +398,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
           tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual, i.e., per biological replicate)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), "): group of the individual: experimental condition (e.g., ",
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual: experimental condition (e.g., ",
                   code("Control"), ", ", code("Exposed"), ") or sampling site / station."),
           tags$li(
             strong("Column "), code("Tank"), " (OPTIONAL): tank name (e.g., ",
@@ -689,13 +695,14 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         "measure of variability depends on the distribution chosen in tab 02. Choice of distribution: the ",
         strong("coefficient of variation (CV = standard deviation / mean)"), " with the ",
         "Gamma model; the ", strong("standard deviation (SD)"), " with the Gaussian model. ",
-        "In the case of tanks, this refers to inter-individual variability within the tanks."
+        "When individuals are kept in tanks, this refers to inter-individual variability within the tanks."
       ),
       p(
-        "To obtain reliable estimates, at least 5 biological replicates per treatment are ",
-        "required and, in the case of tanks, at least 2 biological replicates per tank (a ",
-        "tank containing a single individual provides no information on inter-individual ",
-        "variability)."
+        "For reliable estimates, we recommend at least 4 degrees of freedom within each ",
+        "group (e.g., 5 individuals, or 3 tanks × 3 individuals: (3 − 1) × 3 = 6) and, ",
+        "when individuals are kept in tanks, at least 2 individuals per tank (a tank ",
+        "containing a single individual provides no information on inter-individual ",
+        "variability). The module warns when there are fewer than 4."
       ),
       uiOutput("stats_variability_ui"),
       div(
@@ -703,7 +710,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "How to read these results"),
         tags$ol(
           tags$li(
-            strong("Global test: "), "p < 0.05 means that at least one group has an ",
+            strong("Global test: "), "p < α (0.05 by default) means that at least one group has an ",
             "inter-individual variability different from the others."
           ),
           tags$li(
