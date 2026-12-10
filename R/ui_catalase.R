@@ -12,8 +12,8 @@ cat_tab_ui <- function(example = FALSE) {
     h1("Catalase activity (CAT)"),
 
     p(
-      "Complete workflow for the determination of catalase activity (",
-      ref_link("Claiborne, 1985", "claiborne"), ")."
+      span("Complete workflow for the determination of catalase activity (", .noWS = "after"),
+      ref_link("Claiborne, 1985", "claiborne"), span(").", .noWS = "before")
     ),
 
     bs4Dash::tabsetPanel(
@@ -118,9 +118,9 @@ cat_tab_ui <- function(example = FALSE) {
 
         p(
           "One row per measurement. Check and complete the ", strong("SampleID"),
-          " (", code("Blank"), " for the blank; the same SampleID for the technical ",
+          span(" (", .noWS = "after"), code("Blank"), " for the blank; the same SampleID for the technical ",
           "replicates), the ", strong("volume of extract"), " in the cuvette (\u00b5L) and the ",
-          strong("dilution factor"), " of the extract before the assay (", code("1"),
+          strong("dilution factor"), span(" of the extract before the assay (", .noWS = "after"), code("1"),
           " = no dilution; ", code("16"), " or ", code("1/16"), " = 16-fold dilution)."
         ),
 
@@ -360,7 +360,7 @@ cat_tab_ui <- function(example = FALSE) {
           )),
           p(
             "This is the protocol formula, CAT activity", tags$sub("cuvette"), " / (C", tags$sub("prot"),
-            " \u00d7 V", tags$sub("sample"), "), rewritten per mL of extract."
+            " \u00d7 V", tags$sub("sample"), span("), rewritten per mL of extract.", .noWS = "before")
           ),
           p(
             "[Proteins] are matched to each sample by its SampleID. They must ",

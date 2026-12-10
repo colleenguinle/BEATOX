@@ -159,8 +159,8 @@ bibliography_tab_ui <- function() {
     ),
     h2("How to cite BEATOX"),
     p(
-      "Guinle C (", BEATOX_YEAR, ") BEATOX: Biochemical Endpoint Analysis ",
-      "Toolkit for Ecotoxicology. R package version ", BEATOX_VERSION, ". ",
+      span("Guinle C (", .noWS = "after"), BEATOX_YEAR, span(") BEATOX: Biochemical Endpoint Analysis ", .noWS = "before"),
+      "Toolkit for Ecotoxicology. R package version ", BEATOX_VERSION, span(". ", .noWS = "before"),
       "In R, ", code("citation(\"BEATOX\")"), " gives the reference in BibTeX format."
     )
   )

@@ -101,7 +101,7 @@ sidebar_info_ui <- function(example = FALSE) {
       id = "sidebar-info-body", class = "collapse",
       tags$a(href = BEATOX_GITHUB, target = "_blank", icon("github"), " GitHub"),
       tags$a(href = paste0(BEATOX_GITHUB, "/issues"), target = "_blank", icon("bug"), " Report a problem"),
-      span(HTML("&copy; "), BEATOX_AUTHOR, " (", tags$a(href = BEATOX_ORCID, target = "_blank", class = "orcid-link", "ORCID", .noWS = "outside"), ")"),
+      span(HTML("&copy; "), BEATOX_AUTHOR, span(" (", .noWS = "after"), tags$a(href = BEATOX_ORCID, target = "_blank", class = "orcid-link", "ORCID", .noWS = "outside"), span(")", .noWS = "before")),
       span(BEATOX_YEAR, " - Version ", BEATOX_VERSION)
     )
   )
@@ -146,8 +146,8 @@ home_tab_ui <- function(example = FALSE) {
       tags$li(
         strong("Kinetic readings "), "(SOD, GST and AChE activities): a time column whose ",
         "header starts with 'Time' (values in seconds, or in minutes when the header ",
-        "says 'min', or h:mm:ss) and one column per well, named after the well (",
-        code("A01", .noWS = "outside"), " or ", code("A1", .noWS = "outside"), "). ",
+        span("says 'min', or h:mm:ss) and one column per well, named after the well (", .noWS = "after"),
+        code("A01", .noWS = "outside"), " or ", code("A1", .noWS = "outside"), span("). ", .noWS = "before"),
         downloadLink("download_template_kinetic", "Download the template")
       ),
       tags$li(
@@ -168,7 +168,7 @@ home_tab_ui <- function(example = FALSE) {
       "In the plate modules, the plate layout (tab 01) can be skipped when the ",
       "data file contains it: sheet 'Layout definitions' of the Varioskan exports, ",
       "or, for other plate readers, a sheet whose name contains ", code("Layout", .noWS = "outside"),
-      ", containing the well names laid out as a 96-well plate."
+      span(", containing the well names laid out as a 96-well plate.", .noWS = "before")
     ),
     check_details("Units of the results of each module", units_table_ui()),
     h3("Good practice"),

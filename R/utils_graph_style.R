@@ -433,7 +433,7 @@ graph_style_server <- function(input, output, session, prefix, conditions, defau
         )
       })),
       if (length(col$invalid) > 0) {
-        p(class = "warning-text", "Invalid code for: ", paste(col$invalid, collapse = ", "), ".")
+        p(class = "warning-text", "Invalid code for: ", paste(col$invalid, collapse = ", "), span(".", .noWS = "before"))
       }
     )
   })

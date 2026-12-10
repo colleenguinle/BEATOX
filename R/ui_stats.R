@@ -22,12 +22,12 @@ stats_strategy_ui <- function() tagList(
       "these preliminary tests are very often unreliable. Experts now recommend another ",
       "approach: building ", strong("one statistical model"), " that describes ",
       "how the experiment was done and how the data vary, then comparing the experimental ",
-      "groups inside this model (", stats_cite("Daniels et al. 2026", STATS_DOI[["daniels"]]), "; ",
-      stats_cite("Moe et al. 2025", STATS_DOI[["moe"]]), "). ",
+      span("groups inside this model (", .noWS = "after"), stats_cite("Daniels et al. 2026", STATS_DOI[["daniels"]]), span("; ", .noWS = "before"),
+      stats_cite("Moe et al. 2025", STATS_DOI[["moe"]]), span("). ", .noWS = "before"),
       "The models used here are generalized linear (mixed) models: ",
-      strong("GLM"), " or ", strong("GLMM"), " (", stats_cite("Bolker et al. 2009", STATS_DOI[["bolker"]]),
-      "), fitted with the R package glmmTMB (",
-      stats_cite("Brooks et al. 2017", STATS_DOI[["brooks"]]), ")."
+      strong("GLM"), " or ", strong("GLMM"), span(" (", .noWS = "after"), stats_cite("Bolker et al. 2009", STATS_DOI[["bolker"]]),
+      span("), fitted with the R package glmmTMB (", .noWS = c("before", "after")),
+      stats_cite("Brooks et al. 2017", STATS_DOI[["brooks"]]), span(").", .noWS = "before")
     )
   ),
 
@@ -39,7 +39,7 @@ stats_strategy_ui <- function() tagList(
       "from different tanks. Counting them as independent experimental units overestimates ",
       "the amount of information in the data and produces ",
       "false 'significant' results. This error is called ",
-      strong("pseudoreplication"), " (", stats_cite("Hurlbert 1984", STATS_DOI[["hurlbert"]]), ")."
+      strong("pseudoreplication"), span(" (", .noWS = "after"), stats_cite("Hurlbert 1984", STATS_DOI[["hurlbert"]]), span(").", .noWS = "before")
     ),
     tags$ul(
       tags$li(
@@ -53,8 +53,8 @@ stats_strategy_ui <- function() tagList(
       )
     ),
     p(
-      "With few tanks, the variance between tanks can be estimated as zero (",
-      strong("singular fit", .noWS = "after"), "). This is frequent and not an error: the module ",
+      span("With few tanks, the variance between tanks can be estimated as zero (", .noWS = "after"),
+      strong("singular fit", .noWS = "after"), span("). This is frequent and not an error: the module ", .noWS = "before"),
       "flags it, and the group effect is still tested at the level of the tanks ",
       "(point 5)."
     )
@@ -70,10 +70,10 @@ stats_strategy_ui <- function() tagList(
       "this kind of data; it is therefore the default model of this module. ",
       "Your data are not transformed: the model works on the values you measured, ",
       "as recommended by ",
-      stats_cite("Daniels et al. (2026)", STATS_DOI[["daniels"]]), "."
+      stats_cite("Daniels et al. (2026)", STATS_DOI[["daniels"]]), span(".", .noWS = "before")
     ),
     p(
-      "With the ", strong("Gamma model", .noWS = "after"), ", the effect of a group is expressed ",
+      "With the ", strong("Gamma model", .noWS = "after"), span(", the effect of a group is expressed ", .noWS = "before"),
       "as a percentage change (e.g., 'the group increases GST by 45% compared ",
       "with the control'). Conversely, the alternative ", strong("Gaussian model"),
       " (the classical 'normal' model) expresses the effect as an absolute difference ",
@@ -83,7 +83,7 @@ stats_strategy_ui <- function() tagList(
     p(
       "Important: the choice of distribution depends on how individuals vary ", 
       em("around the mean of their own experimental treatment", .noWS = "after"),
-      ", not on the overall shape of all values pooled together. ",
+      span(", not on the overall shape of all values pooled together. ", .noWS = "before"),
       "If a treatment doubles the activity, the pooled values will inevitably ",
       "appear spread out due to the treatment effect itself. This is why tab 02. Choice of distribution ",
       "compares both distributions using the full model. It does not show any treatment p-value, ",
@@ -96,8 +96,8 @@ stats_strategy_ui <- function() tagList(
     p(
       "Instead of a normality test, the module provides diagnostic plots of the ",
       strong("residuals"), " (the part of each value not explained by the model). ",
-      "These are computed as (randomized) quantile residuals (",
-      stats_cite("Dunn & Smyth 1996", STATS_DOI[["dunn"]]), "), which can be ",
+      span("These are computed as (randomized) quantile residuals (", .noWS = "after"),
+      stats_cite("Dunn & Smyth 1996", STATS_DOI[["dunn"]]), span("), which can be ", .noWS = "before"),
       "interpreted in the same way whatever the distribution of the model. ",
       "If the model fits the data appropriately, the points of the Q-Q plot follow ",
       "the diagonal reference line and the residuals have a similar spread ", 
@@ -147,12 +147,12 @@ stats_strategy_ui <- function() tagList(
       "how large the effect is. Each comparison is therefore expressed as a ",
       strong("% change vs the control with its confidence interval"),
       " (1 \u2212 \u03b1, i.e., 95% by default)",
-      ": the range of plausible values for the true effect. A wide interval ",
+      span(": the range of plausible values for the true effect. A wide interval ", .noWS = "before"),
       "means that the effect size is poorly known, usually because of a limited ",
       "number of experimental units (tanks or individuals). The R\u00b2 coefficient ",
       "represents the proportion of variation explained by the group, ",
       "while the ICC (intraclass correlation coefficient) represents the proportion attributable to differences between tanks ",
-      "(", stats_cite("Nakagawa et al. 2017", STATS_DOI[["nakagawa"]]), ")."
+      span("(", .noWS = "after"), stats_cite("Nakagawa et al. 2017", STATS_DOI[["nakagawa"]]), span(").", .noWS = "before")
     )
   ),
 
@@ -162,11 +162,11 @@ stats_strategy_ui <- function() tagList(
       "The recommended graph displays, for each group, the ", strong("mean "),
       strong("estimated by the model along with its confidence interval"),
       " (1 \u2212 \u03b1, 95% by default)",
-      ", shown as a colored point and bar. The individual values (biological ",
+      span(", shown as a colored point and bar. The individual values (biological ", .noWS = "before"),
       "replicates) can be added next to it. When the sample size is small, displaying ",
       "every observation is highly recommended, because a summary alone does not show ",
-      "how few data there are (", stats_cite("Weissgerber et al. 2015", STATS_DOI[["weissgerber"]]),
-      "). Boxplots (representing the median and quartiles of the individual values) are ",
+      span("how few data there are (", .noWS = "after"), stats_cite("Weissgerber et al. 2015", STATS_DOI[["weissgerber"]]),
+      span("). Boxplots (representing the median and quartiles of the individual values) are ", .noWS = "before"),
       "available as an option, though they remain unreliable with fewer than 10 ",
       "values per group."
     )
@@ -178,8 +178,8 @@ stats_strategy_ui <- function() tagList(
       "Unusual values are flagged but never removed automatically. A value should ",
       "be excluded only if there is a clear ", strong("biological or technical reason"),
       " to question its validity (e.g., a pipetting error, a degraded sample), never ",
-      "because it is extreme or alters the final statistical result (",
-      stats_cite("Daniels et al. 2026", STATS_DOI[["daniels"]]), "). ",
+      span("because it is extreme or alters the final statistical result (", .noWS = "after"),
+      stats_cite("Daniels et al. 2026", STATS_DOI[["daniels"]]), span("). ", .noWS = "before"),
       "Every data removal must be explicitly justified, and a sensitivity analysis ",
       "should be performed to demonstrate its impact on the conclusions."
     )
@@ -190,7 +190,7 @@ stats_strategy_ui <- function() tagList(
     p(
       "An experimental treatment can alter the degree of variability among individuals ",
       "without changing the mean; such a change can be an early indicator of stress ",
-      "(", stats_cite("Szab\u00f3 et al. 2021", STATS_DOI[["szabo"]]), "). ",
+      span("(", .noWS = "after"), stats_cite("Szab\u00f3 et al. 2021", STATS_DOI[["szabo"]]), span("). ", .noWS = "before"),
       "Tab 04. Inter-individual variability tests whether this variability differs between groups."
     )
   ),
@@ -213,7 +213,7 @@ stats_strategy_ui <- function() tagList(
     p(
       "Each variable is analyzed with its own model. With a significance ",
       "threshold of 0.05 (default; it can be changed in the settings), each test has a 5% risk of detecting an effect that does ",
-      "not exist (a ", strong("false positive", .noWS = "after"), ", or type I error). ",
+      "not exist (a ", strong("false positive", .noWS = "after"), span(", or type I error). ", .noWS = "before"),
       "When several variables are analyzed in the same study (e.g., 5 to 12), ",
       "the probability that at least one of them appears significant by chance alone increases; ",
       "this is known as the ", strong("multiple testing"), " problem."
@@ -245,7 +245,7 @@ stats_outlier_help_ui <- function() div(
   p(
     "The values marked ", strong("Yes"), " in the column ", strong("Potential outlier"),
     " have a quantile residual beyond \u00b1 ", STATS_EXTREME_RESIDUAL,
-    ": they are unusual for the fitted model. Removing them is ",
+    span(": they are unusual for the fitted model. Removing them is ", .noWS = "before"),
     HTML("<strong>optional</strong>. A value should only be removed if a "),
     strong("biological or technical reason"), " calls into question the ",
     "plausibility of the result, never because it is extreme, increases the ",
@@ -286,7 +286,7 @@ stats_reading_help_ui <- function() div(
   tags$ol(
     tags$li(
       strong("Global test: "), "does the group have an effect at all? It is ",
-      "written ", code("F(df1, df2) = value, p = ..."), ": df1 = number of ",
+      "written ", code("F(df1, df2) = value, p = ..."), span(": df1 = number of ", .noWS = "before"),
       "groups - 1; df2 = number of experimental units (tanks, or biological ",
       "replicates without tanks) - number of groups. p < \u03b1 (0.05 by default) = significant effect."
     ),
@@ -397,12 +397,12 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         class = "nomenclature-box",
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
-          tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual, i.e., per biological replicate)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual, i.e., the experimental condition (e.g., ",
-                  code("Control"), ", ", code("Exposed"), ") or sampling site / station."),
+          tags$li(strong("Column "), code("Sample"), span(": individual identifier (one row per individual, i.e., per biological replicate).", .noWS = "before")),
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), span(", ", .noWS = "before"), code("Condition"), " or ", code("Site"), span(", used in this order of priority): group of the individual, i.e., the experimental condition (e.g., ", .noWS = "before"),
+                  code("Control"), span(", ", .noWS = "before"), code("Exposed"), span(") or sampling site / station.", .noWS = "before")),
           tags$li(
             strong("Column "), code("Tank"), " (OPTIONAL): tank name (e.g., ",
-            code("T1"), "). Provide it when individuals were kept in tanks: the tank effect is ",
+            code("T1"), span("). Provide it when individuals were kept in tanks: the tank effect is ", .noWS = "before"),
             "then included in the model. Omit it when there are no tanks (e.g., individuals ",
             "collected in the field). Each tank name must belong to a single group."
           ),
@@ -410,16 +410,16 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
             strong("Following columns: "), "one column per variable, one numeric value per cell. ",
             "Values must be strictly positive: negative or zero values are replaced by NA (and listed)."
           ),
-          tags$li(strong("Missing values: "), "empty cell or ", code("NA"), "."),
+          tags$li(strong("Missing values: "), "empty cell or ", code("NA"), span(".", .noWS = "before")),
           tags$li(
-            strong("File formats: "), code(".csv"), " / ", code(".txt"), " (separator ", code(";"), ", ",
+            strong("File formats: "), code(".csv"), " / ", code(".txt"), " (separator ", code(";"), span(", ", .noWS = "before"),
             code(","), " or tab; decimal comma or point) or ", code(".xlsx"), " / ", code(".xls"),
             " (first sheet). Columns can be in any order."
           ),
           tags$li(
             strong("Units: "), "each variable calculated by a BEATOX module keeps the unit of that module ",
             "(see the table below); write the unit in your own notes or in ",
-            "the column name (e.g., ", code("CAT_U_mg"), "), since the graphs use the column name."
+            "the column name (e.g., ", code("CAT_U_mg"), span("), since the graphs use the column name.", .noWS = "before")
           )
         ),
         check_details("Units of the results of the BEATOX modules", units_table_ui()),
@@ -581,7 +581,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
             "individual values of this group vary more around their mean than the ",
             "model assumes (different inter-individual variability, see tab 04. Inter-individual variability). ",
             "Points beyond the red dotted lines (\u00b1 ",
-            STATS_EXTREME_RESIDUAL, ") are potential outliers and are labeled."
+            STATS_EXTREME_RESIDUAL, span(") are potential outliers and are labeled.", .noWS = "before")
           ),
           tags$li(
             strong("Observed vs predicted: "), "each point is an individual; ",
@@ -722,9 +722,9 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
             strong("Graph (default): "), "the variability of each group (point) ",
             "and its confidence interval (bar). The comparisons follow the option ",
             strong("Pairwise comparisons"), " chosen above. ", em("Each group vs reference"),
-            ": the dashed line is the variability of the reference group, and a star marks ",
+            span(": the dashed line is the variability of the reference group, and a star marks ", .noWS = "before"),
             "a group whose variability differs significantly from it. ", em("All pairs"),
-            ": brackets with stars mark the pairs of groups whose variability differs ",
+            span(": brackets with stars mark the pairs of groups whose variability differs ", .noWS = "before"),
             "significantly (see the table below)."
           ),
         )

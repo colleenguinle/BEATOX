@@ -8,8 +8,8 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
   h1("Protein concentration"),
 
   p(
-    "Complete workflow for protein quantification (",
-    ref_link("Bradford, 1976", "bradford"), ")."
+    span("Complete workflow for protein quantification (", .noWS = "after"),
+    ref_link("Bradford, 1976", "bradford"), span(").", .noWS = "before")
   ),
 
   bs4Dash::tabsetPanel(
@@ -43,11 +43,11 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
             strong("Standards: "),
             code("Std"),
             " followed by the concentration of bovine serum albumin (BSA) in mg/mL: ",
-            code("Std0.2"), ", ",
-            code("Std0.4"), ", ",
-            code("Std0.6"), ", ",
-            code("Std1.0"), ", ",
-            code("Std1.5"), ", ",
+            code("Std0.2"), span(", ", .noWS = "before"),
+            code("Std0.4"), span(", ", .noWS = "before"),
+            code("Std0.6"), span(", ", .noWS = "before"),
+            code("Std1.0"), span(", ", .noWS = "before"),
+            code("Std1.5"), span(", ", .noWS = "before"),
             code("Std2.0")
           ),
 

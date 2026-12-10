@@ -1520,7 +1520,7 @@ negative_values_ui <- function(df, value_col, what) {
   div(
     class = "warning-text",
     sum(neg), " technical replicate(s) have a negative ", what,
-    " (highlighted in the table below, Negative_value = Yes): ", paste(ids, collapse = ", "), ". ",
+    " (highlighted in the table below, Negative_value = Yes): ", paste(ids, collapse = ", "), span(". ", .noWS = "before"),
     "A negative value means a signal lower than the blank and has no biological meaning: check these ",
     "wells (pipetting, bubbles, sample below the detection limit) and remove them if needed by selecting ",
     "the rows and clicking \"Remove selected technical replicates\"."

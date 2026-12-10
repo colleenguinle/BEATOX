@@ -284,7 +284,7 @@ multi_server <- function(input, output, session, example = FALSE, log = NULL) {
     m <- multi_mat_pca()
     p(em(
       nrow(m$Z), " individuals, ", length(m$variables), " variables",
-      ". ",
+      span(". ", .noWS = "before"),
       multi_missing_text(m),
       if (length(m$dropped) > 0) paste0(" Variables not used (fewer than 3 values, or constant): ",
                                         paste(m$dropped, collapse = ", "), ".")
@@ -450,8 +450,8 @@ multi_server <- function(input, output, session, example = FALSE, log = NULL) {
         disp_sig <- res$permdisp$`p value` < res$alpha
         div(
           class = "formula-box",
-          p(strong("PERMANOVA: "), "pseudo-F = ", stats_fmt(res$global$`Pseudo-F`), ", R\u00b2 = ",
-            stats_fmt(res$global[["R\u00b2"]]), ", ", stats_p_text(res$global$`p value`), " (", res$permutations, " permutations)."),
+          p(strong("PERMANOVA: "), "pseudo-F = ", stats_fmt(res$global$`Pseudo-F`), span(", R\u00b2 = ", .noWS = "before"),
+            stats_fmt(res$global[["R\u00b2"]]), span(", ", .noWS = "before"), stats_p_text(res$global$`p value`), span(" (", .noWS = "after"), res$permutations, " permutations)."),
           p(class = if (sig) "success-text" else "",
             if (sig) "The groups differ significantly on the variables taken together." else
               "No significant multivariate difference between the groups."),

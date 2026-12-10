@@ -8,7 +8,7 @@ sod_blank_roles_ui <- function() div(
   p(
     "Mercaptoethanol reacts with the Mn-EDTA complex and ",
     "produces superoxide anions (O", tags$sub("2"), tags$sup("\u2022\u2212"),
-    "), which oxidize NADH: the absorbance at 340 nm decreases. SOD ",
+    span("), which oxidize NADH: the absorbance at 340 nm decreases. SOD ", .noWS = "before"),
     "removes superoxide anions and therefore inhibits NADH oxidation. ",
     "The SOD activity is measured as this % inhibition."
   ),
@@ -53,11 +53,11 @@ sod_unit_ui <- function() div(
   tags$ul(
     tags$li(
       strong("U/mL: unit of SOD activity"), " (result). The unit is based on the ",
-      "50% inhibition of the rate of NADH oxidation under the assay conditions (",
-      ref_link("Paoletti et al., 1986", "paoletti"), "; ", ineris_link(), "): an extract ",
+      span("50% inhibition of the rate of NADH oxidation under the assay conditions (", .noWS = "after"),
+      ref_link("Paoletti et al., 1986", "paoletti"), span("; ", .noWS = "before"), ineris_link(), span("): an extract ", .noWS = "before"),
       "has an activity of 1 U/mL when, loaded at the volume of the standards, it ",
       "inhibits the rate of NADH oxidation by 50%, like the standard at [SOD]",
-      tags$sub("50%"), "."
+      tags$sub("50%"), span(".", .noWS = "before")
     ),
     tags$li(
       strong("U std/mL: unit of the SOD standard"), " (commercial unit, ",
@@ -69,7 +69,7 @@ sod_unit_ui <- function() div(
 
   p(
     "The two units are not equivalent. The calibration curve gives [SOD]",
-    tags$sub("50%"), ", the concentration of standard (U std/mL) giving 50% ",
+    tags$sub("50%"), span(", the concentration of standard (U std/mL) giving 50% ", .noWS = "before"),
     "inhibition, which corresponds by definition to 1 U/mL of SOD activity. ",
     "This equivalence is used to convert U std/mL into U/mL."
   )
@@ -85,7 +85,7 @@ sod_window_ui <- function(start_id, end_id) {
       "The % inhibition is a ratio of slopes, so every slope must be calculated ",
       "over the same time range, within the linear part of the kinetics. The ",
       "window below is applied to all wells (the closest kinetic time points are ",
-      "used). A window of at least 10 min is recommended (", ineris_link(), ")."
+      span("used). A window of at least 10 min is recommended (", .noWS = "after"), ineris_link(), span(").", .noWS = "before")
     ),
     fluidRow(
       column(3, numericInput(start_id, "Start of the window (min)",
@@ -106,8 +106,8 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
 
   p(
     "Complete workflow for the determination of SOD activity by inhibition of ",
-    "NADH oxidation (", ref_link("Paoletti et al., 1986", "paoletti"),
-    "), as adapted to microplates by ", ineris_link(), "."
+    span("NADH oxidation (", .noWS = "after"), ref_link("Paoletti et al., 1986", "paoletti"),
+    span("), as adapted to microplates by ", .noWS = "before"), ineris_link(), span(".", .noWS = "before")
   ),
 
   bs4Dash::tabsetPanel(
@@ -143,9 +143,9 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
             strong("Standards: "), code("Std"),
             " followed by the SOD concentration of the standard solution (U std/mL), ",
             "e.g., for the laboratory protocol: ",
-            code("Std10"), ", ", code("Std7"), ", ", code("Std5"), ", ",
-            code("Std3.5"), ", ", code("Std2.5"), ", ", code("Std1.25"), ", ",
-            code("Std0.625"), ". Duplicates are recommended."
+            code("Std10"), span(", ", .noWS = "before"), code("Std7"), span(", ", .noWS = "before"), code("Std5"), span(", ", .noWS = "before"),
+            code("Std3.5"), span(", ", .noWS = "before"), code("Std2.5"), span(", ", .noWS = "before"), code("Std1.25"), span(", ", .noWS = "before"),
+            code("Std0.625"), span(". Duplicates are recommended.", .noWS = "before")
           ),
           tags$li(
             strong("Samples: "), "any name chosen by the user. ",
@@ -160,7 +160,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
           tags$li(
             strong("Optional - same extract at several dilutions: "),
             "add ", code("_d"), " and the dilution factor to the name, e.g., ",
-            code("T1I1_d32"), " and ", code("T1I1_d64"), ". The activities of ",
+            code("T1I1_d32"), " and ", code("T1I1_d64"), span(". The activities of ", .noWS = "before"),
             "the pure extract obtained at each dilution are then compared ",
             "(dilution linearity check, below the table of dilution factors). These names must then match ",
             "those of the protein file."

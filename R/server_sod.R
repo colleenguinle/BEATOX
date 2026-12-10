@@ -1142,7 +1142,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
     if (is.null(chk)) {
       return(p(em(
         "Extract(s) analyzed at multiple dilutions: ", paste(series, collapse = ", "),
-        ". The activities of the pure extract obtained at each dilution will be ",
+        span(". The activities of the pure extract obtained at each dilution will be ", .noWS = "before"),
         "compared here once the SOD activities are calculated (tab 04. Enzyme Activity)."
       )))
     }

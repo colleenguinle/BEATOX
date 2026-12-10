@@ -260,8 +260,8 @@ uni_server <- function(input, output, session, example = FALSE, log = NULL) {
     div(
       class = "formula-box",
       p(
-        strong(res$label), ": ", res$n, " biological replicates in ", res$k, " groups (",
-        paste0(names(n_i), ": ", as.integer(n_i), collapse = "; "), ")."
+        strong(res$label), span(": ", .noWS = "before"), res$n, " biological replicates in ", res$k, span(" groups (", .noWS = "after"),
+        paste0(names(n_i), ": ", as.integer(n_i), collapse = "; "), span(").", .noWS = "before")
       ),
       div(class = "formula", res$test_line),
       p(
@@ -270,15 +270,15 @@ uni_server <- function(input, output, session, example = FALSE, log = NULL) {
         else paste0("p \u2265 ", res$alpha, ": no significant difference between the groups.")
       ),
       tags$ul(
-        tags$li(strong("Normality (Shapiro-Wilk): "), res$decision$normality, "."),
-        tags$li(strong("Homogeneity of variances (Levene): "), res$decision$homogeneity, "."),
+        tags$li(strong("Normality (Shapiro-Wilk): "), res$decision$normality, span(".", .noWS = "before")),
+        tags$li(strong("Homogeneity of variances (Levene): "), res$decision$homogeneity, span(".", .noWS = "before")),
         tags$li(strong("Test used: "), res$decision$choice),
         tags$li(
           strong("Effect size: "), res$global$`Effect size`, " = ",
-          stats_fmt(res$global$`Effect size value`), "."
+          stats_fmt(res$global$`Effect size value`), span(".", .noWS = "before")
         ),
-        if (res$k > 2) tags$li(strong("Pairwise comparisons: "), res$posthoc, "."),
-        tags$li(strong("Significant comparisons: "), pairs_txt, ".")
+        if (res$k > 2) tags$li(strong("Pairwise comparisons: "), res$posthoc, span(".", .noWS = "before")),
+        tags$li(strong("Significant comparisons: "), pairs_txt, span(".", .noWS = "before"))
       ),
       if (res$k > 2 && sig && nrow(sig_pw) == 0) {
         p(class = "warning-text",
@@ -315,7 +315,7 @@ uni_server <- function(input, output, session, example = FALSE, log = NULL) {
     o <- uni_ok_result()$outliers
     if (nrow(o) == 0) return(p(class = "success-text", "No potential outliers (Tukey's rule)."))
     p(class = "warning-text", style = "font-weight: 400;",
-      nrow(o), " potential outlier(s): ", paste0(o$Sample, " (", o$Group, ")", collapse = ", "), ". ",
+      nrow(o), " potential outlier(s): ", paste0(o$Sample, " (", o$Group, ")", collapse = ", "), span(". ", .noWS = "before"),
       "They are not removed automatically: remove a value only for a documented technical or ",
       "biological reason (see tab 00. Statistical strategy).")
   })

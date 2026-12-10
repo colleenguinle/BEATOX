@@ -147,7 +147,7 @@ cat_module_server <- function(id, tab_means, example = FALSE, log = NULL) {
       if (length(x$ignored) > 0) {
         notes <- c(notes, list(p(
           class = "warning-text",
-          "Files ignored (not .csv, .txt, .xlsx or .xls): ", paste(x$ignored, collapse = ", "), "."
+          "Files ignored (not .csv, .txt, .xlsx or .xls): ", paste(x$ignored, collapse = ", "), span(".", .noWS = "before")
         )))
       }
       short <- x$measurements[x$n_points < max(x$n_points)]
@@ -155,7 +155,7 @@ cat_module_server <- function(id, tab_means, example = FALSE, log = NULL) {
         notes <- c(notes, list(p(
           class = "warning-text",
           "Measurements with fewer time points than the others (missing values): ",
-          paste(short, collapse = ", "), "."
+          paste(short, collapse = ", "), span(".", .noWS = "before")
         )))
       }
       tagList(notes)
@@ -219,7 +219,7 @@ cat_module_server <- function(id, tab_means, example = FALSE, log = NULL) {
       if (nrow(bad) > 0) {
         msgs <- c(msgs, list(div(
           class = "warning-text",
-          "Invalid entries: ", paste0(bad$Measurement, " (", bad$Status, ")", collapse = ", "), "."
+          "Invalid entries: ", paste0(bad$Measurement, " (", bad$Status, ")", collapse = ", "), span(".", .noWS = "before")
         )))
       }
       if (!any(chk$SampleID %in% "Blank")) {
@@ -499,7 +499,7 @@ cat_module_server <- function(id, tab_means, example = FALSE, log = NULL) {
       div(
         class = "warning-text",
         "Activity lower than or equal to zero (slope not steeper than the slope of the Blank): ",
-        paste(neg, collapse = ", "), "."
+        paste(neg, collapse = ", "), span(".", .noWS = "before")
       )
     })
 

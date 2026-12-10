@@ -15,8 +15,8 @@ gst_tab_ui <- function(example = FALSE) {
     h1("Glutathione S-transferase activity (GST)"),
 
     p(
-      "Complete workflow for the determination of GST activity (",
-      ref_link("Habig et al., 1974", "habig"), ")."
+      span("Complete workflow for the determination of GST activity (", .noWS = "after"),
+      ref_link("Habig et al., 1974", "habig"), span(").", .noWS = "before")
     ),
 
     bs4Dash::tabsetPanel(

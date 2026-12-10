@@ -9,7 +9,7 @@ looh_principle_ui <- function() div(
     "Lipid hydroperoxides (LOOH) oxidize Fe", tags$sup("2+"), " into Fe",
     tags$sup("3+"), " in acidic medium. Fe", tags$sup("3+"), " forms a ",
     "purple complex with xylenol orange (XO), with an absorption maximum at about ",
-    "560\u2013580 nm (", ref_link("Arab and Steghens, 2004", "arab"), ": 570 nm, with ",
+    span("560\u2013580 nm (", .noWS = "after"), ref_link("Arab and Steghens, 2004", "arab"), span(": 570 nm, with ", .noWS = "before"),
     "700 nm as the reference wavelength). In tissue extracts, the maximum can shift to ",
     "longer wavelengths (because of phospholipids). The module was developed with readings at ",
     "620 nm (protocol optimized for mussel digestive gland). The results are expressed ",
@@ -22,9 +22,9 @@ looh_principle_ui <- function() div(
     tags$li(
       strong("Two readings per plate: "),
       "a first reading after the addition of xylenol orange and of the ",
-      "sample / standard / buffer (", em("before Fe(II)"), "), and a second ",
-      "reading 30 min after the addition of the Fe(II) solution (",
-      em("after Fe(II)"), ")."
+      span("sample / standard / buffer (", .noWS = "after"), em("before Fe(II)"), span("), and a second ", .noWS = "before"),
+      span("reading 30 min after the addition of the Fe(II) solution (", .noWS = "after"),
+      em("after Fe(II)"), span(").", .noWS = "before")
     ),
     tags$li(
       strong("\u0394Abs = Abs after Fe(II) \u2212 Abs before Fe(II): "),
@@ -43,8 +43,8 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
   h1("Lipid hydroperoxides (LOOH)"),
 
   p(
-    "Complete workflow for the determination of LOOH concentrations (",
-    ref_link("Arab and Steghens, 2004", "arab"), ")."
+    span("Complete workflow for the determination of LOOH concentrations (", .noWS = "after"),
+    ref_link("Arab and Steghens, 2004", "arab"), span(").", .noWS = "before")
   ),
 
   bs4Dash::tabsetPanel(
@@ -72,9 +72,9 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
             strong("Standards: "), code("Std"),
             " followed by the TBH concentration ", strong("in the tubes"),
             " (\u00b5M): ",
-            code("Std800"), ", ", code("Std400"), ", ",
-            code("Std200"), ", ", code("Std100"), ", ", code("Std50"), ", ",
-            code("Std25"), ", ", code("Std12.5"), ", ", code("Std6.25")
+            code("Std800"), span(", ", .noWS = "before"), code("Std400"), span(", ", .noWS = "before"),
+            code("Std200"), span(", ", .noWS = "before"), code("Std100"), span(", ", .noWS = "before"), code("Std50"), span(", ", .noWS = "before"),
+            code("Std25"), span(", ", .noWS = "before"), code("Std12.5"), span(", ", .noWS = "before"), code("Std6.25")
           ),
           tags$li(strong("Samples: "), "any name chosen by the user. ",
           "Use the same SampleIDs as in the protein file (or the Proteins module), so that ",

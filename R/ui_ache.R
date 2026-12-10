@@ -15,8 +15,8 @@ ache_tab_ui <- function(example = FALSE) {
     h1("Acetylcholinesterase activity (AChE)"),
 
     p(
-      "Complete workflow for the determination of AChE activity (",
-      ref_link("Ellman et al., 1961", "ellman"), ")."
+      span("Complete workflow for the determination of AChE activity (", .noWS = "after"),
+      ref_link("Ellman et al., 1961", "ellman"), span(").", .noWS = "before")
     ),
 
     bs4Dash::tabsetPanel(

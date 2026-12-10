@@ -113,7 +113,7 @@ stats_server <- function(input, output, session, example = FALSE, log = NULL) {
       class = "status-box",
       p(class = "success-text",
         "File '", imp$file_name, "' imported: ", nrow(d), " individuals",
-        if (imp$has_tank) paste0(" in ", length(unique(d$Tank)), " tanks") else "", "."),
+        if (imp$has_tank) paste0(" in ", length(unique(d$Tank)), " tanks") else "", span(".", .noWS = "before")),
       tags$ul(
         tags$li(
           strong("Design: "),
@@ -342,7 +342,7 @@ stats_server <- function(input, output, session, example = FALSE, log = NULL) {
     fam <- stats_family_of(v)
     just <- stats_justifications()[[v]]
     if (fam == STATS_DEFAULT_FAMILY) {
-      p(class = "success-text", "Default model used (", STATS_FAMILY_LABELS[[fam]], ").")
+      p(class = "success-text", span("Default model used (", .noWS = "after"), STATS_FAMILY_LABELS[[fam]], span(").", .noWS = "before"))
     } else if (!nzchar(trimws(just))) {
       p(class = "warning-text",
         "Deviation from the default Gamma model without justification: please document the reason.")
@@ -384,11 +384,11 @@ stats_server <- function(input, output, session, example = FALSE, log = NULL) {
     div(
       class = "formula-box",
       p(
-        strong(res$label), ": ", res$model_label, ". ", res$n_total, " biological replicates",
-        if (res$use_tank) paste0(" in ", res$n_units, " tanks") else "", " (",
+        strong(res$label), span(": ", .noWS = "before"), res$model_label, span(". ", .noWS = "before"), res$n_total, " biological replicates",
+        if (res$use_tank) paste0(" in ", res$n_units, " tanks") else "", span(" (", .noWS = "after"),
         paste0(res$levels, ": ",
                if (res$use_tank) paste0(res$tanks_i, " tanks, ") else "",
-               res$n_i, " biological replicates", collapse = "; "), ")."
+               res$n_i, " biological replicates", collapse = "; "), span(").", .noWS = "before")
       ),
       div(
         class = "formula",

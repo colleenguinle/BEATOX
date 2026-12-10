@@ -150,8 +150,8 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
         class = "nomenclature-box",
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
-          tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): experimental condition, or sampling site / station."),
+          tags$li(strong("Column "), code("Sample"), span(": individual identifier (one row per individual).", .noWS = "before")),
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), span(", ", .noWS = "before"), code("Condition"), " or ", code("Site"), span(", used in this order of priority): experimental condition, or sampling site / station.", .noWS = "before")),
           tags$li(strong("Column "), code("Tank"), " (optional): used by the statistical models of the IBR-T index only."),
           tags$li(strong("Following columns: "), "one column per numeric variable (at least two)."),
           tags$li(strong("File formats: "), code(".csv"), " / ", code(".txt"), " or ", code(".xlsx"), " / ", code(".xls"), " (first sheet).")
@@ -390,11 +390,11 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
       br(),
       p(
         "Multivariate test of the differences between groups on all the variables together ",
-        "(", ref_link("Anderson, 2001", "anderson2001"), "): Euclidean distances between the ",
+        span("(", .noWS = "after"), ref_link("Anderson, 2001", "anderson2001"), span("): Euclidean distances between the ", .noWS = "before"),
         "individuals (on the standardized variables), pseudo-F statistic, p-value from permutations ",
         "of the individuals among the groups. A significant PERMANOVA can come from different positions (centroids) or ",
-        "from different dispersions of the groups: the PERMDISP test (",
-        ref_link("Anderson, 2006", "anderson2006"), ") checks the homogeneity of the dispersions."
+        span("from different dispersions of the groups: the PERMDISP test (", .noWS = "after"),
+        ref_link("Anderson, 2006", "anderson2006"), span(") checks the homogeneity of the dispersions.", .noWS = "before")
       ),
       uiOutput("multi_data_used_perm"),
       p(class = "warning-text", style = "font-weight: 400;",
@@ -447,11 +447,11 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
 multi_ibr_ui <- function() tagList(
   p(
     "Integration of the variables into one index per group. ",
-    strong("With a reference group"), " (e.g., the control): IBR-T index (",
-    ref_link("Catteau et al., 2023", "catteau"), "), a refinement of the IBRv2 index (",
-    ref_link("Sanchez et al., 2013", "sanchez"), "), integrating the variables that differ ",
-    "significantly from the reference. ", strong("Without a reference group"), ": original IBR index (",
-    ref_link("Beliaeff and Burgeot, 2002", "beliaeff"), "); each variable is standardized across the ",
+    strong("With a reference group"), span(" (e.g., the control): IBR-T index (", .noWS = "after"),
+    ref_link("Catteau et al., 2023", "catteau"), span("), a refinement of the IBRv2 index (", .noWS = c("before", "after")),
+    ref_link("Sanchez et al., 2013", "sanchez"), span("), integrating the variables that differ ", .noWS = "before"),
+    "significantly from the reference. ", strong("Without a reference group"), span(": original IBR index (", .noWS = c("before", "after")),
+    ref_link("Beliaeff and Burgeot, 2002", "beliaeff"), span("); each variable is standardized across the ", .noWS = "before"),
     "groups, so the groups are compared with each other, not with a control."
   ),
   p(class = "data-used", strong("Data used: "), "raw values (means of the groups); the index includes its own ",
@@ -529,8 +529,8 @@ multi_ibr_ui <- function() tagList(
                 "Area of the star plot of the n variables (the last one joined to the first)."),
       p(
         "The area depends on the order of the variables: the mean area over all the orders is also ",
-        "given, as well as IBR / n to compare indices calculated with different numbers of variables (",
-        ref_link("Broeg and Lehtonen, 2006", "broeg"), "). All the variables are integrated (no test): ",
+        span("given, as well as IBR / n to compare indices calculated with different numbers of variables (", .noWS = "after"),
+        ref_link("Broeg and Lehtonen, 2006", "broeg"), span("). All the variables are integrated (no test): ", .noWS = "before"),
         "a high IBR means that, compared with the other groups, the group responds strongly in the ",
         "expected direction of each variable (an increase, or a decrease for the variables marked as ",
         "inhibited)."

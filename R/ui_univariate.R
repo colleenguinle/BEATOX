@@ -21,8 +21,8 @@ uni_strategy_ui <- function() tagList(
     "1. Checking the assumptions",
     tags$ul(
       tags$li(
-        strong("Normality of the residuals: "), "Shapiro-Wilk test (",
-        ref_link("Shapiro and Wilk, 1965", "shapiro"), ") on the residuals of the one-way model ",
+        strong("Normality of the residuals: "), span("Shapiro-Wilk test (", .noWS = "after"),
+        ref_link("Shapiro and Wilk, 1965", "shapiro"), span(") on the residuals of the one-way model ", .noWS = "before"),
         "(each value minus the mean of its group). The ANOVA and the t-test assume that these ",
         "residuals follow a normal distribution. A single test per variable is used: ",
         "testing each group separately would multiply the tests (with 6 groups, about one chance in ",
@@ -30,8 +30,8 @@ uni_strategy_ui <- function() tagList(
         "description only."
       ),
       tags$li(
-        strong("Homogeneity of variances: "), "Levene test centered on the medians (",
-        ref_link("Brown and Forsythe, 1974", "brown_forsythe"), "), robust when the data are ",
+        strong("Homogeneity of variances: "), span("Levene test centered on the medians (", .noWS = "after"),
+        ref_link("Brown and Forsythe, 1974", "brown_forsythe"), span("), robust when the data are ", .noWS = "before"),
         "not normal."
       ),
       tags$li(
@@ -60,15 +60,15 @@ uni_strategy_ui <- function() tagList(
     tags$ul(
       tags$li(
         strong("2 groups: "), "Student t-test when the residuals are normal and the variances ",
-        "homogeneous, Welch t-test when the residuals are normal and the variances differ (",
-        ref_link("Welch, 1947", "welch"), "), Wilcoxon-Mann-Whitney test when the residuals are ",
-        "not normal (", ref_link("Mann and Whitney, 1947", "mann_whitney"), ")."
+        span("homogeneous, Welch t-test when the residuals are normal and the variances differ (", .noWS = "after"),
+        ref_link("Welch, 1947", "welch"), span("), Wilcoxon-Mann-Whitney test when the residuals are ", .noWS = "before"),
+        span("not normal (", .noWS = "after"), ref_link("Mann and Whitney, 1947", "mann_whitney"), span(").", .noWS = "before")
       ),
       tags$li(
         strong("More than 2 groups: "), "one-way ANOVA when the residuals are normal and the ",
         "variances homogeneous; Welch ANOVA when the residuals are normal and the variances differ ",
-        "(", ref_link("Welch, 1951", "welch1951"), "); Kruskal-Wallis test when the residuals are not ",
-        "normal (", ref_link("Kruskal and Wallis, 1952", "kruskal"), ")."
+        span("(", .noWS = "after"), ref_link("Welch, 1951", "welch1951"), span("); Kruskal-Wallis test when the residuals are not ", .noWS = "before"),
+        span("normal (", .noWS = "after"), ref_link("Kruskal and Wallis, 1952", "kruskal"), span(").", .noWS = "before")
       )
     ),
     p("The automatic choice can be replaced by parametric or non-parametric tests in the menu below the tabs.")
@@ -78,20 +78,20 @@ uni_strategy_ui <- function() tagList(
     "4. Pairwise comparisons (more than 2 groups)",
     tags$ul(
       tags$li(
-        strong("After an ANOVA: "), "Tukey HSD test for all pairs (",
-        ref_link("Tukey, 1949", "tukey"), "); Dunnett test for each group vs the reference (",
-        ref_link("Dunnett, 1955", "dunnett"), "), designed for comparisons with a control and more ",
+        strong("After an ANOVA: "), span("Tukey HSD test for all pairs (", .noWS = "after"),
+        ref_link("Tukey, 1949", "tukey"), span("); Dunnett test for each group vs the reference (", .noWS = c("before", "after")),
+        ref_link("Dunnett, 1955", "dunnett"), span("), designed for comparisons with a control and more ", .noWS = "before"),
         "powerful than Tukey for these comparisons."
       ),
       tags$li(
-        strong("After a Welch ANOVA: "), "Games-Howell test (",
-        ref_link("Games and Howell, 1976", "games_howell"), "), which does not assume equal variances."
+        strong("After a Welch ANOVA: "), span("Games-Howell test (", .noWS = "after"),
+        ref_link("Games and Howell, 1976", "games_howell"), span("), which does not assume equal variances.", .noWS = "before")
       ),
       tags$li(
-        strong("After a Kruskal-Wallis test: "), "Dunn tests (",
-        ref_link("Dunn, 1964", "dunn1964"), "), p-values adjusted with the Holm method by default (",
-        ref_link("Holm, 1979", "holm"), "), or Benjamini-Hochberg (",
-        ref_link("Benjamini and Hochberg, 1995", "benjamini"), "), or Bonferroni."
+        strong("After a Kruskal-Wallis test: "), span("Dunn tests (", .noWS = "after"),
+        ref_link("Dunn, 1964", "dunn1964"), span("), p-values adjusted with the Holm method by default (", .noWS = c("before", "after")),
+        ref_link("Holm, 1979", "holm"), span("), or Benjamini-Hochberg (", .noWS = c("before", "after")),
+        ref_link("Benjamini and Hochberg, 1995", "benjamini"), span("), or Bonferroni.", .noWS = "before")
       ),
       tags$li(
         strong("Correction for multiple comparisons: "), "the Tukey, Dunnett and Games-Howell tests ",
@@ -111,8 +111,8 @@ uni_strategy_ui <- function() tagList(
     tags$ul(
       tags$li(
         strong("Letters (all pairs, more than 2 groups): "), "two groups that share a ",
-        "letter are not significantly different (",
-        ref_link("Piepho, 2004", "piepho"), "). By default, the group with the highest mean (arithmetic mean, ",
+        span("letter are not significantly different (", .noWS = "after"),
+        ref_link("Piepho, 2004", "piepho"), span("). By default, the group with the highest mean (arithmetic mean, ", .noWS = "before"),
         "also after a Kruskal-Wallis test) gets the letter 'a' (option: order of the groups). ",
         "Only the shared letters carry meaning: the letters are not a statistical ranking."
       ),
@@ -195,9 +195,9 @@ uni_tab_ui <- function(example = FALSE) tabPanel(
         class = "nomenclature-box",
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
-          tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual, i.e., the experimental condition (e.g., ",
-                  code("Control"), ") or sampling site / station."),
+          tags$li(strong("Column "), code("Sample"), span(": individual identifier (one row per individual).", .noWS = "before")),
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), span(", ", .noWS = "before"), code("Condition"), " or ", code("Site"), span(", used in this order of priority): group of the individual, i.e., the experimental condition (e.g., ", .noWS = "before"),
+                  code("Control"), span(") or sampling site / station.", .noWS = "before")),
           tags$li(strong("Column "), code("Tank"), " (optional): not used by the univariate tests (each individual is an experimental unit)."),
           tags$li(strong("Following columns: "), "one column per variable, one numeric value per cell."),
           tags$li(strong("File formats: "), code(".csv"), " / ", code(".txt"), " or ", code(".xlsx"), " / ", code(".xls"),
