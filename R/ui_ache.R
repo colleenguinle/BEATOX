@@ -43,7 +43,7 @@ ache_tab_ui <- function(example = FALSE) {
             tags$li(
               strong("Samples: "), "any name chosen by the user. ",
               "Use the same SampleIDs as in the protein file (or the Proteins ",
-              "tab), so that protein concentrations can be matched ",
+              "module), so that protein concentrations can be matched ",
               "automatically to calculate the specific activity (tab 04. Specific Activity)."
             ),
             tags$li(
@@ -268,7 +268,7 @@ ache_tab_ui <- function(example = FALSE) {
             "it to your conditions. \u03b5 is the value of Ellman et al. (1961) at 412 nm, ",
             "the absorption maximum of TNB. If the plates are read at 405 nm (fixed filter ",
             "of some plate readers), the absorbance of TNB is slightly lower and the ",
-            "activities are slightly underestimated with this \u03b5: report the wavelength, ",
+            "activities are slightly underestimated with this \u03b5. Report the wavelength, ",
             "and do not mix data read at 405 and 412 nm in the same study."
           )
         ),

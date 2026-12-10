@@ -313,7 +313,7 @@ samples_plates_server <- function(input, output, session, prefix, table_id, vali
       do_validate(),
       error = function(e) {
         validation(NULL)
-        stop("Plate layout read in the data file(s): ", conditionMessage(e), call. = FALSE)
+        stop("Error while reading the plate layout from the data file(s): ", conditionMessage(e), call. = FALSE)
       }
     )
     invisible(plates)

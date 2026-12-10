@@ -37,7 +37,7 @@ cat_tab_ui <- function(example = FALSE) {
             tags$li(
               strong("Samples: "), "any name chosen by the user. ",
               "Use the same SampleIDs as in the protein file (or the Proteins ",
-              "tab), so that protein concentrations can be matched ",
+              "module), so that protein concentrations can be matched ",
               "automatically to calculate the specific activity (tab 03. Specific Activity)."
             ),
             tags$li(
@@ -82,7 +82,7 @@ cat_tab_ui <- function(example = FALSE) {
             "Expected layout: a time column ('Time/s') followed by one absorbance ",
             "column per measurement; the name of each measurement is written in ",
             "the row above the header ('Time/s', 'Abs', 'Abs'...), as in the ",
-            "files obtained by grouping the exports of the spectrophotometer."
+            "files that combine several exports of the spectrophotometer."
           ))
         ),
 
@@ -158,7 +158,7 @@ cat_tab_ui <- function(example = FALSE) {
           h3("Principle of the assay"),
           p(
             "Catalase decomposes hydrogen peroxide into water and oxygen ",
-            "(2 H\u2082O\u2082 \u2192 2 H\u2082O + O\u2082). The decrease of the ",
+            "(2 H\u2082O\u2082 \u2192 2 H\u2082O + O\u2082). The decrease in the ",
             "absorbance of H\u2082O\u2082 at 240 nm is followed in a quartz cuvette ",
             "(kinetic run of 120 s). The decrease slows down as H\u2082O\u2082 is consumed: ",
             "the activity is calculated from the initial, near-linear part of the decrease. 1 U of catalase decomposes 1 \u00b5mol of H\u2082O\u2082 per minute."
@@ -175,7 +175,7 @@ cat_tab_ui <- function(example = FALSE) {
             "The slope is negative (H\u2082O\u2082 is decomposed).",
             extra = param_table(list(
               c("Slope", "a.u./min", "Slope of the linear regression of the absorbance against time, over the regression window (see below)."),
-              c("\u0394Abs", "a.u.", "Change in absorbance of the cuvette."),
+              c("\u0394Abs", "a.u.", "Change in absorbance in the cuvette."),
               c("\u0394t", "min", "Time interval.")
             ))
           ),
@@ -196,7 +196,7 @@ cat_tab_ui <- function(example = FALSE) {
               c("\u0394[H<sub>2</sub>O<sub>2</sub>]/\u0394t", "M/min", "Rate of H<sub>2</sub>O<sub>2</sub> decomposition in the cuvette."),
               c("Corrected slope", "a.u./min", "Slope of the sample minus the mean slope of the Blank measurements (step 2)."),
               c("\u03b5", "M\u207b\u00b9\u00b7cm\u207b\u00b9", "Molar extinction coefficient of H<sub>2</sub>O<sub>2</sub> at 240 nm."),
-              c("l", "cm", "Optical path of the cuvette.")
+              c("l", "cm", "Optical path length of the cuvette.")
             ))
           ),
 
@@ -235,8 +235,8 @@ cat_tab_ui <- function(example = FALSE) {
           p(HTML(paste0(
             "The absorbance at the start of the kinetics (column <strong>Initial_Abs</strong>) ",
             "should be between ", sprintf("%.1f", CAT_INITIAL_ABS_RANGE[1]), " and ",
-            sprintf("%.1f", CAT_INITIAL_ABS_RANGE[2]), ". Repeat the measurement if you ",
-            "experience any of the following situations:"
+            sprintf("%.1f", CAT_INITIAL_ABS_RANGE[2]), ". Repeat the measurement in the ",
+            "following cases:"
           ))),
           tags$ul(
             tags$li(strong("Blank outside the range: "), "adjust the concentration of the H\u2082O\u2082 solution used for the assay."),
@@ -290,7 +290,7 @@ cat_tab_ui <- function(example = FALSE) {
           column(
             4,
             numericInput(
-              ns("optical_path"), "Optical path of the cuvette l (cm)",
+              ns("optical_path"), "Optical path length of the cuvette l (cm)",
               value = CAT_DEFAULTS$path, min = 0, step = 0.1
             )
           )

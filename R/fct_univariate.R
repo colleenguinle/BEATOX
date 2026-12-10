@@ -669,7 +669,7 @@ uni_summary_row <- function(res, variable) {
 
 
 ## Graph --------------------------------------------------------------------
-# Mean and 95 % confidence interval of each group (type "mean_ci"), or
+# Mean and 95% confidence interval of each group (type "mean_ci"), or
 # boxplot (type "box"), with the individual values (optional), and the
 # letters / stars of the pairwise comparisons. Drawn by group_graph_draw()
 # with the appearance of the graph editor ('style').

@@ -43,7 +43,7 @@ gst_tab_ui <- function(example = FALSE) {
             tags$li(
               strong("Samples: "), "any name chosen by the user. ",
               "Use the same SampleIDs as in the protein file (or the Proteins ",
-              "tab), so that protein concentrations can be matched ",
+              "module), so that protein concentrations can be matched ",
               "automatically to calculate the specific activity (tab 04. Specific Activity)."
             ),
             tags$li(

@@ -27,13 +27,13 @@ MULTI_MISSING <- c(
   "Individuals with a missing value removed" = "complete"
 )
 
-# "data": ellipse expected to contain 95 % of the individuals of the group
+# "data": ellipse expected to contain 95% of the individuals of the group
 # (normal distribution of the scores; same ellipses as MetaboAnalyst and
-# ellipse::ellipse()); "confidence": 95 % confidence ellipse of the group
+# ellipse::ellipse()); "confidence": 95% confidence ellipse of the group
 # centroid (mean of the scores of the group), smaller with more individuals.
 MULTI_ELLIPSES <- c(
-  "95 % of the individuals of the group (spread)" = "data",
-  "95 % confidence ellipse of the group centroid" = "confidence",
+  "95% of the individuals of the group (spread)" = "data",
+  "95% confidence ellipse of the group centroid" = "confidence",
   "No ellipse" = "none"
 )
 
@@ -71,7 +71,7 @@ multi_matrix <- function(data, variables, missing = "median", scale = "zscore", 
     variables <- variables[keep_var]
     X <- X[, keep_var, drop = FALSE]
   }
-  if (length(variables) < 2) stop("Fewer than two variables with at least 3 values.", call. = FALSE)
+  if (length(variables) < 2) stop("Fewer than two variables have at least 3 values.", call. = FALSE)
   n_na <- sum(is.na(X))
   rows <- seq_len(nrow(X))
   if (identical(missing, "complete")) {
@@ -88,7 +88,7 @@ multi_matrix <- function(data, variables, missing = "median", scale = "zscore", 
       X[is.na(X[, j]), j] <- fill
     }
   }
-  if (nrow(X) < 3) stop("Fewer than 3 individuals without missing values.", call. = FALSE)
+  if (nrow(X) < 3) stop("Fewer than 3 individuals have no missing values.", call. = FALSE)
   if (isTRUE(log)) {
     if (any(X <= 0)) stop("The log transformation needs strictly positive values.", call. = FALSE)
     X <- log10(X)
@@ -100,7 +100,7 @@ multi_matrix <- function(data, variables, missing = "median", scale = "zscore", 
     X <- X[, !const, drop = FALSE]
     variables <- variables[!const]
     sds <- sds[!const]
-    if (length(variables) < 2) stop("Fewer than two variables that vary.", call. = FALSE)
+    if (length(variables) < 2) stop("Fewer than two variables vary.", call. = FALSE)
   }
   Zc <- sweep(X, 2, colMeans(X), "-")
   Z <- switch(
@@ -206,8 +206,8 @@ multi_ellipse <- function(center, S, r, n = 100) {
 
 # Scores of the individuals on two components, with the ellipses of the
 # groups (ggplot2).
-#   ellipse : "data" (ellipse containing 95 % of the individuals of the
-#             group), "confidence" (95 % confidence ellipse of the group
+#   ellipse : "data" (ellipse containing 95% of the individuals of the
+#             group), "confidence" (95% confidence ellipse of the group
 #             centroid) or "none"
 #   centroid_names : names of the groups written above their centroid
 multi_plot_pca_scores <- function(pca, axes = c(1, 2), ellipse = "data", centroids = TRUE,
@@ -225,7 +225,7 @@ multi_plot_pca_scores <- function(pca, axes = c(1, 2), ellipse = "data", centroi
       P <- as.matrix(d[d$Condition == g, c("PCx", "PCy")])
       if (nrow(P) < 3) return(NULL)
       n <- nrow(P)
-      # data ellipse: 95 % of the individuals (normal scores, as
+      # data ellipse: 95% of the individuals (normal scores, as
       # ellipse::ellipse); confidence ellipse of the centroid: exact
       # Hotelling T2 region for the mean of n points in 2 dimensions
       r <- if (ellipse == "data") {
@@ -269,8 +269,8 @@ multi_plot_pca_scores <- function(pca, axes = c(1, 2), ellipse = "data", centroi
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0.06, 0.12))) +
     ggplot2::labs(
       title = gg_title(graph_text(title, "PCA - individuals")),
-      x = graph_text(x_label, sprintf("PC%d (%.1f %%)", i, pca$var_pct[i])),
-      y = graph_text(y_label, sprintf("PC%d (%.1f %%)", j, pca$var_pct[j]))
+      x = graph_text(x_label, sprintf("PC%d (%.1f%%)", i, pca$var_pct[i])),
+      y = graph_text(y_label, sprintf("PC%d (%.1f%%)", j, pca$var_pct[j]))
     ) +
     beatox_theme(st)
   beatox_plot(p, hover_df(d$PCx, d$PCy, paste0(d$Sample, " (", d$Condition, ")\nPC", i, ": ", signif(d$PCx, 3),
@@ -338,8 +338,8 @@ multi_plot_pca_variables <- function(pca, axes = c(1, 2), style = list(), title 
     ggplot2::coord_equal(clip = "off") +
     ggplot2::labs(
       title = gg_title(graph_text(title, "PCA - correlation circle of the variables")),
-      x = graph_text(x_label, sprintf("PC%d (%.1f %%)", i, pca$var_pct[i])),
-      y = graph_text(y_label, sprintf("PC%d (%.1f %%)", j, pca$var_pct[j]))
+      x = graph_text(x_label, sprintf("PC%d (%.1f%%)", i, pca$var_pct[i])),
+      y = graph_text(y_label, sprintf("PC%d (%.1f%%)", j, pca$var_pct[j]))
     ) +
     beatox_theme(st)
   beatox_plot(p, hover_df(C$x, C$y, paste0(C$Variable, "\nr with PC", i, ": ", round(C$x, 3),

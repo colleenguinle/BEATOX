@@ -199,7 +199,7 @@ figure_composer_ui <- function(prefix) {
           "Type of graph and values shown", open = TRUE,
           fluidRow(
             column(3, radioButtons(id("fig_type"), "Type of graph",
-                                   choices = c("Mean and 95 % CI" = "mean_ci", "Boxplot" = "box"), selected = "mean_ci")),
+                                   choices = c("Mean and 95% CI" = "mean_ci", "Boxplot" = "box"), selected = "mean_ci")),
             column(3,
                    checkboxInput(id("fig_show_points"), "Show individual values", value = TRUE),
                    checkboxInput(id("fig_show_stats"), "Show the subtitles (test results)", value = FALSE),
@@ -220,7 +220,7 @@ figure_composer_ui <- function(prefix) {
         graph_fold(
           "Layout of the figure",
           p(class = "graph-options-note",
-            strong("Include: "), "tick the graphs of the figure. ",
+            strong("Include: "), "check the graphs to include in the figure. ",
             strong("Row / Position: "), "place of each graph (row 1 = top, position 1 = left; the graphs of a ",
             "row are left-aligned). ",
             strong("Titles: "), "filled with the default texts (variable name, test result, 'Group'); edit a cell ",

@@ -303,7 +303,7 @@ range_warning_ui <- function(replicates) {
         paste0(
           nrow(outside), " well(s) outside the calibration range: ",
           paste(outside$Well, collapse = ", "),
-          ". Values extrapolated: adjust the dilution of these samples if possible."
+          ". These values are extrapolated: adjust the dilution of these samples if possible."
         )
       )
     },
@@ -348,7 +348,7 @@ style_status <- function(dt) {
   levels_bad <- c(
     "Below calibration range", "Above calibration range", "Outside calibration range",
     "Invalid: no value", "Invalid: no slope",
-    "Invalid: % inhibition <= 0 %", "Invalid: % inhibition >= 100 %"
+    "Invalid: % inhibition <= 0%", "Invalid: % inhibition >= 100%"
   )
   dt |>
     formatStyle(
@@ -1457,12 +1457,12 @@ UNITS_TABLE <- data.frame(
   `Result per volume of extract` = c(
     "Protein concentration (mg/mL)",
     "CAT activity (U/mL); 1 U = 1 \u00b5mol H\u2082O\u2082 decomposed/min",
-    "SOD activity (U/mL); 1 U = 50 % inhibition of the rate of NADH oxidation",
+    "SOD activity (U/mL); 1 U = 50% inhibition of the rate of NADH oxidation",
     "GST activity (nmol GS-DNB/min/mL)",
     "AChE activity (nmol ASCh/min/mL)",
     "LOOH (\u00b5M of TBH equivalents)"
   ),
-  `Result normalized to the proteins` = c(
+  `Result normalized to protein content` = c(
     "-",
     "CAT specific activity (U/mg protein)",
     "SOD specific activity (U/mg protein)",

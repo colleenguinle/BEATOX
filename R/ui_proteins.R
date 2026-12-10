@@ -42,7 +42,7 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
           tags$li(
             strong("Standards: "),
             code("Std"),
-            " followed by the BSA concentration in mg/mL: ",
+            " followed by the concentration of bovine serum albumin (BSA) in mg/mL: ",
             code("Std0.2"), ", ",
             code("Std0.4"), ", ",
             code("Std0.6"), ", ",

@@ -407,9 +407,9 @@ stats_server <- function(input, output, session, example = FALSE, log = NULL) {
           strong("Effect size: "),
           paste0(
             "the group explains ", stats_pct_text(100 * res$r2_marginal),
-            " % of the total variance (R\u00b2 marginal = ", stats_pct_text(res$r2_marginal), ")",
+            "% of the total variance (R\u00b2 marginal = ", stats_pct_text(res$r2_marginal), ")",
             if (!is.na(res$icc)) paste0("; tanks account for ", stats_pct_text(100 * res$icc),
-                                        " % of the variance not explained by the group (ICC = ",
+                                        "% of the variance not explained by the group (ICC = ",
                                         stats_pct_text(res$icc), ")") else "",
             "."
           )

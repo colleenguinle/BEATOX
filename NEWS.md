@@ -40,8 +40,8 @@ First public release.
   optional permutation test, potential outliers with documented removal and
   sensitivity analysis, and test of the inter-individual variability.
 * Multivariate analyses: principal component analysis, correlation matrix
-  and heatmap (horizontal or vertical) with hierarchical clustering, groups
-  included chosen for each analysis, PERMANOVA with PERMDISP, and
+  and heatmap (horizontal or vertical) with hierarchical clustering, choice
+  of the groups included in each analysis, PERMANOVA with PERMDISP, and
   integrated indices IBR-T (adapted from Catteau et al., 2023: variables
   selected by tests against the reference group of the study instead of
   thresholds; checked against the

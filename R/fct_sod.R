@@ -5,7 +5,7 @@
 # anions that oxidize NADH (decrease of A340). SOD removes
 # superoxide and therefore inhibits NADH oxidation.
 # - Blank1 (with mercaptoethanol): maximal NADH
-# oxidation rate = 100 % oxidation = 0 % inhibition.
+# oxidation rate = 100% oxidation = 0% inhibition.
 # - Blank2 (without mercaptoethanol): no superoxide, i.e.,
 # background NADH decrease, subtracted from every slope.
 
@@ -19,8 +19,8 @@ SOD_DEFAULT_SAMPLE_VOLUME <- 10 # µL of (diluted) extract per well
 SOD_DEFAULT_STANDARD_VOLUME <- 10 # µL of standard solution per well
 
 # Working range of the % inhibition (Noury 2016):
-# above 70-80 % inhibition the curve becomes asymptotic and must not
-# be used; below ~10 % inhibition the signal is too small to be precise.
+# above 70-80% inhibition the curve becomes asymptotic and must not
+# be used; below ~10% inhibition the signal is too small to be precise.
 SOD_DEFAULT_INHIBITION_MIN <- 10
 SOD_DEFAULT_INHIBITION_MAX <- 80
 
@@ -111,7 +111,7 @@ sod_validate_plate <- function(
   if (!any(is_b1)) {
     stop(
       plate_label, " must contain at least one Blank1 well ",
-      "(with mercaptoethanol: 100 % NADH oxidation reference)."
+      "(with mercaptoethanol: 100% NADH oxidation reference)."
     )
   }
 
@@ -129,7 +129,7 @@ sod_validate_plate <- function(
       notes,
       paste0(
         "Only ", sum(is_b1), " Blank1 well(s): at least 3 are recommended, ",
-        "because Blank1 is the 100 % oxidation reference of every well of the plate."
+        "because Blank1 is the 100% oxidation reference of every well of the plate."
       )
     )
   }
@@ -328,7 +328,7 @@ sod_select_window <- function(times, start, end) {
   }
 
   if (start >= end) {
-    stop("The start of the regression window must be lower than its end.")
+    stop("The start of the regression window must be earlier than its end.")
   }
 
   # The kinetic time points closest to the requested limits are used,
@@ -451,7 +451,7 @@ sod_blank_references <- function(regression_data) {
 
   if (is.na(reference) || abs(reference) < .Machine$double.eps) {
     stop(
-      "The corrected Blank1 slope (100 % oxidation reference) is zero ",
+      "The corrected Blank1 slope (100% oxidation reference) is zero ",
       "or could not be calculated."
     )
   }
@@ -481,7 +481,7 @@ sod_blank_references <- function(regression_data) {
 ## Calibration curve: log10[SOD] = a x % inhibition + b --------------------
 # Only the standards whose MEAN % inhibition lies within the working
 # range [inhibition_min, inhibition_max] are used (Noury 2016: the
-# relationship becomes asymptotic above 70-80 % inhibition). The
+# relationship becomes asymptotic above 70-80% inhibition). The
 # regression is fitted on the individual wells of these standards.
 
 sod_fit_calibration <- function(
@@ -529,9 +529,9 @@ sod_fit_calibration <- function(
         Mean_inhibition_pct <= inhibition_max,
       Reason = case_when(
         Mean_inhibition_pct > inhibition_max ~
-          paste0("Excluded: mean % inhibition > ", inhibition_max, " % (asymptotic part of the curve)"),
+          paste0("Excluded: mean % inhibition > ", inhibition_max, "% (asymptotic part of the curve)"),
         Mean_inhibition_pct < inhibition_min ~
-          paste0("Excluded: mean % inhibition < ", inhibition_min, " % (inhibition too small)"),
+          paste0("Excluded: mean % inhibition < ", inhibition_min, "% (inhibition too small)"),
         TRUE ~ "Used in the curve"
       )
     ) |>
@@ -548,7 +548,7 @@ sod_fit_calibration <- function(
         is.finite(Log10_concentration) &
         In_working_range %in% TRUE,
       Reason = case_when(
-        Type == "Blank1" ~ "Blank1: 0 % inhibition reference (not in the curve)",
+        Type == "Blank1" ~ "Blank1: 0% inhibition reference (not in the curve)",
         Type == "Blank2" ~ "Blank2: background correction (not in the curve)",
         !is.finite(Inhibition_pct) ~ "Excluded: no slope",
         TRUE ~ Reason
@@ -561,7 +561,7 @@ sod_fit_calibration <- function(
   if (n_distinct(fit_data$Concentration_U_mL) < 2) {
     stop(
       "Fewer than two standards have a mean % inhibition between ",
-      inhibition_min, " and ", inhibition_max, " %. Widen the working ",
+      inhibition_min, " and ", inhibition_max, "%. Widen the working ",
       "range below, or prepare standards giving intermediate % inhibition."
     )
   }
@@ -597,8 +597,8 @@ sod_fit_calibration <- function(
     notes <- c(
       notes,
       paste0(
-        "50 % inhibition lies outside the % inhibition range of the ",
-        "standards used: [SOD] at 50 % inhibition is extrapolated."
+        "50% inhibition lies outside the % inhibition range of the ",
+        "standards used: [SOD] at 50% inhibition is extrapolated."
       )
     )
   }
@@ -608,7 +608,7 @@ sod_fit_calibration <- function(
       notes,
       paste0(
         "Only ", nrow(used_std), " standards are used in the curve. ",
-        "Standards giving 10-70 % inhibition (lower concentrations) would ",
+        "Standards giving 10-70% inhibition (lower concentrations) would ",
         "improve the calibration."
       )
     )
@@ -682,7 +682,7 @@ sod_plot_calibration <- function(fit, main = "SOD calibration curve") {
   label <- paste0(
     "Well ", pts$Well, " (", pts$SampleID, ")",
     "\nStandard: ", pts$Concentration_U_mL, " U std/mL",
-    "\n% inhibition: ", sprintf("%.2f", pts$Inhibition_pct), " %",
+    "\n% inhibition: ", sprintf("%.2f", pts$Inhibition_pct), "%",
     "\n", pts$Reason
   )
   hv <- rbind(
@@ -695,7 +695,7 @@ sod_plot_calibration <- function(fit, main = "SOD calibration curve") {
 
 ## SOD activity of the samples ---------------------------------------------
 # Unit (Paoletti et al., 1986; Noury, 2016): 1 U of SOD inhibits
-# the rate of NADH oxidation by 50 % under the assay conditions.
+# the rate of NADH oxidation by 50% under the assay conditions.
 #
 # For each sample well:
 #   1. % inhibition = (corrected slope Blank1 - corrected slope) /
@@ -704,7 +704,7 @@ sod_plot_calibration <- function(fit, main = "SOD calibration curve") {
 #      giving the same % inhibition (scale of the standards)
 #   3. SOD activity in the diluted extract (U/mL)
 #        = [SOD] / [SOD]50 x (V standard / V sample)
-#      ([SOD]50 = concentration of standard giving 50 % inhibition
+#      ([SOD]50 = concentration of standard giving 50% inhibition
 #       = 1 U/mL by definition; V standard / V sample = 1 when the
 #       same volume of standard and of sample is deposited)
 #   4. SOD activity of the pure extract (U/mL)
@@ -714,7 +714,7 @@ sod_plot_calibration <- function(fit, main = "SOD calibration curve") {
 #   "OK"                        : within the calibration range
 #   "Outside calibration range" : % inhibition outside the range of
 #                                 the standards used (extrapolation)
-#   "Invalid: ..."              : % inhibition <= 0 % or >= 100 %
+#   "Invalid: ..."              : % inhibition <= 0% or >= 100%
 #                                 (no activity is calculated)
 
 sod_calculate_activity_one <- function(
@@ -728,7 +728,7 @@ sod_calculate_activity_one <- function(
   }
 
   if (!is.finite(fit$sod50) || fit$sod50 <= 0) {
-    stop("[SOD] at 50 % inhibition could not be calculated.")
+    stop("[SOD] at 50% inhibition could not be calculated.")
   }
 
   if (is.null(standard_volume_uL) || is.na(standard_volume_uL) || standard_volume_uL <= 0) {
@@ -762,8 +762,8 @@ sod_calculate_activity_one <- function(
         (blanks$reference - `Corrected slope`) / blanks$reference * 100,
       Status = case_when(
         is.na(`% inhibition`) ~ "Invalid: no slope",
-        `% inhibition` <= 0 ~ "Invalid: % inhibition <= 0 %",
-        `% inhibition` >= 100 ~ "Invalid: % inhibition >= 100 %",
+        `% inhibition` <= 0 ~ "Invalid: % inhibition <= 0%",
+        `% inhibition` >= 100 ~ "Invalid: % inhibition >= 100%",
         `% inhibition` < fit$min_inhibition |
           `% inhibition` > fit$max_inhibition ~ "Outside calibration range",
         TRUE ~ "OK"
@@ -981,7 +981,7 @@ sod_fit_by_plate <- function(cal_regression,
 sod_cal_params_table <- function(fits, curve_for = NULL) {
   rows <- c(
     "Mean Blank2 slope (without mercaptoethanol)",
-    "Mean corrected Blank1 slope (100 % oxidation)",
+    "Mean corrected Blank1 slope (100% oxidation)",
     "Working range of % inhibition (standards)",
     "Slope (a)",
     "Intercept (b)",
@@ -990,8 +990,8 @@ sod_cal_params_table <- function(fits, curve_for = NULL) {
     "Number of standard wells in the regression",
     "Concentration range of the standards used",
     "% inhibition range of the standards used",
-    "log10[SOD] at 50 % inhibition",
-    "[SOD] at 50 % inhibition"
+    "log10[SOD] at 50% inhibition",
+    "[SOD] at 50% inhibition"
   )
   units <- c(
     "a.u./min", "a.u./min", "% inhibition", "1/%", "", "", "standards", "wells",

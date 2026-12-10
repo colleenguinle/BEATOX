@@ -16,8 +16,9 @@ No programming is needed beyond installing the package.
   and activities of catalase (CAT), superoxide dismutase (SOD), glutathione
   S-transferase (GST) and acetylcholinesterase (AChE).
 * **Statistics**: univariate tests, generalized linear (mixed) models and
-  multivariate analyses (PCA, correlations, heatmap, PERMANOVA, IBR-T and IBR
-  indices).
+  multivariate analyses (principal component analysis [PCA], correlations,
+  heatmap, permutational multivariate analysis of variance [PERMANOVA], and
+  the integrated biomarker response indices IBR-T and IBR).
 * **Traceable**: removed wells and values are recorded and can be restored,
   every step is exported to Excel, and an R script reproduces the analysis.
 * **Offline**: the application runs locally, and the data never leave the
@@ -30,7 +31,7 @@ with any data table (one row per individual, one column per variable).
 
 ## Installation
 
-BEATOX requires R (≥ 4.1); RStudio is recommended. Install it once by
+BEATOX requires R (≥ 4.1); RStudio is recommended. Install BEATOX once by
 pasting these lines into the R console:
 
 ```r
@@ -38,7 +39,7 @@ install.packages("remotes")
 remotes::install_github("colleenguinle/BEATOX", dependencies = TRUE, build_vignettes = TRUE)
 ```
 
-The packages BEATOX depends on are installed automatically. If a graph fails
+BEATOX's dependencies are installed automatically. If a graph fails
 with `no applicable method for '@'`, run `install.packages("S7")` and restart R.
 
 ## Example
@@ -48,8 +49,8 @@ BEATOX::beatox_example()
 ```
 
 The application opens in the web browser with a simulated dataset loaded in
-every module (exposure of blue mussels to trifluoroacetic acid): run the
-calculation steps to discover each module.
+every module (exposure of blue mussels to trifluoroacetic acid). Run the
+calculation steps to explore each module.
 
 ## Run the app with your own data
 
@@ -76,11 +77,11 @@ assay.
 
 ### 1. Fill in the plate layout
 
-In the module of the assay (here **LOOH**), tab **01. Plate Layout**, type or
+In the assay module (here **LOOH**), in tab **01. Plate Layout**, type or
 paste the name of each well into the 96-well plate: `Blank`, the standards
-(`Std` followed by their concentration, e.g., `Std1600`) and the sample
+(`Std` followed by their concentration, e.g., `Std800`) and the sample
 names. The technical replicates of a sample share the same name. With the
-**Brush**, choose a name and click a well, or drag over several wells, to
+**Brush**, choose a name and click on a well, or drag over several wells, to
 fill them. If the plate layout is already in the data files, choose the
 option to skip this step.
 
@@ -106,8 +107,8 @@ is recorded and can be restored.
 
 ### 4. Calculate the concentrations or activities
 
-The next tabs convert the absorbances of the samples: TBH equivalents, then
-LOOH concentrations per mg of protein, using the protein concentrations
+The next tabs convert the absorbances of the samples into TBH (tert-butyl
+hydroperoxide) equivalents, then into LOOH concentrations per mg protein, using the protein concentrations
 calculated in the **Proteins** module. For the enzyme activities (CAT, SOD,
 GST, AChE), the slope of each well is calculated from the kinetic
 measurements. At each step, the variability of the technical replicates is
@@ -120,11 +121,11 @@ The statistical modules use a data table with one row per individual and the
 columns `Sample`, `Group`, `Tank` (optional) and one column per variable.
 Two modules compare the groups:
 
-* **Univariate tests** follows the conventional approach: in tab
-  **02. Statistical tests**, choose a variable; the test (ANOVA, Welch ANOVA
-  or Kruskal-Wallis, then post hoc tests) is chosen from the normality of the
-  residuals and the homogeneity of the variances. The summary gives the test,
-  its effect size and the significant pairwise comparisons; on the graph, two
+* **Univariate tests** follows the conventional approach. In tab
+  **02. Statistical tests**, choose a variable. The test (ANOVA, Welch ANOVA
+  or Kruskal-Wallis, then post hoc tests) is chosen based on the normality of
+  the residuals and the homogeneity of the variances. The summary gives the test,
+  its effect size and the significant pairwise comparisons. On the graph, two
   groups sharing a letter are not significantly different. These tests treat
   each individual as independent.
 * **Statistical models** fits generalized linear (mixed) models. When
@@ -141,8 +142,8 @@ Two modules compare the groups:
 
 ### 6. Integrate the biomarkers
 
-**Multivariate analyses** gathers the PCA, the correlations, the heatmap, the
-PERMANOVA and the integrated biomarker indices. In tab **06. IBR-T index**,
+**Multivariate analyses** includes the PCA, the correlations, the heatmap, the
+PERMANOVA and the integrated biomarker response indices. In tab **06. IBR-T index**,
 choose the reference group and click **Calculate the index**: each variable
 that differs significantly from the reference is integrated into the
 IBR-T (filled points on the star plot). BEATOX adapts the IBR-T of Catteau
@@ -166,8 +167,8 @@ gives a script that reproduces the analysis in R.
 
 * `vignette("getting-started", package = "BEATOX")`: guided tour of the
   application with the example dataset.
-* `vignette("statistical-strategy", package = "BEATOX")`: choices and
-  justification of the statistical analyses.
+* `vignette("statistical-strategy", package = "BEATOX")`: the statistical
+  choices and their justification.
 * `vignette("modules-and-formats", package = "BEATOX")`: methods of each
   module, input formats, units, example data and validation.
 * `vignette("adding-a-module", package = "BEATOX")`: adding a new assay to the

@@ -38,7 +38,7 @@ BEATOX offers two ways of comparing groups:
 Instead of a sequence of preliminary tests (normality, homogeneity of
 variances) followed by a choice between parametric and non-parametric
 tests, each variable is described by one generalized linear
-(mixed) model, in which the conditions are compared. This follows the
+(mixed) model, which compares the conditions. This follows the
 recent recommendations for ecotoxicity data (Daniels et al., 2026; Moe et
 al., 2025). The models are fitted with glmmTMB (Brooks et al., 2017):
 
@@ -51,7 +51,7 @@ Individuals of the same tank share the same water and are not independent:
 the tank is the experimental unit (Hurlbert, 1984). The tank is a random
 effect of the model, and the tests use the number of tanks (section 5).
 We recommend at least 4 tanks per condition: with 3 tanks per condition, an
-exact permutation test of a pairwise comparison cannot go below p = 0.1
+exact permutation test of a pairwise comparison cannot give a p-value below 0.1
 (section 6). With 2 tanks, the module
 warns that the power is very low. Ignoring the tank effect is possible only
 when justified before the analysis, and is flagged in the results.
@@ -72,9 +72,9 @@ transformed. Effects are then expressed as % change relative to the
 reference condition. The Gaussian model is the documented alternative, used
 only when the Gamma model clearly does not fit.
 
-The choice of the distribution is made without showing any treatment
-p-value (tab 02), from (randomized) quantile residuals (Dunn & Smyth, 1996),
-computed within the full model. The distribution of the pooled raw values is
+The distribution is chosen from (randomized) quantile residuals (Dunn and
+Smyth, 1996) computed within the full model, without showing any treatment
+p-value (tab 02). The distribution of the pooled raw values is
 not checked, because a treatment effect alone would widen it.
 
 ## 4. Model checking
@@ -102,11 +102,11 @@ values; residuals beyond ± 2.5 are flagged as potential outliers.
 An optional permutation test exchanges whole tanks (or individuals) between
 conditions and uses the F statistic of the tank means: it does not depend on
 the distribution. When the number of distinct allocations of the tanks to
-the conditions is small, every allocation is enumerated (exact test): with
-3 conditions of 3 tanks there are 9! / (3! 3! 3!) = 1,680 allocations, i.e.,
+the conditions is small, every allocation is enumerated (exact test). For
+example, with 3 conditions of 3 tanks, there are 9! / (3! 3! 3!) = 1,680 allocations, i.e.,
 280 distinct partitions of the tanks (swapping the labels of groups of equal
-size does not change the F statistic), so the smallest p-value the test can
-reach is 1/280 ≈ 0.004. Otherwise, 9,999 random permutations are used (fixed seed, reproducible). For the
+size does not change the F statistic). The smallest p-value the test can
+reach is therefore 1/280 ≈ 0.004. Otherwise, 9,999 random permutations are used (fixed seed, reproducible). For the
 pairwise comparisons, with 3 tanks per condition the smallest attainable
 p-value is 0.1: the permutation test is then only informative for the
 global test. If the model and the permutation test disagree, the module
@@ -140,7 +140,8 @@ deviation (SD) with the Gaussian model. When individuals are kept in tanks,
 this refers to inter-individual variability within the tanks. For reliable
 estimates, we recommend at least 4 degrees of freedom within each condition
 (e.g., 5 individuals, or 3 tanks of 3 individuals) and, with tanks, at least
-2 individuals per tank; the module warns when there are fewer than 4.
+2 individuals per tank. The module warns when the variability is estimated
+from fewer than 4 degrees of freedom.
 
 ## 10. Responses normalized to the proteins
 
@@ -164,13 +165,14 @@ prior hypothesis on each of them.
 
 ## 12. IBR-T index
 
-BEATOX uses an adaptation of the IBR-T (Catteau et al., 2023), itself based
+BEATOX uses an adaptation of the IBR-T (Integrative Biomarker Response –
+Threshold; Catteau et al., 2023), itself based
 on the IBRv2 (Sanchez et al., 2013). In the original IBR-T, a response is
 integrated when its deviation from the reference exceeds a threshold
-derived from a reference distribution; the sample sizes of laboratory
-exposures rarely allow such thresholds to be defined, so BEATOX integrates,
-for each condition, the responses whose adjusted p-value vs the reference
-is below α. The index needs at least 3 conditions (reference included).
+derived from a reference distribution. The sample sizes of laboratory
+exposures rarely allow such thresholds to be defined. BEATOX therefore
+integrates, for each condition, the responses whose adjusted p-value vs the
+reference is below α. The index needs at least 3 conditions (reference included).
 Its limits:
 
 * it is relative to the conditions of the study: values cannot be compared

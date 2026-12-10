@@ -10,12 +10,12 @@ looh_principle_ui <- function() div(
     tags$sup("3+"), " in acidic medium. Fe", tags$sup("3+"), " forms a ",
     "purple complex with xylenol orange (XO), with an absorption maximum at about ",
     "560\u2013580 nm (", ref_link("Arab and Steghens, 2004", "arab"), ": 570 nm, with ",
-    "700 nm as reference wavelength). In tissue extracts the maximum can shift to ",
-    "longer wavelengths (phospholipids); the module was developed with readings at ",
+    "700 nm as the reference wavelength). In tissue extracts, the maximum can shift to ",
+    "longer wavelengths (because of phospholipids). The module was developed with readings at ",
     "620 nm (protocol optimized for mussel digestive gland). The results are expressed ",
-    "in TBH equivalents from the calibration curve, so no extinction coefficient is ",
+    "in equivalents of tert-butyl hydroperoxide (TBH) from the calibration curve, so no extinction coefficient is ",
     "needed and any wavelength of the complex can be used, provided that the TBH ",
-    "standards and the samples are read at the same wavelength, kept for the whole study."
+    "standards and the samples are read at the same wavelength. Keep this wavelength for the whole study."
   ),
 
   tags$ul(
@@ -118,7 +118,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
       ),
 
       p(
-        "Example: digestive gland with [proteins] > 3.5 g/L loaded at ",
+        "Example: digestive gland with [Proteins] > 3.5 g/L loaded at ",
         "2.5 \u00b5L (+ 2.5 \u00b5L phosphate buffer) with standards loaded at 5 \u00b5L: ",
         "volume factor = 5 / 2.5 = 2."
       ),
@@ -140,7 +140,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
         "looh_",
         with_volume = TRUE,
         default_volume = LOOH_DEFAULT_LOADING_VOLUME,
-        volume_help = " Edit it for the samples loaded with a volume different from the standards."
+        volume_help = " Change it for samples loaded at a volume different from that of the standards."
       ),
 
       uiOutput("looh_volume_factor_message")
@@ -238,8 +238,8 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
           2, "Blank correction",
           "\u0394Abs<sub>corrected</sub> = \u0394Abs<sub>well</sub> \u2212 mean \u0394Abs<sub>Blank</sub>",
           "Mean \u0394Abs of the Blank wells of the plate of the curve. The curve is ",
-          "expressed in blank-corrected \u0394Abs so that the samples, corrected ",
-          "with the Blank wells of their own plate (tab 04. TBH Equivalents), are read on the ",
+          "expressed in blank-corrected \u0394Abs. The samples are corrected ",
+          "with the Blank wells of their own plate (tab 04. TBH Equivalents), so they are read on the ",
           "same scale even if the two plates have slightly different blanks. ",
           "When the Blank wells are included in the curve, their corrected ",
           "\u0394Abs (close to 0) form the 0 \u00b5M point."
@@ -458,7 +458,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
           "LOOH<sub>\u00b5mol</sub> = LOOH<sub>TBH eq</sub> / ([Proteins] \u00d7 10<sup>3</sup>)",
           "[Proteins] is multiplied by 10", tags$sup("3"), " to obtain mg/L.",
           extra = param_table(list(
-            c("LOOH<sub>\u00b5mol</sub>", "\u00b5mol TBH eq/mg protein", "LOOH concentration per mg of protein."),
+            c("LOOH<sub>\u00b5mol</sub>", "\u00b5mol TBH/mg protein", "LOOH concentration per mg of protein."),
             c("LOOH<sub>TBH eq</sub>", "\u00b5M (\u00b5mol/L of extract)", "Mean LOOH concentration of the sample, expressed as TBH equivalents (tab 04. TBH Equivalents)."),
             c("[Proteins]", "mg/mL (= g/L)", "Protein concentration of the pure extract.")
           ))

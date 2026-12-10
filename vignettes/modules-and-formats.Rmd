@@ -18,31 +18,31 @@ The modules are independent: each can be used on its own.
 
 | Module | Method | Main outputs |
 |---|---|---|
-| **Proteins** | Bradford (1976), BSA calibration curve | Protein concentration of the undiluted extract (mg/mL) |
+| **Proteins** | Bradford (1976), bovine serum albumin (BSA) calibration curve | Protein concentration of the undiluted extract (mg/mL) |
 | **CAT activity** | Claiborne (1985), kinetic reading at 240 nm in cuvettes (one file per sample, or one file with all the samples) | Activity (U/mL) and specific activity (U/mg protein) |
 | **SOD activity** | Paoletti et al. (1986), microplate protocol of Noury (2016) | Activity (U/mL) and specific activity (U/mg protein) |
 | **GST activity** | Habig et al. (1974), kinetic reading at 340 nm | Activity (nmol GS-DNB/min/mL) and specific activity (nmol GS-DNB/min/mg protein) |
 | **AChE activity** | Ellman et al. (1961), kinetic reading at 412 nm | Activity (nmol ASCh hydrolyzed/min/mL) and specific activity (nmol ASCh hydrolyzed/min/mg protein) |
-| **LOOH** | FOX assay, Arab and Steghens (2004), TBH calibration curve | TBH equivalents (µM) and LOOH (nmol TBH eq/mg protein) |
+| **LOOH** | FOX (ferrous oxidation–xylenol orange) assay, Arab and Steghens (2004), tert-butyl hydroperoxide (TBH) calibration curve | TBH equivalents (µM) and LOOH (nmol TBH/mg protein) |
 | **Univariate tests** | Shapiro-Wilk (residuals), Levene (Brown-Forsythe), t-tests, ANOVA, Welch ANOVA or Kruskal-Wallis; Tukey, Dunnett, Games-Howell or Dunn post hoc tests | Comparison of groups, potential outliers, letters / stars on the graphs |
 | **Statistical models** | Generalized linear (mixed) models, `glmmTMB` | Comparison of groups, effect sizes, inter-individual variability |
-| **Multivariate analyses** | PCA, Spearman / Pearson correlations, heatmap with clustering, PERMANOVA and PERMDISP (Anderson 2001, 2006), IBR-T (Catteau et al., 2023) or original IBR (Beliaeff and Burgeot, 2002) | Scores and correlation circle, correlation matrix, heatmap, tests, integrated indices and star plots |
+| **Multivariate analyses** | Principal component analysis (PCA), Spearman / Pearson correlations, heatmap with clustering, permutational multivariate analysis of variance (PERMANOVA) and test of multivariate dispersion (PERMDISP) (Anderson 2001, 2006), IBR-T (Catteau et al., 2023) or original IBR (Beliaeff and Burgeot, 2002) | Scores and correlation circle, correlation matrix, heatmap, tests, integrated indices and star plots |
 | **R code** | | R script that reproduces the analysis done in the application |
 | **Bibliography** | | References cited in the application |
 
 Every plate module follows similar steps (the names and numbers of the tabs
-vary between assays): plate layouts entered or
-pasted on up to six 96-well plates (blanks, standards and samples in any
-combination, each plate with its own blank wells; one calibration curve per
-plate of standards), with a table of dilution factors and
-sample volumes; import of the plate reader export; calibration curve or
-per-well kinetic regressions, with blank corrections; results per
-technical replicate, quality flags (R² threshold, values outside the
-calibration range), optional removal of wells with an undo history, and
-means per sample; normalization to the protein concentrations (except in
-the Proteins module), either from the Proteins module of the same session or
-from a protein file; export of a multi-sheet Excel workbook that records every intermediate
-table and all analysis parameters.
+vary between assays). Plate layouts are entered or pasted on up to six
+96-well plates (blanks, standards and samples in any combination, each plate
+with its own blank wells; one calibration curve per plate of standards),
+with a table of dilution factors and sample volumes. The plate reader export
+is imported. A calibration curve or per-well kinetic regressions are
+calculated, with blank corrections. Results are given per technical
+replicate, with quality flags (R² threshold, values outside the calibration
+range), optional removal of wells with an undo history, and means per
+sample. Results are then normalized to the protein concentrations (except in
+the Proteins module), using either the Proteins module of the same session or
+a protein file. Finally, a multi-sheet Excel workbook records every
+intermediate table and all analysis parameters.
 
 The Univariate tests module follows the conventional approach (assumption
 tests, global test and pairwise comparisons): the test is chosen from the
@@ -53,25 +53,27 @@ automatically.
 The Statistical models module compares experimental groups for each
 variable with a pre-specified strategy that follows the current
 recommendations for ecotoxicity data (Daniels et al., 2026; Moe et al.,
-2025): Group as fixed effect and Tank as random effect when individuals
+2025). The strategy includes: Group as fixed effect and Tank as random effect when individuals
 were kept in tanks (Hurlbert, 1984); Gamma distribution with log link by
 default, without transformation of the data; distribution checked with
 randomized quantile residuals before any treatment p-value is shown; Wald
 tests with degrees of freedom at the level of the experimental units; effect
 sizes as % change with confidence intervals, R² and ICC (Nakagawa et al.,
-2017); optional permutation test of whole tanks (robustness check, unchecked by default); flagging of potential outliers with
+2017); optional permutation test of whole tanks (robustness check, off by default); flagging of potential outliers with
 documented removal and sensitivity analysis; test of changes in
 inter-individual variability (Szabó et al., 2021). The rationale of every
 step is explained in plain language in the "00. Statistical strategy" tab.
 
 The Multivariate analyses module explores several variables measured on
 the same individuals (PCA on z-scores, correlation matrix and heatmap with
-hierarchical clustering, PERMANOVA with PERMDISP) and integrates them into
-one index per group: an adaptation of the IBR-T (Catteau et al., 2023; based
-on the IBRv2 of Sanchez et al., 2013) that integrates the variables differing
-significantly from the reference group (Univariate tests or Statistical
-models) instead of using thresholds, or the original IBR (Beliaeff and Burgeot,
-2002; with IBR/n of Broeg and Lehtonen, 2006) when there is no reference group.
+hierarchical clustering, PERMANOVA with PERMDISP). It also integrates them
+into one index per group. With a reference group, it uses an adaptation of the
+IBR-T (Integrative Biomarker Response – Threshold; Catteau et al., 2023; based
+on the IBRv2 of Sanchez et al., 2013). This index integrates the variables
+that differ significantly from the reference group (Univariate tests or
+Statistical models) instead of using thresholds. Without a reference group,
+it uses the original IBR (Integrated Biomarker Response; Beliaeff and Burgeot,
+2002; with IBR/n of Broeg and Lehtonen, 2006).
 
 Every graph can be edited in the application (texts, colors, theme, axes)
 and downloaded as PNG, TIFF (150 to 600 DPI), SVG or PDF; the graphs of
@@ -79,7 +81,7 @@ several variables can be combined into a multi-panel figure.
 
 The CAT activity module has no plate layout: each cuvette gives one
 kinetic run, imported either as a folder of files (one spectrophotometer export
-per sample, the file name being the name of the measurement) or as a single
+per sample, named after the measurement) or as a single
 file with one column per measurement. A measurement table gives the SampleID
 (`Blank` for the blank), the volume of extract (5 µL by default, in a final
 volume of 500 µL) and the dilution factor of each measurement.
@@ -89,11 +91,11 @@ volume of 500 µL) and the dilution factor of each measurement.
 Each module can also be run from R, with the same functions as the
 application: `beatox_proteins()`, `beatox_catalase()`, `beatox_sod()`, `beatox_gst()`, `beatox_ache()`,
 `beatox_looh()`, `beatox_univariate()`, `beatox_stats()`, `beatox_multivariate()` and
-`beatox_ibrt()`, with `beatox_plate()` to
+`beatox_ibrt()`, and `beatox_plate()` to
 write plate layouts. The **R code** module of the application writes the
 script of the analysis done in the application (files, plate layouts, sample
-tables, parameters, wells and values removed): running it gives the same
-results, which documents every step of the analysis.
+tables, parameters, removed wells and values). Running it gives the same
+results, and the script documents every step of the analysis.
 
 ## Installation on a computer without internet access
 
@@ -112,11 +114,11 @@ reader files (imported). The user only runs the calculation steps.
 The dataset is simulated for demonstration purposes. It reproduces a
 28-day laboratory exposure of blue mussels (*Mytilus edulis*) to
 trifluoroacetic acid (TFA) at 1 µg/L (Low TFA) and 100 µg/L (High TFA),
-compared with a control: three replicate tanks of eight mussels per
-condition (72 individuals, samples named `T<tank>-I<individual>`),
-cytosolic fraction of digestive gland extracts, each sample in triplicate
-wells, so the 72 samples fill three plates per assay (each holding one tank
-of each condition).
+compared with a control. There are three replicate tanks of eight mussels
+per condition (72 individuals, samples named `T<tank>-I<individual>`). The
+samples are the cytosolic fraction of digestive gland extracts, each
+measured in triplicate wells, so the 72 samples fill three plates per assay
+(each plate holds one tank of each condition).
 Protein concentrations (about 1.5–2 mg/mL), enzyme activities,
 inter-individual variability, calibration curves and kinetics (first
 readings out of the linear range, slight slowing down of the reactions)
@@ -125,10 +127,10 @@ how they are handled: a well outside the calibration range (Proteins), an
 air bubble (AChE), a well without extract (GST), three catalase measurements
 (a cuvette mixed too late, an initial absorbance above the range of the
 protocol, an extract measured with two volumes) and an extract with an
-abnormally high value (LOOH); they are listed in `README_example_data.txt`. The table of the Statistical models module
+abnormally high value (LOOH). They are listed in `README_example_data.txt`. The table of the Statistical models module
 contains the values obtained by processing these plates with the
 application. The data are generated from known true values, given in the
-sheet "True values (simulation)" of the example layouts file; the tests check
+sheet "True values (simulation)" of the example layouts file. The tests check
 that the application recovers them within a tolerance (internal
 consistency of the calculations, not a comparison with other software).
 
@@ -162,8 +164,8 @@ wells of the file that are not in the plate layout are ignored.
 
 **Spectrophotometer kinetics (Catalase).** One file per measurement (the
 name of the file is the name of the measurement), or one file with a time
-column (`Time/s`) and one absorbance column per measurement, the names of
-the measurements being written in the row above the header. Template:
+column (`Time/s`) and one absorbance column per measurement, with the
+measurement names in the row above the header. Template:
 `beatox_template_file("Template_kinetic_cuvette.xlsx")`.
 
 **Plate layouts.** `Blank` for blank wells (`Blank1` with mercaptoethanol and
@@ -175,7 +177,7 @@ share the same name.
 **Statistical data table (.csv, .txt, .xlsx, .xls).** One row per
 individual, with the columns `Sample`, `Group` (or `Groupe`, `Condition` or `Site`), `Tank`
 (optional) and one column per variable (any numeric data: biomarkers,
-physico-chemical parameters, morphometry...). Column order is free; decimal commas and
+physico-chemical parameters, morphometry...). Columns can be in any order; decimal commas and
 points are both accepted.
 
 ## Units of the results
@@ -187,7 +189,7 @@ points are both accepted.
 | SOD activity | SOD activity (U/mL); 1 U/mL = activity of an extract that, loaded at the volume of the standards, inhibits the rate of NADH oxidation by 50% under the assay conditions | SOD specific activity (U/mg protein) |
 | GST activity | GST activity (nmol GS-DNB/min/mL) | GST specific activity (nmol GS-DNB/min/mg protein) |
 | AChE activity | AChE activity (nmol ASCh hydrolyzed/min/mL) | AChE specific activity (nmol ASCh hydrolyzed/min/mg protein) |
-| LOOH | TBH equivalents (µM) | LOOH (nmol TBH eq/mg protein) |
+| LOOH | TBH equivalents (µM) | LOOH (nmol TBH/mg protein) |
 
 Default assay constants (the extinction coefficients can be changed in the
 application when the protocol differs): CAT, ε(H₂O₂, 240 nm) = 43.6 M⁻¹ cm⁻¹; GST, ε(GS-DNB,
@@ -195,7 +197,7 @@ application when the protocol differs): CAT, ε(H₂O₂, 240 nm) = 43.6 M⁻¹ 
 1961; with a reading at 405 nm, the activities are slightly underestimated); SOD, NADH oxidation followed at 340 nm; LOOH, xylenol orange
 complex read near its absorption maximum (560–580 nm; 570 nm in Arab and
 Steghens, 2004) or, as in the protocol used to develop the module, at
-620 nm; the results are in TBH equivalents (calibration curve, no
+620 nm. LOOH results are in TBH equivalents (calibration curve, no
 extinction coefficient), so the standards and the samples only need to be
 read at the same wavelength.
 
@@ -204,11 +206,11 @@ read at the same wavelength.
 The calculations are covered by unit tests (`tests/testthat/`) that run the
 complete workflow of every module on the simulated example data and check
 that the values used to simulate the data (protein concentrations, enzyme
-activities, LOOH concentrations) are recovered, together with tests of the parsing of
-dilution factors, plate layouts and data tables, and of the statistical
-models (univariate tests compared with the reference implementations of R,
-e.g., `TukeyHSD()` and `prcomp()`). The tests and `R CMD check` run
-automatically at each change of the code (GitHub Actions).
+activities, LOOH concentrations) are recovered. Other tests check the
+parsing of dilution factors, plate layouts and data tables, and the
+statistical models (univariate tests are compared with the reference
+implementations of R, e.g., `TukeyHSD()` and `prcomp()`). The tests and
+`R CMD check` run automatically after each code change (GitHub Actions).
 
 ```r
 devtools::test()

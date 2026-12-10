@@ -421,7 +421,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
   observeEvent(input$sod_run_cal_regression, {
 
     if (is.null(sod_imported_cal())) {
-      showNotification("Import the calibration curve data first.", type = "warning")
+      showNotification("Import the data first (tab 02. Data Import).", type = "warning")
       return()
     }
 
@@ -566,7 +566,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
     cat("Mean Blank2 slope (without mercaptoethanol):", format_sig4(fit$mean_blank2), "a.u./min\n")
     cat("  -> subtracted from every slope of the plate of the curve.\n")
     cat("Mean corrected Blank1 slope (with mercaptoethanol):", format_sig4(fit$reference), "a.u./min\n")
-    cat("  -> 100 % NADH oxidation = 0 % inhibition reference.\n")
+    cat("  -> 100% NADH oxidation = 0% inhibition reference.\n")
     cat("a.u. = arbitrary units (absorbance is dimensionless).\n")
   })
 
@@ -641,8 +641,8 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
 
     data.frame(
       Parameter = c(
-        "log10[SOD] at 50 % inhibition = a \u00d7 50 + b",
-        "[SOD] at 50 % inhibition = 10^(a \u00d7 50 + b)"
+        "log10[SOD] at 50% inhibition = a \u00d7 50 + b",
+        "[SOD] at 50% inhibition = 10^(a \u00d7 50 + b)"
       ),
       Value = c(format_sig4(fit$log50), format_sig4(fit$sod50)),
       Unit = c(
@@ -943,7 +943,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
       cat("Mean Blank2 slope (without mercaptoethanol):", format_sig4(blanks$mean_blank2), "a.u./min\n")
       cat("  -> subtracted from every slope of the same plate.\n")
       cat("Mean corrected Blank1 slope (with mercaptoethanol):", format_sig4(blanks$reference), "a.u./min\n")
-      cat("  -> 100 % NADH oxidation = 0 % inhibition reference for the samples of this plate.\n")
+      cat("  -> 100% NADH oxidation = 0% inhibition reference for the samples of this plate.\n")
       for (note in blanks$notes) {
         cat("Note:", note, "\n")
       }
@@ -1051,7 +1051,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
           paste0(
             nrow(outside), " well(s) outside the calibration range: ",
             paste(outside$Well, collapse = ", "),
-            ". Values extrapolated: adjust the dilution of these samples if possible."
+            ". These values are extrapolated: adjust the dilution of these samples if possible."
           )
         )
       },
@@ -1061,8 +1061,8 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
           paste0(
             nrow(invalid), " invalid well(s): ",
             paste(invalid$Well, collapse = ", "),
-            ". No activity calculated. A % inhibition <= 0 % means that the ",
-            "well oxidizes NADH at least as fast as Blank1 (interference of ",
+            ". No activity calculated. A % inhibition <= 0% means that the ",
+            "well oxidizes NADH at least as fast as Blank1 (interference from ",
             "the extract, or too much extract: dilute it further)."
           )
         )
@@ -1082,13 +1082,13 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
       formatStyle(
         "Status",
         color = styleEqual(
-          c("Outside calibration range", "Invalid: % inhibition <= 0 %",
-            "Invalid: % inhibition >= 100 %", "Invalid: no slope"),
+          c("Outside calibration range", "Invalid: % inhibition <= 0%",
+            "Invalid: % inhibition >= 100%", "Invalid: no slope"),
           c("#b35c00", "#b00020", "#b00020", "#b00020")
         ),
         fontWeight = styleEqual(
-          c("Outside calibration range", "Invalid: % inhibition <= 0 %",
-            "Invalid: % inhibition >= 100 %", "Invalid: no slope"),
+          c("Outside calibration range", "Invalid: % inhibition <= 0%",
+            "Invalid: % inhibition >= 100%", "Invalid: no slope"),
           rep("600", 4)
         )
       )
@@ -1154,7 +1154,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
         class = "success-text",
         paste0(
           "The activities obtained at the different dilutions agree within ",
-          SOD_DILUTION_TOLERANCE, " % for every extract."
+          SOD_DILUTION_TOLERANCE, "% for every extract."
         )
       )
     } else {
@@ -1162,9 +1162,9 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
         class = "warning-text",
         paste0(
           "The activity depends on the dilution (difference > ", SOD_DILUTION_TOLERANCE,
-          " %) for: ", paste(bad, collapse = ", "), ". Use the dilution(s) ",
+          "%) for: ", paste(bad, collapse = ", "), ". Use the dilution(s) ",
           "giving consistent results, preferably those with a % inhibition ",
-          "close to 50 %."
+          "close to 50%."
         )
       )
     }
@@ -1471,13 +1471,13 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
               as.character(input$sod_curve_r2),
               as.character(input$sod_smp_well_r2),
               "R\u00b2 >= threshold",
-              paste0(input$sod_inhibition_min, " - ", input$sod_inhibition_max, " %"),
+              paste0(input$sod_inhibition_min, " - ", input$sod_inhibition_max, "%"),
               paste0(input$sod_standard_volume, " \u00b5L"),
               ifelse(isTRUE(input$sod_include_outside), "Yes", "No"),
               paste0(
-                "1 U = amount of SOD inhibiting the rate of NADH oxidation by 50 % ",
+                "1 U = amount of SOD inhibiting the rate of NADH oxidation by 50% ",
                 "under the assay conditions (Paoletti et al., 1986); ",
-                "activity = [SOD] / [SOD] at 50 % inhibition x (V standard / V sample) x dilution factor"
+                "activity = [SOD] / [SOD] at 50% inhibition x (V standard / V sample) x dilution factor"
               ),
               AU_NOTE
             ),

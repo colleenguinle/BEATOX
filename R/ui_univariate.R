@@ -5,7 +5,7 @@ STATS_STRATEGY_TITLE <- "How does this module analyze your data?"
 stats_strategy_intro <- function() {
   p(
     "You measured one or several variables in samples from different groups. ",
-    "The scientific question is simple: Is there a difference between the groups for each variable? ",
+    "The scientific question is simple: is there a difference between the groups for each variable? ",
     "This page explains, step by step, the statistical strategy adopted to answer this question. ",
     "The same strategy is applied to every variable and every study, so that results can be compared."
   )
@@ -39,9 +39,9 @@ uni_strategy_ui <- function() tagList(
       )
     ),
     p(class = "warning-text",
-      "With small numbers of individuals per group, these tests have little power: ",
-      "a non-significant test does not prove that the assumption holds. The module ",
-      strong("Statistical models"), " (generalized linear models) avoids these ",
+      "With few individuals per group, these tests have little power: ",
+      "a non-significant test does not prove that the assumption holds. The ",
+      strong("Statistical models"), " module (generalized linear models) does not need these ",
       "preliminary tests.")
   ),
 
@@ -118,12 +118,12 @@ uni_strategy_ui <- function() tagList(
       ),
       tags$li(
         strong("Stars (2 groups, or each group vs the reference): "),
-        "* p < 0.05, ** p < 0.01, *** p < 0.001; ns: not significant (p \u2265 0.05). The threshold of ",
-        "significance is 0.05 by default; it can be changed in the settings (a stricter threshold ",
+        "* p < 0.05, ** p < 0.01, *** p < 0.001; ns: not significant (p \u2265 0.05). The significance ",
+        "threshold is 0.05 by default; it can be changed in the settings (a stricter threshold ",
         "turns the p-values above it into ns)."
       ),
       tags$li(
-        strong("Mean and 95 % confidence interval: "), "better suited to parametric tests ",
+        strong("Mean and 95% confidence interval: "), "better suited to parametric tests ",
         "(t-test, ANOVA, Tukey, Dunnett, Games-Howell), which compare means."
       ),
       tags$li(
@@ -196,7 +196,7 @@ uni_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
           tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual: experimental condition (e.g., ",
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual, i.e., the experimental condition (e.g., ",
                   code("Control"), ") or sampling site / station."),
           tags$li(strong("Column "), code("Tank"), " (optional): not used by the univariate tests (each individual is an experimental unit)."),
           tags$li(strong("Following columns: "), "one column per variable, one numeric value per cell."),
@@ -234,7 +234,7 @@ uni_tab_ui <- function(example = FALSE) tabPanel(
           fluidRow(
             column(4, radioButtons(
               "uni_plot_type", "Type of graph",
-              choices = c("Mean and 95 % confidence interval" = "mean_ci", "Boxplot" = "box"),
+              choices = c("Mean and 95% confidence interval" = "mean_ci", "Boxplot" = "box"),
               selected = "mean_ci"
             ),
             radioButtons("uni_letter_order", "Order of the letters", choices = LETTER_ORDER_CHOICES,

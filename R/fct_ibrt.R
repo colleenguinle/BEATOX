@@ -1,4 +1,4 @@
-# IBR-T index (Integrated Biomarker Response - Threshold) - calculation functions ====
+# IBR-T index (Integrative Biomarker Response - Threshold) - calculation functions ====
 # Catteau et al. (2023) refined the IBRv2 index of Sanchez et al.
 # (2013) by integrating only the variables whose deviation
 # from the reference exceeds a threshold. Here, as the sample sizes of

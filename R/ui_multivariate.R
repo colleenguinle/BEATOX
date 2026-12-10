@@ -83,8 +83,9 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
   p(
     "Integration of several variables measured on the same individuals: exploration ",
     "(principal component analysis), correlations between the variables, heatmap with ",
-    "clustering, multivariate test of the differences between groups (PERMANOVA) and ",
-    "integrated biomarker response indices (IBR-T, IBR)."
+    "clustering, multivariate test of the differences between groups (PERMANOVA, permutational ",
+    "multivariate analysis of variance) and integrated biomarker response indices (IBR-T, ",
+    "Integrative Biomarker Response \u2013 Threshold; IBR, Integrated Biomarker Response)."
   ),
 
   div(class = "settings-below-tabs", conditionalPanel(
@@ -116,15 +117,15 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
             tags$ul(
               tags$li(strong("z-scores (always applied here): "), "z = (x \u2212 mean of the variable) / standard ",
                       "deviation of the variable. Each variable gets a mean of 0 and a standard deviation of 1: ",
-                      "variables measured in different units weigh the same. Without it, the PCA, the heatmap and the ",
+                      "variables measured in different units have the same weight. Without it, the PCA, the heatmap and the ",
                       "distances of the PERMANOVA would reflect the scales of the units, not the biology."),
               tags$li(strong("log10 transformation (optional): "), "justified for right-skewed variables (a few very high ",
                       "values), frequent for enzyme activities and oxidative damage. Recommended when the skewness of ",
                       "most variables is above 1 and decreases after log10 (table below)."),
               tags$li(strong("Missing values: "), "these analyses need a value for every variable of every individual. ",
                       "The missing values are replaced by the median of the variable (robust to extreme values) or ",
-                      "by its mean; removing the individuals avoids any imputation but loses all their data. Prefer ",
-                      "removing them when there are many missing values."),
+                      "by its mean. Removing the individuals with missing values avoids any imputation, but all their other data are lost. Prefer ",
+                      "removal when there are many missing values."),
               tags$li(strong("Correlations and IBR-T / IBR: "), "computed on the raw values (correlations do not ",
                       "depend on the scale; the indices include their own standardization).")
             ),
@@ -206,10 +207,10 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
                                 checkboxInput("multi_pca_labels", "Show the names of the individuals", FALSE))
                        ),
                        p(class = "graph-options-note",
-                         "Ellipses: by default, each ellipse is expected to contain 95 % of the individuals of its group ",
-                         "(spread of the group, as in MetaboAnalyst). The 95 % confidence ellipse of the centroid (mean of ",
+                         "Ellipses: by default, each ellipse is expected to contain 95% of the individuals of its group ",
+                         "(spread of the group, as in MetaboAnalyst). The 95% confidence ellipse of the centroid (mean of ",
                          "the group, Hotelling T\u00b2 region) is smaller and shrinks as the number of individuals increases. ",
-                         "It describes the precision of the centroid: the PERMANOVA (tab 05) is the test of the differences ",
+                         "It describes the precision of the centroid; the PERMANOVA (tab 05) tests the differences ",
                          "between groups.")
                      )),
       graph_style_ui("multi_pcavar_", text_inputs = c("title", "x_label", "y_label"), items = MULTI_ITEMS_PCA_CIRCLE,
@@ -224,8 +225,8 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
                                                 "Quality of representation (cos2)" = "cos2"),
                                     selected = "none"),
                        p(class = "graph-options-note",
-                         "cos2 = squared correlation of the variable with the X component + with the Y component: ",
-                         "close to 1, the variable is well represented on this plane (arrow close to the circle).")
+                         "cos2 = sum of the squared correlations of the variable with the X and Y components. A value ",
+                         "close to 1 means that the variable is well represented on this plane (arrow close to the circle).")
                      )),
       fluidRow(
         column(6, hover_plot_output("multi_pca_scores", height = "560px"), multi_plot_downloads("multi_pca_scores_dl")),
@@ -245,7 +246,7 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
       ),
       hidden_section(
         "Contributions of the variables to the components (%)",
-        p(class = "graph-options-note", "Share of each variable in the construction of each component (sum = 100 %)."),
+        p(class = "graph-options-note", "Share of each variable in the construction of each component (sum = 100%)."),
         DTOutput("multi_pca_contrib_table")
       ),
       hidden_section("Coordinates of the individuals", DTOutput("multi_pca_scores_table")),
@@ -397,8 +398,8 @@ multi_tab_ui <- function(example = FALSE) tabPanel(
       ),
       uiOutput("multi_data_used_perm"),
       p(class = "warning-text", style = "font-weight: 400;",
-        "Each individual is an experimental unit here. With several individuals per tank, the tank ",
-        "is the experimental unit: interpret with caution (pseudoreplication)."),
+        "Here, each individual is treated as an experimental unit. With several individuals per tank, the true experimental unit ",
+        "is the tank: interpret the results with caution (pseudoreplication)."),
       multi_settings_box(
         fluidRow(
           column(3, selectInput("multi_perm_n", "Permutations", choices = MULTI_PERMUTATIONS, selected = 9999)),
@@ -450,8 +451,8 @@ multi_ibr_ui <- function() tagList(
     ref_link("Catteau et al., 2023", "catteau"), "), a refinement of the IBRv2 index (",
     ref_link("Sanchez et al., 2013", "sanchez"), "), integrating the variables that differ ",
     "significantly from the reference. ", strong("Without a reference group"), ": original IBR index (",
-    ref_link("Beliaeff and Burgeot, 2002", "beliaeff"), "), each variable being standardized over the ",
-    "groups: the groups are then compared with each other, not with a control."
+    ref_link("Beliaeff and Burgeot, 2002", "beliaeff"), "); each variable is standardized across the ",
+    "groups, so the groups are compared with each other, not with a control."
   ),
   p(class = "data-used", strong("Data used: "), "raw values (means of the groups); the index includes its own ",
     "standardization, so the variables are not transformed beforehand."),

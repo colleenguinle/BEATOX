@@ -131,15 +131,15 @@ home_tab_ui <- function(example = FALSE) {
       tagList(
         h3("Example dataset"),
         p(
-          "To discover the application, click ", strong("Load example data"),
+          "To try out the application, click ", strong("Load example data"),
           " at the top of the sidebar. A simulated dataset is then loaded in every module."
         )
       )
     },
     h3("Data formats"),
     p(
-      "Every import accepts .csv, .txt, .xlsx and .xls files. The exports of the ",
-      "Varioskan LUX plate reader are read directly. For the exports of other ",
+      "Every import accepts .csv, .txt, .xlsx and .xls files. Files exported from the ",
+      "Varioskan LUX plate reader are read directly. For files from other ",
       "plate readers, arrange the data in one of the generic formats below:"
     ),
     tags$ul(
@@ -168,7 +168,7 @@ home_tab_ui <- function(example = FALSE) {
       "In the plate modules, the plate layout (tab 01) can be skipped when the ",
       "data file contains it: sheet 'Layout definitions' of the Varioskan exports, ",
       "or, for other plate readers, a sheet whose name contains ", code("Layout", .noWS = "outside"),
-      ", holding the 96-well plate of names."
+      ", containing the well names laid out as a 96-well plate."
     ),
     check_details("Units of the results of each module", units_table_ui()),
     h3("Good practice"),

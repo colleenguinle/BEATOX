@@ -203,8 +203,8 @@ regression_parameters_ui <- function(ns_prefix, window_start, window_end, what =
         )),
         tags$li(paste0(
           "Optionally, the most linear part of the window can be selected ",
-          "automatically for each ", what, " (highest R\u00b2; when several regions ",
-          "have a very similar R\u00b2, the longest one)."
+          "automatically for each ", what, " (the region with the highest R\u00b2; when several regions ",
+          "have very similar R\u00b2 values, the longest one is chosen)."
         ))
       ),
       p(strong("N"), " = number of kinetic points used in the regression; ",

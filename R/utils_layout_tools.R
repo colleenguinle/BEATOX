@@ -113,7 +113,7 @@ annotated_layout_or_stop <- function(path, label = "Data file") {
     stop(
       label, ": no plate layout was found in the file. The file must contain a ",
       "sheet whose name contains 'Layout' (e.g., the sheet 'Layout definitions' ",
-      "of the Varioskan exports) with the 96-well plate of names (Blank, standards, ",
+      "of the Varioskan exports) containing the well names laid out as a 96-well plate (Blank, standards, ",
       "SampleIDs); otherwise, enter the plate layout in tab 01. Plate Layout.",
       call. = FALSE
     )
@@ -550,8 +550,8 @@ add_calibration_figure <- function(wb, draw,
 
 # Added to the import message when the layouts were read in the files.
 LAYOUT_FROM_FILES_NOTE <- paste0(
-  " The plate layouts were read in the data files and written in tab 01. ",
-  "Plate Layout: check them, and enter the dilution factors (and volumes) ",
+  " The plate layouts were read from the data files and copied to tab 01. ",
+  "Plate Layout. Check them, and enter the dilution factors (and volumes) ",
   "in the table of tab 01."
 )
 

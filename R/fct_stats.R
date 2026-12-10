@@ -600,7 +600,7 @@ stats_stars <- function(p, alpha = 0.05) {
 
 
 # Every statistic of this module is shown with the same number of
-# significant digits (4): F = 3.480, p = 0.04153, change = 45.27 %.
+# significant digits (4): F = 3.480, p = 0.04153, change = 45.27%.
 # p-values below 0.0001 are written "< 0.0001". Display only:
 # calculations keep their full precision.
 STATS_DIGITS <- 4
@@ -1184,7 +1184,7 @@ stats_analyse_variable <- function(
   est_lower <- inv(eta - t_crit * eta_se)
   est_upper <- inv(eta + t_crit * eta_se)
 
-  ci_level <- paste0(round((1 - alpha) * 100, 1), " %")
+  ci_level <- paste0(round((1 - alpha) * 100, 1), "%")
   model_label <- paste0(
     if (use_tank) "GLMM " else "GLM ",
     STATS_FAMILY_LABELS[[family]],
@@ -1518,7 +1518,7 @@ stats_variability <- function(d, family, use_tank, levs, reference, alpha,
     upper = scale_out * disp_pred * exp(z1 * se_cond),
     stringsAsFactors = FALSE
   )
-  ci_lab <- paste0(round((1 - alpha) * 100, 1), " %")
+  ci_lab <- paste0(round((1 - alpha) * 100, 1), "%")
   table_cond[[paste0("Lower CI ", ci_lab)]] <- per_condition$lower
   table_cond[[paste0("Upper CI ", ci_lab)]] <- per_condition$upper
 
@@ -1587,7 +1587,7 @@ stats_variability <- function(d, family, use_tank, levs, reference, alpha,
       if (comparisons == "all") paste0("All pairwise ", measure, " ratios")
       else paste0(measure, " ratios of each group vs '", reference, "'"),
       " from the model with one dispersion per group (Wald), Bonferroni simultaneous ",
-      round((1 - alpha) * 100, 1), " % CIs, Holm-adjusted p-values",
+      round((1 - alpha) * 100, 1), "% CIs, Holm-adjusted p-values",
       if (nrow(ratios) == 1) " (single comparison: no adjustment)" else "", "."
     ),
     notes = notes
@@ -1602,7 +1602,7 @@ stats_significant_pairs_text <- function(res) {
   if (nrow(sig) == 0) return("None")
   paste0(
     sig$Comparison, " (", ifelse(sig$`Change (%)` > 0, "+", ""),
-    stats_fmt(sig$`Change (%)`), " %)",
+    stats_fmt(sig$`Change (%)`), "%)",
     collapse = "; "
   )
 }
@@ -1901,6 +1901,6 @@ stats_plot_variability_conditions <- function(res, colours = NULL) {
     beatox_theme(st)
   beatox_plot(p, hover_df(
     pc$x, pc$estimate,
-    paste0(levs, ": ", v$measure, " = ", signif(pc$estimate, 4), "\n95 % CI: ", signif(pc$lower, 4), " - ", signif(pc$upper, 4))
+    paste0(levs, ": ", v$measure, " = ", signif(pc$estimate, 4), "\n95% CI: ", signif(pc$lower, 4), " - ", signif(pc$upper, 4))
   ))
 }

@@ -18,7 +18,7 @@ stats_strategy_ui <- function() tagList(
       "In ecotoxicology, the classical statistical approach involves first checking ",
       "whether the data follow a normal distribution and whether the variances are ",
       "homogeneous, so that the most appropriate multisample comparison test can then be applied ",
-      "(e.g., ANOVA, Kruskal-Wallis test). However, when the sample size is small ", 
+      "(e.g., ANOVA, Kruskal-Wallis test). However, when the sample size is small, ", 
       "these preliminary tests are very often unreliable. Experts now recommend another ",
       "approach: building ", strong("one statistical model"), " that describes ",
       "how the experiment was done and how the data vary, then comparing the experimental ",
@@ -36,8 +36,8 @@ stats_strategy_ui <- function() tagList(
     p(
       "Two individuals from the same tank share the same exposure parameters ",
       "(e.g., water quality, light, food): they resemble each other more than two individuals ",
-      "from different tanks. Counting them as independent experimental units makes you ",
-      "believe you have more information than you really have, and produces ",
+      "from different tanks. Counting them as independent experimental units overestimates ",
+      "the amount of information in the data and produces ",
       "false 'significant' results. This error is called ",
       strong("pseudoreplication"), " (", stats_cite("Hurlbert 1984", STATS_DOI[["hurlbert"]]), ")."
     ),
@@ -53,7 +53,7 @@ stats_strategy_ui <- function() tagList(
       )
     ),
     p(
-      "With few tanks, the variance between tanks can be estimated at zero (",
+      "With few tanks, the variance between tanks can be estimated as zero (",
       strong("singular fit", .noWS = "after"), "). This is frequent and not an error: the module ",
       "flags it, and the group effect is still tested at the level of the tanks ",
       "(point 5)."
@@ -66,17 +66,17 @@ stats_strategy_ui <- function() tagList(
       "The variables commonly studied in ecotoxicology (e.g., enzyme activities, ", 
       "metabolite concentrations) are strictly positive, often ",
       "include a few extreme values, and vary more when the mean is higher. The ",
-      strong("Gamma distribution"), " with a log-link function describes exactly ",
-      "this kind of data, hence it is the default model for our statistical strategy. ",
+      strong("Gamma distribution"), " with a log link is well suited to ",
+      "this kind of data; it is therefore the default model of this module. ",
       "Your data are not transformed: the model works on the values you measured, ",
       "as recommended by ",
       stats_cite("Daniels et al. (2026)", STATS_DOI[["daniels"]]), "."
     ),
     p(
       "With the ", strong("Gamma model", .noWS = "after"), ", the effect of a group is expressed ",
-      "as a percentage change (e.g., 'the group increases GST by 45 % compared ",
+      "as a percentage change (e.g., 'the group increases GST by 45% compared ",
       "with the control'). Conversely, the alternative ", strong("Gaussian model"),
-      " (the classical 'normal' model) expresses the effect as a linear difference ",
+      " (the classical 'normal' model) expresses the effect as an absolute difference ",
       "(e.g., '+3.2 units relative to the control'). The Gaussian model is used only when the ",
       "Gamma model clearly does not fit a variable (tab 02. Choice of distribution)."
     ),
@@ -86,8 +86,8 @@ stats_strategy_ui <- function() tagList(
       ", not on the overall shape of all values pooled together. ",
       "If a treatment doubles the activity, the pooled values will inevitably ",
       "appear spread out due to the treatment effect itself. This is why tab 02. Choice of distribution ",
-      "compares both distributions using the full model, and does not show any treatment p-value, ",
-      "to ensure the choice of the distribution cannot be influenced by the test results."
+      "compares both distributions using the full model. It does not show any treatment p-value, ",
+      "so that the test results cannot influence the choice of distribution."
     )
   ),
 
@@ -100,8 +100,8 @@ stats_strategy_ui <- function() tagList(
       stats_cite("Dunn & Smyth 1996", STATS_DOI[["dunn"]]), "), which can be ",
       "interpreted in the same way whatever the distribution of the model. ",
       "If the model fits the data appropriately, the points of the Q-Q plot follow ",
-      "the diagonal reference line and the residuals look similar (i.e., they display ", 
-      "homoscedasticity) across all groups."
+      "the diagonal reference line and the residuals have a similar spread ", 
+      "(homoscedasticity) in all groups."
     )
   ),
 
@@ -115,14 +115,14 @@ stats_strategy_ui <- function() tagList(
       tags$li(
         "The tests rely on the number of ", strong("experimental units"), " (tanks, or ",
         "individuals when there is no Tank column), not on the number of individuals ",
-        "sampled. Wald F and t tests are computed ",
-        "using degrees of freedom, defined as the number of experimental units minus the number of groups ",
-        "(e.g., for 3 groups \u00d7 3 tanks, it is 9 \u2212 3 = 6 degrees of freedom). ",
+        "sampled. Wald F and t tests use a number of ",
+        "degrees of freedom equal to the number of experimental units minus the number of groups ",
+        "(e.g., 3 groups \u00d7 3 tanks: 9 \u2212 3 = 6 degrees of freedom). ",
         "This is more cautious than the asymptotic tests, which would mistakenly treat the variability ",
         "between tanks as perfectly known."
       ),
       tags$li(
-        strong("Pairwise comparisons: "), "Each group is then compared with the control ",
+        strong("Pairwise comparisons: "), "each group is then compared with the control ",
         "(or all groups are compared pairwise), applying a correction (adjusted p-value) to account ",
         "for multiple comparisons. Both significant increases and decreases are detected."
       ),
@@ -131,7 +131,7 @@ stats_strategy_ui <- function() tagList(
         "the global test without assuming a distribution (it only assumes exchangeable ",
         "experimental units). It is a robustness check: if both tests agree, the conclusion ",
         "does not depend on the chosen distribution; if not, the module warns you. ",
-        "This permutation test is not required to conclude, and it needs at least four ",
+        "This permutation test is not required to draw conclusions. It needs at least four ",
         "tanks per group for the pairwise comparisons to reach p < 0.05. With fewer ",
         "tanks, the number of distinct allocations is limited (280 for 3 groups \u00d7 3 tanks). ",
         "In such cases, the module enumerates all possible allocations via an exact test, ",
@@ -147,11 +147,11 @@ stats_strategy_ui <- function() tagList(
       "how large the effect is. Each comparison is therefore expressed as a ",
       strong("% change vs the control with its confidence interval"),
       " (1 \u2212 \u03b1, i.e., 95% by default)",
-      " (the range of plausible values for the true effect). A wide interval ",
+      ": the range of plausible values for the true effect. A wide interval ",
       "means that the effect size is poorly known, usually because of a limited ",
       "number of experimental units (tanks or individuals). The R\u00b2 coefficient ",
       "represents the proportion of variation explained by the group, ",
-      "while the ICC represents the proportion attributable to differences between tanks ",
+      "while the ICC (intraclass correlation coefficient) represents the proportion attributable to differences between tanks ",
       "(", stats_cite("Nakagawa et al. 2017", STATS_DOI[["nakagawa"]]), ")."
     )
   ),
@@ -162,10 +162,10 @@ stats_strategy_ui <- function() tagList(
       "The recommended graph displays, for each group, the ", strong("mean "),
       strong("estimated by the model along with its confidence interval"),
       " (1 \u2212 \u03b1, 95% by default)",
-      " (colored point and bar). The individual values (biological ",
+      ", shown as a colored point and bar. The individual values (biological ",
       "replicates) can be added next to it. When the sample size is small, displaying ",
-      "every observation is highly recommended, as a summary alone does not highlight ",
-      "the paucity of the data (", stats_cite("Weissgerber et al. 2015", STATS_DOI[["weissgerber"]]),
+      "every observation is highly recommended, because a summary alone does not show ",
+      "how few data there are (", stats_cite("Weissgerber et al. 2015", STATS_DOI[["weissgerber"]]),
       "). Boxplots (representing the median and quartiles of the individual values) are ",
       "available as an option, though they remain unreliable with fewer than 10 ",
       "values per group."
@@ -188,8 +188,8 @@ stats_strategy_ui <- function() tagList(
   stats_section(
     "9. Inter-individual variability",
     p(
-      "An experimental group can alter the degree of variability among individuals ",
-      "without changing the mean, which can serve as an early indicator of stress ",
+      "An experimental treatment can alter the degree of variability among individuals ",
+      "without changing the mean; such a change can be an early indicator of stress ",
       "(", stats_cite("Szab\u00f3 et al. 2021", STATS_DOI[["szabo"]]), "). ",
       "Tab 04. Inter-individual variability tests whether this variability differs between groups."
     )
@@ -212,7 +212,7 @@ stats_strategy_ui <- function() tagList(
     "11. Analyzing several variables: the risk of false positives",
     p(
       "Each variable is analyzed with its own model. With a significance ",
-      "threshold of 0.05 (default; it can be changed in the settings), each test has a 5 % risk of detecting an effect that does ",
+      "threshold of 0.05 (default; it can be changed in the settings), each test has a 5% risk of detecting an effect that does ",
       "not exist (a ", strong("false positive", .noWS = "after"), ", or type I error). ",
       "When several variables are analyzed in the same study (e.g., 5 to 12), ",
       "the probability that at least one of them appears significant by chance alone increases; ",
@@ -257,7 +257,7 @@ stats_outlier_help_ui <- function() div(
     p(strong("Technical reasons:")),
     tags$ul(
       tags$li("Pipetting error or bubble in a well, noted during the assay."),
-      tags$li("Poor agreement between technical replicates (e.g., CV > 15-20 % between wells of the same sample)."),
+      tags$li("Poor agreement between technical replicates (e.g., coefficient of variation, CV, > 15-20% between wells of the same sample)."),
       tags$li("Absorbance outside the range of the calibration curve, or below the limit of quantification."),
       tags$li("Abnormally low protein concentration, artificially inflating a specific activity (activity per mg protein)."),
       tags$li("Degraded sample: accidental thawing, broken cold chain, excessive storage time."),
@@ -293,17 +293,17 @@ stats_reading_help_ui <- function() div(
     tags$li(
       strong("Pairwise comparisons: "), "which groups differ? Read the ",
       strong("Change (%)"), " and its confidence interval (CI), which shows the size ",
-      "of the effect. Use the adjusted p-value to decide on significance: the CIs are ",
-      "simultaneous (Tukey or Bonferroni), slightly more conservative than the ",
+      "of the effect. Use the adjusted p-value to decide on significance. The CIs are ",
+      "simultaneous (Tukey or Bonferroni) and slightly more conservative than the ",
       "Holm-adjusted p-values, so a significant comparison can have a CI that just ",
-      "includes 0 %. The p-values are adjusted because several comparisons are made."
+      "includes 0%. The p-values are adjusted because several comparisons are made."
     ),
     tags$li(
       strong("Effect sizes: "), "how large is the effect? ",
       strong("R\u00b2 marginal"), " = proportion of the total variance of the ",
-      "variable explained by the group (0.43 = 43 %). ",
-      strong("ICC"), " = among the variance not explained by the group, ",
-      "proportion due to differences between tanks (0.25 = 25 %; the rest is ",
+      "variable explained by the group (0.43 = 43%). ",
+      strong("ICC"), " (intraclass correlation coefficient) = proportion of the variance not explained by the group ",
+      "that is due to differences between tanks (0.25 = 25%; the rest is ",
       "due to differences between individuals of the same tank)."
     ),
     tags$li(
@@ -337,8 +337,8 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
 
   p(
     "Comparison of groups for each variable, ",
-    "with a generalized linear (mixed) model: Group as fixed effect, ",
-    "Tank as random effect when a Tank column is provided. See the tab ",
+    "with a generalized linear (mixed) model: Group as a fixed effect, ",
+    "Tank as a random effect when a Tank column is provided. See tab ",
     strong("00. Statistical strategy"), " for the justification of every step."
   ),
 
@@ -398,7 +398,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         div(class = "nomenclature-title", "Table format"),
         tags$ul(
           tags$li(strong("Column "), code("Sample"), ": individual identifier (one row per individual, i.e., per biological replicate)."),
-          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual: experimental condition (e.g., ",
+          tags$li(strong("Column "), code("Group"), " (or ", code("Groupe"), ", ", code("Condition"), " or ", code("Site"), ", used in this order of priority): group of the individual, i.e., the experimental condition (e.g., ",
                   code("Control"), ", ", code("Exposed"), ") or sampling site / station."),
           tags$li(
             strong("Column "), code("Tank"), " (OPTIONAL): tank name (e.g., ",
@@ -414,7 +414,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
           tags$li(
             strong("File formats: "), code(".csv"), " / ", code(".txt"), " (separator ", code(";"), ", ",
             code(","), " or tab; decimal comma or point) or ", code(".xlsx"), " / ", code(".xls"),
-            " (first sheet). Column order is free."
+            " (first sheet). Columns can be in any order."
           ),
           tags$li(
             strong("Units: "), "each variable calculated by a BEATOX module keeps the unit of that module ",
@@ -475,7 +475,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
             "deviation is proportional to the mean, i.e., the coefficient of variation ",
             "(CV = SD / mean) is constant. This is the usual behavior of enzyme ",
             "activities and concentrations of biomolecules. It is used with the ", HTML("<strong>log link</strong>: the model describes the logarithm of the mean, so the effect of a "),
-            "group is a ratio of means (e.g., \u00d71.45, i.e., +45 % vs control). ",
+            "group is a ratio of means (e.g., \u00d71.45, i.e., +45% vs control). ",
             "The data themselves are not log-transformed."
           )
         ),
@@ -570,7 +570,7 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
         tags$ul(
           tags$li(
             strong("Q-Q plot: "), "the points should follow the blue diagonal ",
-            "line. A curved pattern (banana shape) of the points means ",
+            "line. A curved (banana-shaped) pattern of points indicates ",
             "asymmetric data that the model does not describe well; a few points far ",
             "from the line at the ends are unusual values."
           ),
@@ -746,8 +746,8 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
       br(),
       h2("Summary of the analyses"),
       p(
-        "Every variable is analyzed with its own distribution (tab 02. Choice of distribution) and removed values, ",
-        "and the common parameters above."
+        "Each variable is analyzed with its own distribution (tab 02. Choice of distribution) and its own removed values, ",
+        "using the common parameters above."
       ),
       checkboxInput(
         "stats_fdr",
@@ -762,8 +762,8 @@ stats_tab_ui <- function(example = FALSE) tabPanel(
       h2("Model log"),
       p(
         "Distribution used for each variable, fit indicators and justification of any ",
-        "deviation from the default. Exported with the results, it documents the analysis ",
-        "and, accumulated over studies, will allow the laboratory to re-evaluate the default ",
+        "deviation from the default. This log is exported with the results and documents the analysis. ",
+        "Accumulated over several studies, it will allow the laboratory to re-evaluate the default ",
         "distribution of each variable."
       ),
       DTOutput("stats_model_log_table"),

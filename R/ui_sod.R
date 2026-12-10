@@ -15,9 +15,9 @@ sod_blank_roles_ui <- function() div(
 
   tags$ul(
     tags$li(
-      strong("Blank1 (with mercaptoethanol): maximal oxidation rate (0 % inhibition). "),
+      strong("Blank1 (with mercaptoethanol): maximal oxidation rate (0% inhibition). "),
       "Its corrected slope is the maximal NADH oxidation rate, i.e., ",
-      "100 % oxidation = 0 % inhibition. It sets the scale used to ",
+      "100% oxidation = 0% inhibition. It sets the scale used to ",
       "express the % inhibition of every other well."
     ),
     tags$li(
@@ -53,23 +53,23 @@ sod_unit_ui <- function() div(
   tags$ul(
     tags$li(
       strong("U/mL: unit of SOD activity"), " (result). The unit is based on the ",
-      "50 % inhibition of the rate of NADH oxidation under the assay conditions (",
+      "50% inhibition of the rate of NADH oxidation under the assay conditions (",
       ref_link("Paoletti et al., 1986", "paoletti"), "; ", ineris_link(), "): an extract ",
       "has an activity of 1 U/mL when, loaded at the volume of the standards, it ",
-      "inhibits the rate of NADH oxidation by 50 %, like the standard at [SOD]",
-      tags$sub("50 %"), "."
+      "inhibits the rate of NADH oxidation by 50%, like the standard at [SOD]",
+      tags$sub("50%"), "."
     ),
     tags$li(
       strong("U std/mL: unit of the SOD standard"), " (commercial unit, ",
       "defined by the supplier of the standard with another assay method). ",
       "The concentrations of the standards, the [SOD] read on the calibration ",
-      "curve and [SOD]", tags$sub("50 %"), " are expressed in this unit."
+      "curve and [SOD]", tags$sub("50%"), " are expressed in this unit."
     )
   ),
 
   p(
-    "The two units do not coincide. The calibration curve gives [SOD]",
-    tags$sub("50 %"), ", the concentration of standard (U std/mL) giving 50 % ",
+    "The two units are not equivalent. The calibration curve gives [SOD]",
+    tags$sub("50%"), ", the concentration of standard (U std/mL) giving 50% ",
     "inhibition, which corresponds by definition to 1 U/mL of SOD activity. ",
     "This equivalence is used to convert U std/mL into U/mL."
   )
@@ -130,8 +130,8 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         tags$ul(
           tags$li(
             strong("Blank1: "), code("Blank1"),
-            " - Blank with mercaptoethanol. Used as the 100 % NADH oxidation ",
-            "reference (0 % inhibition). At least one Blank1 well is needed ",
+            " - Blank with mercaptoethanol. Used as the 100% NADH oxidation ",
+            "reference (0% inhibition). At least one Blank1 well is needed ",
             "on each plate (3 or more are recommended)."
           ),
           tags$li(
@@ -191,7 +191,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         default_volume = SOD_DEFAULT_SAMPLE_VOLUME,
         volume_help = paste0(
           " The extract is diluted in phosphate buffer before the assay so ",
-          "that its % inhibition falls within the working range (about 10-80 %)."
+          "that its % inhibition falls within the working range (about 10-80%)."
         )
       ),
 
@@ -300,18 +300,18 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         calc_step(
           3, "% inhibition of each well",
           paste0("% inhibition = (Corrected slope<sub>Blank1</sub> \u2212 Corrected slope<sub>well</sub>)", " / Corrected slope<sub>Blank1</sub> \u00d7 100"),
-          "A well that oxidizes NADH half as fast as Blank1 has 50 % inhibition.",
+          "A well that oxidizes NADH half as fast as Blank1 has 50% inhibition.",
           extra = param_table(list(
             c("% inhibition", "%", "Inhibition of the NADH oxidation in the well."),
-            c("Corrected slope<sub>Blank1</sub>", "a.u./min", "Mean corrected slope of the Blank1 wells (0 % inhibition)."),
+            c("Corrected slope<sub>Blank1</sub>", "a.u./min", "Mean corrected slope of the Blank1 wells (0% inhibition)."),
             c("Corrected slope<sub>well</sub>", "a.u./min", "Corrected slope of the well (step 2).")
           ))
         ),
 
         calc_step(
           4, "Calibration curve",
-          "log<sub>10</sub>[SOD] = a \u00d7 % inhibition + b",
-          "Only the standards whose mean % inhibition lies within the working range ", "(default ", SOD_DEFAULT_INHIBITION_MIN, "-", SOD_DEFAULT_INHIBITION_MAX, " %) are used: above 80 % inhibition the relationship between ", "% inhibition and log[SOD] becomes asymptotic. ", "The curve is fitted on the individual wells of these standards.",
+          "log<sub>10</sub>[SOD] = a \u00d7% inhibition + b",
+          "Only the standards whose mean % inhibition lies within the working range ", "(default ", SOD_DEFAULT_INHIBITION_MIN, "-", SOD_DEFAULT_INHIBITION_MAX, "%) are used: above 80% inhibition the relationship between ", "% inhibition and log[SOD] becomes asymptotic. ", "The curve is fitted on the individual wells of these standards.",
           extra = param_table(list(
             c("[SOD]", "U std/mL", "Concentration of the SOD standard."),
             c("% inhibition", "%", "% inhibition of the well of the standard (step 3)."),
@@ -321,11 +321,11 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         ),
 
         calc_step(
-          5, "[SOD] at 50 % inhibition",
-          "[SOD]<sub>50 %</sub> = 10<sup>(a \u00d7 50 + b)</sup>",
-          "By definition, [SOD]", tags$sub("50 %"), " corresponds to 1 U/mL of SOD activity.",
+          5, "[SOD] at 50% inhibition",
+          "[SOD]<sub>50%</sub> = 10<sup>(a \u00d7 50 + b)</sup>",
+          "By definition, [SOD]", tags$sub("50%"), " corresponds to 1 U/mL of SOD activity.",
           extra = param_table(list(
-            c("[SOD]<sub>50 %</sub>", "U std/mL", "Concentration of standard giving 50 % inhibition."),
+            c("[SOD]<sub>50%</sub>", "U std/mL", "Concentration of standard giving 50% inhibition."),
             c("a", "%<sup>\u22121</sup>", "Slope of the calibration curve (step 4)."),
             c("b", "-", "Intercept of the calibration curve (step 4).")
           ))
@@ -427,7 +427,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
 
       br(), br(),
 
-      h3("[SOD] at 50 % inhibition"),
+      h3("[SOD] at 50% inhibition"),
       tableOutput("sod_cal_sod50"),
 
       h3("Calibration wells"),
@@ -474,7 +474,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
 
         calc_step(
           2, "[SOD] read on the calibration curve",
-          "[SOD] = 10<sup>(a \u00d7 % inhibition + b)</sup>",
+          "[SOD] = 10<sup>(a \u00d7% inhibition + b)</sup>",
           extra = param_table(list(
             c("[SOD]", "U std/mL", "Concentration of standard giving the same % inhibition as the sample."),
             c("% inhibition", "%", "% inhibition of the sample well (step 1)."),
@@ -485,12 +485,12 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
 
         calc_step(
           3, "SOD activity of the diluted extract",
-          paste0("Activity<sub>diluted extract</sub> = [SOD] / [SOD]<sub>50 %</sub>", " \u00d7 V<sub>standard</sub> / V<sub>sample</sub>"),
-          "[SOD]", tags$sub("50 %"), " corresponds to 1 U/mL of SOD activity: dividing [SOD] by [SOD]", tags$sub("50 %"), " converts U std/mL (concentration of standard) into U/mL (enzyme activity). ", "V", tags$sub("standard"), " / V", tags$sub("sample"), " = 1 when the same volume of standard and of sample is loaded in the wells.",
+          paste0("Activity<sub>diluted extract</sub> = [SOD] / [SOD]<sub>50%</sub>", " \u00d7 V<sub>standard</sub> / V<sub>sample</sub>"),
+          "[SOD]", tags$sub("50%"), " corresponds to 1 U/mL of SOD activity: dividing [SOD] by [SOD]", tags$sub("50%"), " converts U std/mL (concentration of standard) into U/mL (enzyme activity). ", "V", tags$sub("standard"), " / V", tags$sub("sample"), " = 1 when the same volume of standard and of sample is loaded in the wells.",
           extra = param_table(list(
             c("Activity<sub>diluted extract</sub>", "U/mL", "SOD activity of the (diluted) extract loaded in the well."),
             c("[SOD]", "U std/mL", "Concentration read on the calibration curve (step 2)."),
-            c("[SOD]<sub>50 %</sub>", "U std/mL", "Concentration of standard giving 50 % inhibition (tab 03. Calibration Curve)."),
+            c("[SOD]<sub>50%</sub>", "U std/mL", "Concentration of standard giving 50% inhibition (tab 03. Calibration Curve)."),
             c("V<sub>standard</sub>", "\u00b5L", "Volume of standard loaded in the well."),
             c("V<sub>sample</sub>", "\u00b5L", "Volume of (diluted) extract loaded in the well (tab 01. Plate Layout).")
           ))
@@ -550,7 +550,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
 
       p(
         "Blank2 (without mercaptoethanol) is subtracted from every slope; ",
-        "the corrected Blank1 slope (with mercaptoethanol) is the 100 % ",
+        "the corrected Blank1 slope (with mercaptoethanol) is the 100% ",
         "oxidation reference used to calculate the % inhibition of the samples."
       ),
 
@@ -596,8 +596,8 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
           ),
           tags$li(
             strong("Invalid: "),
-            "% inhibition <= 0 % (the sample oxidizes NADH at least as fast as Blank1) or ",
-            ">= 100 %. No activity is calculated."
+            "% inhibition <= 0% (the sample oxidizes NADH at least as fast as Blank1) or ",
+            ">= 100%. No activity is calculated."
           )
         )
       ),
