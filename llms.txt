@@ -1,0 +1,272 @@
+# BEATOX
+
+**BEATOX** (Biochemical Endpoint Analysis Toolkit for ecoTOXicology) is
+an R package and Shiny application for the analysis of biochemical
+assays commonly used in ecotoxicology, from the raw exports of
+microplate readers and spectrophotometers to the statistical comparison
+of experimental groups. No programming is needed beyond installing the
+package.
+
+- **Six assays**: quantification of proteins and lipid hydroperoxides
+  (LOOH), and activities of catalase (CAT), superoxide dismutase (SOD),
+  glutathione S-transferase (GST) and acetylcholinesterase (AChE).
+- **Statistics**: univariate tests, generalized linear (mixed) models
+  and multivariate analyses (principal component analysis \[PCA\],
+  correlations, heatmap, permutational multivariate analysis of variance
+  \[PERMANOVA\], and the integrated biomarker response indices IBR-T and
+  IBR).
+- **Traceable**: removed wells and values are recorded and can be
+  restored, every step is exported to Excel, and an R script reproduces
+  the analysis.
+- **Offline**: the application runs locally, and the data never leave
+  the computer.
+
+![Workflow of BEATOX: input data, data processing, output data, then
+data handling and statistical
+analyses.](reference/figures/README-workflow.png)
+
+Workflow of BEATOX: input data, data processing, output data, then data
+handling and statistical analyses.
+
+The modules are independent: the statistical modules can be used on
+their own with any data table (one row per individual, one column per
+variable).
+
+## Installation
+
+BEATOX requires R (≥ 4.1); RStudio is recommended. Install BEATOX once
+by pasting these lines into the R console:
+
+``` r
+
+install.packages("remotes")
+remotes::install_github("colleenguinle/BEATOX", dependencies = TRUE, build_vignettes = TRUE)
+```
+
+BEATOX’s dependencies are installed automatically. If a graph fails with
+`no applicable method for '@'`, run `install.packages("S7")` and restart
+R.
+
+## Example
+
+``` r
+
+BEATOX::beatox_example()
+```
+
+The application opens in the web browser with a simulated dataset loaded
+in every module (exposure of blue mussels to trifluoroacetic acid). Run
+the calculation steps to explore each module.
+
+## Run the app with your own data
+
+``` r
+
+BEATOX::run_app()
+```
+
+## Import your own data
+
+- **Assay modules**: the Excel or text exports of the plate reader
+  (end-point or kinetic readings) or of the spectrophotometer (CAT
+  activity). The exports of the Thermo Scientific Varioskan LUX are read
+  directly; for other instruments, use the templates that can be
+  downloaded from the Home page of the application.
+- **Statistical modules**: one table (.csv, .txt, .xlsx or .xls) with
+  one row per individual and the columns `Sample`, `Group` (or `Groupe`,
+  `Condition` or `Site`), `Tank` (optional) and one column per variable.
+
+## Tutorial
+
+This walkthrough uses the example dataset
+([`BEATOX::beatox_example()`](https://colleenguinle.github.io/BEATOX/reference/beatox_example.md)).
+All the assay modules follow the same steps; the screenshots show the
+LOOH assay.
+
+### 1. Fill in the plate layout
+
+In the assay module (here **LOOH**), in tab **01. Plate Layout**, type
+or paste the name of each well into the 96-well plate: `Blank`, the
+standards (`Std` followed by their concentration, e.g., `Std800`) and
+the sample names. The technical replicates of a sample share the same
+name. With the **Brush**, choose a name and click on a well, or drag
+over several wells, to fill them. If the plate layout is already in the
+data files, choose the option to skip this step.
+
+![Plate layout of the LOOH assay, filled with the brush
+tool.](reference/figures/README-layout.png)
+
+### 2. Import the raw data
+
+In tab **02. Data Import**, upload the plate reader exports (for the
+LOOH assay, the readings before and after the addition of Fe(II)) and
+click **Import and validate data**. The exports of the Thermo Scientific
+Varioskan LUX are read directly; for other instruments, use the
+templates that can be downloaded from the Home page.
+
+### 3. Check the calibration curve
+
+In tab **03. Calibration Curve**, click **Calculate calibration curve**.
+The equation and the R² are shown on the graph; filled points are the
+standards used in the regression. To remove an aberrant standard,
+right-click on its point (or select it and click **Remove selected
+wells**). Every removed well is recorded and can be restored.
+
+![TBH calibration curve of the LOOH
+assay.](reference/figures/README-calibration.png)
+
+### 4. Calculate the concentrations or activities
+
+The next tabs convert the absorbances of the samples into TBH
+(tert-butyl hydroperoxide) equivalents, then into LOOH concentrations
+per mg protein, using the protein concentrations calculated in the
+**Proteins** module. For the enzyme activities (CAT, SOD, GST, AChE),
+the slope of each well is calculated from the kinetic measurements. At
+each step, the variability of the technical replicates is shown and
+aberrant replicates can be removed. The **Export** tab saves every step
+in one Excel file.
+
+### 5. Compare the groups
+
+The statistical modules use a data table with one row per individual and
+the columns `Sample`, `Group`, `Tank` (optional) and one column per
+variable. Two modules compare the groups:
+
+- **Univariate tests** follows the conventional approach. In tab **02.
+  Statistical tests**, choose a variable. The test (ANOVA, Welch ANOVA
+  or Kruskal-Wallis, then post hoc tests) is chosen based on the
+  normality of the residuals and the homogeneity of the variances. The
+  summary gives the test, its effect size and the significant pairwise
+  comparisons. On the graph, two groups sharing a letter are not
+  significantly different. These tests treat each individual as
+  independent.
+- **Statistical models** fits generalized linear (mixed) models. When
+  individuals were kept in several tanks per group, the tank is the
+  experimental unit: use this module, which includes the tank as a
+  random effect (see the vignette *Statistical strategy of BEATOX*).
+
+|  |  |
+|----|----|
+| ![Summary of a Kruskal-Wallis test in the Univariate tests module.](reference/figures/README-stats.png) | ![Boxplot of LOOH by group with the letters of the pairwise comparisons.](reference/figures/README-stats-graph.png) |
+
+### 6. Integrate the biomarkers
+
+**Multivariate analyses** includes the PCA, the correlations, the
+heatmap, the PERMANOVA and the integrated biomarker response indices. In
+tab **06. IBR-T index**, choose the reference group and click
+**Calculate the index**: each variable that differs significantly from
+the reference is integrated into the IBR-T (filled points on the star
+plot). BEATOX adapts the IBR-T of Catteau et al. (2023): variables are
+selected by statistical tests instead of thresholds.
+
+|  |  |
+|----|----|
+| ![Settings of the IBR-T index in the Multivariate analyses module.](reference/figures/README-ibrt.png) | ![Star plot of the IBR-T index of each group.](reference/figures/README-ibrt-graph.png) |
+
+### 7. Export and reproduce
+
+Each module exports its results and parameters to Excel, the **Figure
+composer** assembles several graphs into one figure, and the **R code**
+page gives a script that reproduces the analysis in R.
+
+## Documentation
+
+- [`vignette("getting-started", package = "BEATOX")`](https://colleenguinle.github.io/BEATOX/articles/getting-started.md):
+  guided tour of the application with the example dataset.
+- [`vignette("statistical-strategy", package = "BEATOX")`](https://colleenguinle.github.io/BEATOX/articles/statistical-strategy.md):
+  the statistical choices and their justification.
+- [`vignette("modules-and-formats", package = "BEATOX")`](https://colleenguinle.github.io/BEATOX/articles/modules-and-formats.md):
+  methods of each module, input formats, units, example data and
+  validation.
+- [`vignette("adding-a-module", package = "BEATOX")`](https://colleenguinle.github.io/BEATOX/articles/adding-a-module.md):
+  adding a new assay to the application.
+
+## Citation
+
+``` r
+
+citation("BEATOX")
+```
+
+## About
+
+Developed by Colleen Guinle (ORCID
+[0009-0004-5287-6087](https://orcid.org/0009-0004-5287-6087)), ISOMer
+laboratory, Nantes Université, France. License GPL (≥ 3).
+
+Questions, bug reports and suggestions: open an
+[issue](https://github.com/colleenguinle/BEATOX/issues) (a free GitHub
+account is needed). See
+[CONTRIBUTING.md](https://colleenguinle.github.io/BEATOX/CONTRIBUTING.md)
+to propose a change.
+
+# Package index
+
+## Application
+
+- [`run_app()`](https://colleenguinle.github.io/BEATOX/reference/run_app.md)
+  : Launch the BEATOX application
+- [`beatox_example()`](https://colleenguinle.github.io/BEATOX/reference/beatox_example.md)
+  : Open the application with the example dataset
+- [`beatox_example_file()`](https://colleenguinle.github.io/BEATOX/reference/beatox_example_file.md)
+  : Paths to the example data files
+- [`beatox_template_file()`](https://colleenguinle.github.io/BEATOX/reference/beatox_template_file.md)
+  : Templates of the generic import formats
+
+## Assay modules
+
+- [`beatox_proteins()`](https://colleenguinle.github.io/BEATOX/reference/beatox_proteins.md)
+  : Protein concentrations (Bradford assay)
+- [`beatox_catalase()`](https://colleenguinle.github.io/BEATOX/reference/beatox_catalase.md)
+  : Catalase activity (spectrophotometer cuvettes)
+- [`beatox_sod()`](https://colleenguinle.github.io/BEATOX/reference/beatox_sod.md)
+  : SOD activity
+- [`beatox_gst()`](https://colleenguinle.github.io/BEATOX/reference/beatox_gst.md)
+  : GST activity (enzyme kinetics)
+- [`beatox_ache()`](https://colleenguinle.github.io/BEATOX/reference/beatox_ache.md)
+  : AChE activity (enzyme kinetics)
+- [`beatox_looh()`](https://colleenguinle.github.io/BEATOX/reference/beatox_looh.md)
+  : LOOH concentrations (FOX assay)
+- [`beatox_plate()`](https://colleenguinle.github.io/BEATOX/reference/beatox_plate.md)
+  : Plate layout of a 96-well plate
+
+## Statistical and multivariate analyses
+
+- [`beatox_univariate()`](https://colleenguinle.github.io/BEATOX/reference/beatox_univariate.md)
+  : Univariate tests of groups
+- [`beatox_stats()`](https://colleenguinle.github.io/BEATOX/reference/beatox_stats.md)
+  : Statistical comparison of experimental conditions
+- [`beatox_multivariate()`](https://colleenguinle.github.io/BEATOX/reference/beatox_multivariate.md)
+  : Multivariate analyses of a data table
+- [`beatox_ibrt()`](https://colleenguinle.github.io/BEATOX/reference/beatox_ibrt.md)
+  : IBR-T index from a statistical analysis
+- [`ibrt_calculate()`](https://colleenguinle.github.io/BEATOX/reference/ibrt_calculate.md)
+  : Calculate the IBR-T index from the results of the statistical models
+
+## Extending the application
+
+- [`beatox_module()`](https://colleenguinle.github.io/BEATOX/reference/beatox_module.md)
+  : Define a module of the BEATOX application
+- [`beatox_modules()`](https://colleenguinle.github.io/BEATOX/reference/beatox_modules.md)
+  : Modules of the BEATOX application
+- [`add_beatox_module()`](https://colleenguinle.github.io/BEATOX/reference/add_beatox_module.md)
+  : Add a module to the BEATOX application
+
+## Other
+
+- [`BEATOX`](https://colleenguinle.github.io/BEATOX/reference/BEATOX-package.md)
+  [`BEATOX-package`](https://colleenguinle.github.io/BEATOX/reference/BEATOX-package.md)
+  : BEATOX: Biochemical Endpoint Analysis Toolkit for Ecotoxicology
+
+# Articles
+
+### Articles
+
+- [Getting started with
+  BEATOX](https://colleenguinle.github.io/BEATOX/articles/getting-started.md):
+- [Statistical strategy of
+  BEATOX](https://colleenguinle.github.io/BEATOX/articles/statistical-strategy.md):
+- [Modules, input formats and
+  units](https://colleenguinle.github.io/BEATOX/articles/modules-and-formats.md):
+- [Adding a module to
+  BEATOX](https://colleenguinle.github.io/BEATOX/articles/adding-a-module.md):
