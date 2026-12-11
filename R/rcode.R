@@ -454,7 +454,7 @@ rcode_generate <- function(states, example = FALSE, modules = beatox_modules()) 
     format(Sys.time(), "%Y-%m-%d %H:%M"), ".\n",
     "# Running this script reproduces the calculations done in the\n",
     "# application, with the same parameters (plate layouts, sample tables,\n",
-    "# parameters, wells and values removed).\n",
+    "# parameters, removed wells and values).\n",
     "# Parameters that differ from the default values of the functions are\n",
     "# flagged with the comment '# changed (default: ...)'.\n",
     "# In RStudio, open the outline of the sections with the 'Outline' button\n",

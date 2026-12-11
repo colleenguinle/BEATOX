@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use BEATOX, please cite it as below."
 type: software
-title: "BEATOX: Biochemical Endpoint Analysis Toolkit for Ecotoxicology"
+title: "BEATOX: Biochemical Endpoint Analysis toolkit for Ecotoxicology"
 version: 1.0.0
 license: GPL-3.0-or-later
 authors:

@@ -4,7 +4,7 @@
 \name{BEATOX-package}
 \alias{BEATOX}
 \alias{BEATOX-package}
-\title{BEATOX: Biochemical Endpoint Analysis Toolkit for Ecotoxicology}
+\title{BEATOX: Biochemical Endpoint Analysis toolkit for Ecotoxicology}
 \description{
 BEATOX simplifies and automates the analysis of data from biochemical
 assays commonly used in ecotoxicology (quantification of proteins and

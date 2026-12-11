@@ -1,12 +1,12 @@
 # BEATOX
 
 <!-- badges: start -->
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![R-CMD-check](https://github.com/colleenguinle/BEATOX/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/colleenguinle/BEATOX/actions/workflows/R-CMD-check.yaml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 <!-- badges: end -->
 
-**BEATOX** (Biochemical Endpoint Analysis Toolkit for ecoTOXicology) is an R
+**BEATOX** (Biochemical Endpoint Analysis toolkit for ecoTOXicology) is an R
 package and Shiny application for the analysis of biochemical assays
 commonly used in ecotoxicology, from the raw exports of microplate readers
 and spectrophotometers to the statistical comparison of experimental groups.

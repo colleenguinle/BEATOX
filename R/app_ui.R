@@ -117,7 +117,7 @@ home_tab_ui <- function(example = FALSE) {
       "R/Shiny application designed to simplify and automate the analysis of data ",
       "from biochemical assays commonly used in ecotoxicology (e.g., quantification ",
       "of proteins and lipid hydroperoxides, activities of catalase, superoxide ",
-      "dismutase, glutathione-S-transferase and acetylcholinesterase). Its aim is ",
+      "dismutase, glutathione S-transferase and acetylcholinesterase). Its aim is ",
       "to make these analyses faster, traceable and reproducible."
     ),
     p(

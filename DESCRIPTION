@@ -1,6 +1,6 @@
 Package: BEATOX
 Type: Package
-Title: Biochemical Endpoint Analysis Toolkit for Ecotoxicology
+Title: Biochemical Endpoint Analysis toolkit for Ecotoxicology
 Version: 1.0.0
 Authors@R: c(
     person("Colleen", "Guinle", email = "364498661+colleenguinle@users.noreply.github.com",
