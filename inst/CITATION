@@ -4,10 +4,11 @@ bibentry(
   author = person("Colleen", "Guinle", comment = c(ORCID = "0009-0004-5287-6087")),
   year = "2026",
   note = "R package version 1.0.0",
+  doi = "10.5281/zenodo.25087578",
   url = "https://github.com/colleenguinle/BEATOX",
   textVersion = paste(
     "Guinle C (2026). BEATOX: Biochemical Endpoint Analysis toolkit",
     "for Ecotoxicology. R package version 1.0.0.",
-    "https://github.com/colleenguinle/BEATOX"
+    "https://doi.org/10.5281/zenodo.25087578"
   )
 )

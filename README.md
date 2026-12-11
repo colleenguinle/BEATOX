@@ -4,6 +4,7 @@
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![R-CMD-check](https://github.com/colleenguinle/BEATOX/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/colleenguinle/BEATOX/actions/workflows/R-CMD-check.yaml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![DOI](https://zenodo.org/badge/github/1484743988.svg)](https://doi.org/10.5281/zenodo.25087578)
 <!-- badges: end -->
 
 **BEATOX** (Biochemical Endpoint Analysis toolkit for ecoTOXicology) is an R
@@ -175,6 +176,11 @@ gives a script that reproduces the analysis in R.
   application.
 
 ## Citation
+
+Guinle C (2026). BEATOX: Biochemical Endpoint Analysis toolkit for Ecotoxicology.
+R package version 1.0.0. <https://doi.org/10.5281/zenodo.25087578>
+
+In R:
 
 ```r
 citation("BEATOX")
