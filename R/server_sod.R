@@ -564,7 +564,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
     }
 
     cat("Mean Blank2 slope (without mercaptoethanol):", format_sig4(fit$mean_blank2), "a.u./min\n")
-    cat("  -> subtracted from every slope of the plate of the curve.\n")
+    cat("  -> subtracted from every slope of the calibration plate.\n")
     cat("Mean corrected Blank1 slope (with mercaptoethanol):", format_sig4(fit$reference), "a.u./min\n")
     cat("  -> 100% NADH oxidation = 0% inhibition reference.\n")
     cat("a.u. = arbitrary units (absorbance is dimensionless).\n")
@@ -1132,7 +1132,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
       return(p(em(
         "No extracts were analyzed at multiple dilutions. The dilution linearity ",
         "check is optional, but recommended when establishing this SOD assay for a ",
-        "new biological tissue or a new species: the activity of the pure extract ",
+        "new biological tissue or a new species: the activity of the undiluted extract ",
         "must not depend on the dilution. To perform it, analyze the same extract at ",
         "several dilutions (SampleIDs such as T1I1_d32 and T1I1_d64, see the plate ",
         "nomenclature above)."
@@ -1142,7 +1142,7 @@ sod_server <- function(input, output, session, prot_tab_means, example = FALSE, 
     if (is.null(chk)) {
       return(p(em(
         "Extract(s) analyzed at multiple dilutions: ", paste(series, collapse = ", "),
-        span(". The activities of the pure extract obtained at each dilution will be ", .noWS = "before"),
+        span(". The activities of the undiluted extract obtained at each dilution will be ", .noWS = "before"),
         "compared here once the SOD activities are calculated (tab 04. Enzyme Activity)."
       )))
     }

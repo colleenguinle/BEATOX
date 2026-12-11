@@ -32,7 +32,7 @@ Sample tables (tab 01):
   LOOH     : sample volume 5 uL (same as the standards), dilution factor 1.
 
 Abnormal values included on purpose:
-  - Proteins, samples plate 1, well E08 (T7-I2): double deposit, absorbance above the calibration range.
+  - Proteins, samples plate 1, well E08 (T7-I2): extract loaded twice, absorbance above the calibration range.
   - AChE, samples plate 2, well D01 (T5-I4): air bubble, erratic kinetics (R2 below the threshold).
   - GST, samples plate 1, well A12 (T1-I3): extract not dispensed, slope close to the Blank wells (visible in the technical replicate results).
   - Catalase, measurement T5-I2: cuvette not mixed at once, the decrease starts after 15 s (R2 below the threshold over 0-1 min; see the automatic selection of the most linear part of the window).

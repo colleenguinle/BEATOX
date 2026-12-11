@@ -161,7 +161,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
             strong("Optional - same extract at several dilutions: "),
             "add ", code("_d"), " and the dilution factor to the name, e.g., ",
             code("T1I1_d32"), " and ", code("T1I1_d64"), span(". The activities of ", .noWS = "before"),
-            "the pure extract obtained at each dilution are then compared ",
+            "the undiluted extract obtained at each dilution are then compared ",
             "(dilution linearity check, below the table of dilution factors). These names must then match ",
             "those of the protein file."
           )
@@ -464,7 +464,7 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         calc_step(
           1, "% inhibition of each sample well",
           paste0("% inhibition = (Corrected slope<sub>Blank1</sub> \u2212 Corrected slope<sub>sample</sub>)", " / Corrected slope<sub>Blank1</sub> \u00d7 100"),
-          "Same as steps 1 to 3 of the calibration curve, with the Blank1 ", "and Blank2 wells of the plate of the sample.",
+          "Same as steps 1 to 3 of the calibration curve, with the Blank1 ", "and Blank2 wells of the plate that holds the sample.",
           extra = param_table(list(
             c("% inhibition", "%", "Inhibition of the NADH oxidation in the sample well."),
             c("Corrected slope<sub>Blank1</sub>", "a.u./min", "Mean corrected slope of the Blank1 wells of the plate."),
@@ -497,8 +497,8 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         ),
 
         calc_step(
-          4, "SOD activity of the pure extract",
-          "SOD activity<sub>pure extract</sub> = Activity<sub>diluted extract</sub> \u00d7 Dilution factor",
+          4, "SOD activity of the undiluted extract",
+          "SOD activity<sub>undiluted extract</sub> = Activity<sub>diluted extract</sub> \u00d7 Dilution factor",
           "Dilution factor of the extract before the assay (table of tab 01. Plate Layout; 1 = no dilution)."
         )
       ),
@@ -646,16 +646,16 @@ sod_tab_ui <- function(example = FALSE) tabPanel(
         h3("Calculation of the specific activity:"),
         div(
           class = "formula",
-          HTML("SOD specific activity = Mean SOD activity<sub>pure extract</sub> / [Proteins]")
+          HTML("SOD specific activity = Mean SOD activity<sub>undiluted extract</sub> / [Proteins]")
         ),
         param_table(list(
           c("SOD specific activity", "U/mg protein", "Activity per mg of protein."),
-          c("Mean SOD activity<sub>pure extract</sub>", "U/mL", "Mean of the technical replicates (tab 04. Enzyme Activity)."),
-          c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
+          c("Mean SOD activity<sub>undiluted extract</sub>", "U/mL", "Mean of the technical replicates (tab 04. Enzyme Activity)."),
+          c("[Proteins]", "mg/mL", "Protein concentration of the undiluted extract.")
         )),
         p(
           "[Proteins] are matched to each sample by its SampleID. They must ",
-          "be those of the pure (undiluted) extract, as calculated by the ",
+          "be those of the undiluted extract, as calculated by the ",
           "Proteins module."
         )
       ),

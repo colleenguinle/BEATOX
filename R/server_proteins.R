@@ -476,7 +476,7 @@ proteins_server <- function(input, output, session, example = FALSE, log = NULL)
         "Intercept (b)",
         "R\u00b2",
         "Number of points in the regression",
-        "Mean Blank absorbance (plate of the curve)",
+        "Mean Blank absorbance (calibration plate)",
         "Calibration range"
       ),
       Value = c(

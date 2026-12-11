@@ -549,7 +549,7 @@ looh_server <- function(input, output, session, prot_tab_means, example = FALSE,
         "Intercept (b)",
         "R\u00b2",
         "Number of points in the regression (means)",
-        "Mean Blank \u0394Abs (plate of the curve)",
+        "Mean Blank \u0394Abs (calibration plate)",
         "Calibration range"
       ),
       Value = c(

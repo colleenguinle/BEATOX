@@ -549,7 +549,7 @@ enz_blank_correction_one <- function(
 #   DeltaAbs/min / (epsilon x l)          -> mM/min = µmol/mL/min in the well
 #   x V total / V sample                  -> µmol/min/mL of (diluted) extract
 #   x 1000                                -> nmol/min/mL of (diluted) extract
-#   x dilution factor                     -> nmol/min/mL of pure extract
+#   x dilution factor                     -> nmol/min/mL of undiluted extract
 # Specific activity = activity (nmol/min/mL) / [proteins] (mg/mL)
 #                   -> nmol/min/mg protein
 # The nmol are those of the product quantified (GS-DNB conjugate for the

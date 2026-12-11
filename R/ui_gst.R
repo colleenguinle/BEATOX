@@ -180,8 +180,8 @@ gst_tab_ui <- function(example = FALSE) {
           ),
 
           calc_step(
-            4, "Activity of the pure extract",
-            "GST activity<sub>pure extract</sub> = Activity<sub>diluted extract</sub> \u00d7 Dilution factor",
+            4, "Activity of the undiluted extract",
+            "GST activity<sub>undiluted extract</sub> = Activity<sub>diluted extract</sub> \u00d7 Dilution factor",
             "Dilution factor of the extract before the assay (table of tab 01. Plate Layout; 1 = no dilution)."
           ),
 
@@ -316,16 +316,16 @@ gst_tab_ui <- function(example = FALSE) {
           h3("Calculation of the specific activity:"),
           div(
             class = "formula",
-            HTML("GST specific activity = Mean GST activity<sub>pure extract</sub> / [Proteins]")
+            HTML("GST specific activity = Mean GST activity<sub>undiluted extract</sub> / [Proteins]")
           ),
           param_table(list(
             c("GST specific activity", "nmol GS-DNB/min/mg protein", "Activity per mg of protein."),
-            c("Mean GST activity<sub>pure extract</sub>", "nmol GS-DNB/min/mL", "Mean of the technical replicates (tab 03. Enzyme Activity)."),
-            c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
+            c("Mean GST activity<sub>undiluted extract</sub>", "nmol GS-DNB/min/mL", "Mean of the technical replicates (tab 03. Enzyme Activity)."),
+            c("[Proteins]", "mg/mL", "Protein concentration of the undiluted extract.")
           )),
           p(
             "[Proteins] are matched to each sample by its SampleID. They must ",
-            "be those of the pure (undiluted) extract, as calculated by the ",
+            "be those of the undiluted extract, as calculated by the ",
             "Proteins module."
           )
         ),

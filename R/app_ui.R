@@ -118,12 +118,17 @@ home_tab_ui <- function(example = FALSE) {
       "from biochemical assays commonly used in ecotoxicology (e.g., quantification ",
       "of proteins and lipid hydroperoxides, activities of catalase, superoxide ",
       "dismutase, glutathione S-transferase and acetylcholinesterase). Its aim is ",
-      "to make these analyses faster, traceable and reproducible."
+      "to make these analyses faster, more traceable and reproducible."
     ),
     p(
       "Each module can be used independently of the others. For example, the 'Univariate tests' ",
       "module can be used on its own. What matters is that the data table ",
       "follows the expected format when it is imported. "
+    ),
+    p(
+      "Although developed for ecotoxicology, BEATOX can be used in any field where ",
+      "these assays are measured, such as ecophysiology or stress ecology, and its ",
+      "statistical modules accept any data table."
     ),
     if (example) {
       example_intro_ui()
@@ -173,7 +178,7 @@ home_tab_ui <- function(example = FALSE) {
     check_details("Units of the results of each module", units_table_ui()),
     h3("Good practice"),
     p(
-      "Decide the parameters of the analysis (R\u00b2 thresholds of linear regressions, ",
+      "Decide on the parameters of the analysis (R\u00b2 thresholds of linear regressions, ",
       "calculation parameters) and the criteria for removing a measurement before looking ",
       "at the results, and apply them in the same way to all the samples. Every choice is ",
       "recorded in the Excel exports and in the R script of the analysis ('R code' module).",

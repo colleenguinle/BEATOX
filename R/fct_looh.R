@@ -101,8 +101,8 @@ looh_validate_plate <- function(
       out$notes <- c(
         out$notes,
         paste0(
-          "No Blank well on this plate: the mean Blank of the plate of its ",
-          "calibration curve will be used."
+          "No Blank well on this plate: the mean Blank of its calibration plate ",
+          "will be used."
         )
       )
     }
@@ -624,7 +624,7 @@ looh_calculate_tbh_one <- function(
   } else {
     mean_blank <- fit$mean_blank
     blank_source <- paste0(
-      "Blank wells of the plate of the calibration curve ",
+      "Blank wells of the calibration plate ",
       "(no Blank on this plate)"
     )
   }
@@ -848,7 +848,7 @@ looh_all_calibration_points <- function(cal_long) {
 looh_cal_params_table <- function(fits, curve_for = NULL) {
   rows <- c(
     "Slope (a)", "Intercept (b)", "R\u00b2", "Number of points in the regression",
-    "Mean Blank \u0394Abs (plate of the curve)",
+    "Mean Blank \u0394Abs (calibration plate)",
     "Calibration range - minimum", "Calibration range - maximum"
   )
   units <- c("a.u./\u00b5M", "a.u.", "", "wells", "a.u.", "\u00b5M of TBH (tubes)", "\u00b5M of TBH (tubes)")

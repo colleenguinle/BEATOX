@@ -78,8 +78,8 @@ prot_validate_plate <- function(
       out$concentrations <- cal$concentrations
     } else if (!any(is_blank)) {
       out$notes <- paste0(
-        "No Blank well on this plate: the mean Blank of the plate of its ",
-        "calibration curve will be used."
+        "No Blank well on this plate: the mean Blank of its calibration plate ",
+        "will be used."
       )
     }
     return(out)
@@ -543,7 +543,7 @@ prot_sample_ids <- function(plate_long) {
 }
 
 
-# [Proteins] (mg/mL of the pure extract) =
+# [Proteins] (mg/mL of the undiluted extract) =
 #   ((Abs sample - mean Abs Blank) - intercept) / slope x dilution factor
 # The dilution factor of each sample comes from the sample table of
 # tab 01. Plate Layout.
@@ -565,7 +565,7 @@ prot_calculate_protein_one <- function(
   } else {
     mean_blank <- fit$mean_blank
     blank_source <- paste0(
-      "Blank wells of the plate of the calibration curve ",
+      "Blank wells of the calibration plate ",
       "(no Blank on this plate)"
     )
   }
@@ -732,7 +732,7 @@ curve_title <- function(base, plate, n_curves) {
 prot_cal_params_table <- function(fits, curve_for = NULL) {
   rows <- c(
     "Slope (a)", "Intercept (b)", "R\u00b2", "Number of points in the regression",
-    "Mean Blank absorbance (plate of the curve)",
+    "Mean Blank absorbance (calibration plate)",
     "Calibration range - minimum", "Calibration range - maximum"
   )
   units <- c("a.u.\u00b7mL/mg", "a.u.", "", "wells", "a.u.", "mg/mL", "mg/mL")

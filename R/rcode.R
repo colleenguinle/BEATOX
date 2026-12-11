@@ -163,7 +163,7 @@ rcode_proteins <- function(s, example) {
       "  layouts = prot_layouts",
       "  sample_table = prot_sample_table",
       if (!is.null(s$curve_for)) {
-        paste0("  curve_for = ", rc_num(s$curve_for), "  # plate of the calibration curve used by each plate")
+        paste0("  curve_for = ", rc_num(s$curve_for), "  # calibration plate used by each plate")
       },
       paste0("  include_blank = ", rc_lgl(s$include_blank)),
       paste0("  removed_calibration_wells = ", rc_str(s$removed_calibration_wells)),
@@ -265,7 +265,7 @@ rcode_sod <- function(s, example, have_proteins) {
       "  layouts = sod_layouts",
       "  sample_table = sod_sample_table",
       if (!is.null(s$curve_for)) {
-        paste0("  curve_for = ", rc_num(s$curve_for), "  # plate of the calibration curve used by each plate")
+        paste0("  curve_for = ", rc_num(s$curve_for), "  # calibration plate used by each plate")
       },
       paste0("  window_start = ", rc_num(s$window_start)),
       paste0("  window_end = ", rc_num(s$window_end)),
@@ -299,7 +299,7 @@ rcode_looh <- function(s, example, have_proteins) {
       "  layouts = looh_layouts",
       "  sample_table = looh_sample_table",
       if (!is.null(s$curve_for)) {
-        paste0("  curve_for = ", rc_num(s$curve_for), "  # plate of the calibration curve used by each plate")
+        paste0("  curve_for = ", rc_num(s$curve_for), "  # calibration plate used by each plate")
       },
       paste0("  standard_volume = ", rc_num(s$standard_volume)),
       paste0("  include_blank = ", rc_lgl(s$include_blank)),
@@ -513,7 +513,7 @@ rcode_tab_ui <- function() {
           "Download the script, put it with your data files and set ", code("data_dir"),
           " at the top of the script to the folder that contains them."
         ),
-        tags$li("Run it in R or RStudio: the tables of results are those of the application.")
+        tags$li("Run it in R or RStudio: the result tables are identical to those of the application.")
       ),
       p(
         "Only the modules whose calculations have been completed are included. ",

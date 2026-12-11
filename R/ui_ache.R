@@ -181,8 +181,8 @@ ache_tab_ui <- function(example = FALSE) {
           ),
 
           calc_step(
-            4, "Activity of the pure extract",
-            "AChE activity<sub>pure extract</sub> = Activity<sub>diluted extract</sub> \u00d7 Dilution factor",
+            4, "Activity of the undiluted extract",
+            "AChE activity<sub>undiluted extract</sub> = Activity<sub>diluted extract</sub> \u00d7 Dilution factor",
             "Dilution factor of the extract before the assay (table of tab 01. Plate Layout; 1 = no dilution)."
           ),
 
@@ -321,16 +321,16 @@ ache_tab_ui <- function(example = FALSE) {
           h3("Calculation of the specific activity:"),
           div(
             class = "formula",
-            HTML("AChE specific activity = Mean AChE activity<sub>pure extract</sub> / [Proteins]")
+            HTML("AChE specific activity = Mean AChE activity<sub>undiluted extract</sub> / [Proteins]")
           ),
           param_table(list(
             c("AChE specific activity", "nmol ASCh/min/mg protein", "Activity per mg of protein."),
-            c("Mean AChE activity<sub>pure extract</sub>", "nmol ASCh/min/mL", "Mean of the technical replicates (tab 03. Enzyme Activity)."),
-            c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
+            c("Mean AChE activity<sub>undiluted extract</sub>", "nmol ASCh/min/mL", "Mean of the technical replicates (tab 03. Enzyme Activity)."),
+            c("[Proteins]", "mg/mL", "Protein concentration of the undiluted extract.")
           )),
           p(
             "[Proteins] are matched to each sample by its SampleID. They must ",
-            "be those of the pure (undiluted) extract, as calculated by the ",
+            "be those of the undiluted extract, as calculated by the ",
             "Proteins module."
           )
         ),

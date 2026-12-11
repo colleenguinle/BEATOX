@@ -237,7 +237,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
         calc_step(
           2, "Blank correction",
           "\u0394Abs<sub>corrected</sub> = \u0394Abs<sub>well</sub> \u2212 mean \u0394Abs<sub>Blank</sub>",
-          "Mean \u0394Abs of the Blank wells of the plate of the curve. The curve is ",
+          "Mean \u0394Abs of the Blank wells of the calibration plate. The curve is ",
           "expressed in blank-corrected \u0394Abs. The samples are corrected ",
           "with the Blank wells of their own plate (tab 04. TBH Equivalents), so they are read on the ",
           "same scale even if the two plates have slightly different blanks. ",
@@ -347,8 +347,8 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
           1, "\u0394Abs and blank correction",
           "\u0394Abs<sub>corrected</sub> = \u0394Abs<sub>sample</sub> \u2212 mean \u0394Abs<sub>Blank</sub>",
           "\u0394Abs = Abs after Fe(II) \u2212 Abs before Fe(II) of the sample well; mean ",
-          "\u0394Abs of the Blank wells of the plate (or of the plate of its ",
-          "calibration curve if the plate has no Blank well)."
+          "\u0394Abs of the Blank wells of the plate (or of its calibration plate ",
+          "if the plate has no Blank well)."
         ),
 
         calc_step(
@@ -460,7 +460,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
           extra = param_table(list(
             c("LOOH<sub>\u00b5mol</sub>", "\u00b5mol TBH/mg protein", "LOOH concentration per mg of protein."),
             c("LOOH<sub>TBH eq</sub>", "\u00b5M (\u00b5mol/L of extract)", "Mean LOOH concentration of the sample, expressed as TBH equivalents (tab 04. TBH Equivalents)."),
-            c("[Proteins]", "mg/mL (= g/L)", "Protein concentration of the pure extract.")
+            c("[Proteins]", "mg/mL (= g/L)", "Protein concentration of the undiluted extract.")
           ))
         ),
 
@@ -471,7 +471,7 @@ looh_tab_ui <- function(example = FALSE) tabPanel(
 
         p(
           "[Proteins] are matched to each sample by its SampleID. They must ",
-          "be those of the pure (undiluted) extract, as calculated by the ",
+          "be those of the undiluted extract, as calculated by the ",
           "Proteins module."
         )
       ),

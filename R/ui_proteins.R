@@ -178,7 +178,7 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
         calc_step(
           1, "Blank correction",
           "Abs<sub>corrected</sub> = Abs<sub>well</sub> \u2212 mean Abs<sub>Blank</sub>",
-          "The mean absorbance of the Blank wells of the plate of the curve is ",
+          "The mean absorbance of the Blank wells of the calibration plate is ",
           "subtracted from the absorbance of every well. With several plates of ",
           "standards, one curve is calculated per plate."
         ),
@@ -292,8 +292,8 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
         calc_step(
           1, "Blank correction",
           "Abs<sub>corrected</sub> = Abs<sub>sample</sub> \u2212 mean Abs<sub>Blank</sub>",
-          "Mean absorbance of the Blank wells of the plate (or of the plate of ",
-          "its calibration curve if the plate has no Blank well)."
+          "Mean absorbance of the Blank wells of the plate (or of its calibration ",
+          "plate if the plate has no Blank well)."
         ),
 
         calc_step(
@@ -309,7 +309,7 @@ proteins_tab_ui <- function(example = FALSE) tabPanel(
         ),
 
         calc_step(
-          3, "Protein concentration of the pure extract",
+          3, "Protein concentration of the undiluted extract",
           "[Proteins] = [Proteins]<sub>read</sub> \u00d7 Dilution factor",
           "Dilution factor of the extract before the assay (table of tab 01. Plate Layout; 1 = no dilution). 1 mg/mL = 1 g/L."
         ),

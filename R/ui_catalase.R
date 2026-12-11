@@ -213,9 +213,9 @@ cat_tab_ui <- function(example = FALSE) {
 
           calc_step(
             5, "Activity of the extract",
-            "CAT activity<sub>pure extract</sub> = CAT activity<sub>cuvette</sub> / V<sub>sample</sub> \u00d7 Dilution factor",
+            "CAT activity<sub>undiluted extract</sub> = CAT activity<sub>cuvette</sub> / V<sub>sample</sub> \u00d7 Dilution factor",
             extra = param_table(list(
-              c("CAT activity<sub>pure extract</sub>", CAT_ACTIVITY_UNIT, "Activity of the pure (undiluted) extract."),
+              c("CAT activity<sub>undiluted extract</sub>", CAT_ACTIVITY_UNIT, "Activity of the undiluted extract."),
               c("CAT activity<sub>cuvette</sub>", "U", "Activity in the cuvette (step 4)."),
               c("V<sub>sample</sub>", "mL", "Volume of extract in the cuvette (measurement table, tab 01. Data Import)."),
               c("Dilution factor", "-", "Dilution factor of the extract before the assay (tab 01. Data Import; 1 = no dilution).")
@@ -351,12 +351,12 @@ cat_tab_ui <- function(example = FALSE) {
           h3("Calculation of the specific activity:"),
           div(
             class = "formula",
-            HTML("CAT specific activity = Mean CAT activity<sub>pure extract</sub> / [Proteins]")
+            HTML("CAT specific activity = Mean CAT activity<sub>undiluted extract</sub> / [Proteins]")
           ),
           param_table(list(
             c("CAT specific activity", CAT_SPECIFIC_UNIT, "Activity per mg of protein."),
-            c("Mean CAT activity<sub>pure extract</sub>", CAT_ACTIVITY_UNIT, "Mean of the technical replicates (tab 02. Enzyme Activity)."),
-            c("[Proteins]", "mg/mL", "Protein concentration of the pure extract.")
+            c("Mean CAT activity<sub>undiluted extract</sub>", CAT_ACTIVITY_UNIT, "Mean of the technical replicates (tab 02. Enzyme Activity)."),
+            c("[Proteins]", "mg/mL", "Protein concentration of the undiluted extract.")
           )),
           p(
             "This is the protocol formula, CAT activity", tags$sub("cuvette"), " / (C", tags$sub("prot"),
@@ -364,7 +364,7 @@ cat_tab_ui <- function(example = FALSE) {
           ),
           p(
             "[Proteins] are matched to each sample by its SampleID. They must ",
-            "be those of the pure (undiluted) extract, as calculated by the ",
+            "be those of the undiluted extract, as calculated by the ",
             "Proteins module."
           )
         ),

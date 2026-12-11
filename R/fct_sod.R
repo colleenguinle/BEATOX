@@ -707,7 +707,7 @@ sod_plot_calibration <- function(fit, main = "SOD calibration curve") {
 #      ([SOD]50 = concentration of standard giving 50% inhibition
 #       = 1 U/mL by definition; V standard / V sample = 1 when the
 #       same volume of standard and of sample is deposited)
-#   4. SOD activity of the pure extract (U/mL)
+#   4. SOD activity of the undiluted extract (U/mL)
 #        = activity in the diluted extract x dilution factor
 #
 # Status of each well:
@@ -854,7 +854,7 @@ sod_create_mean_results <- function(replicate_results, include_outside = FALSE) 
 
 # Dilution linearity check: the same extract dosed at several
 # dilutions (SampleIDs Name_d16, Name_d32 ...) must give the same
-# activity of the pure extract. Returns one row per extract dosed
+# activity of the undiluted extract. Returns one row per extract dosed
 # at more than one dilution.
 sod_dilution_check <- function(mean_results, tolerance = SOD_DILUTION_TOLERANCE) {
   df <- mean_results |>

@@ -234,7 +234,7 @@ example_intro_ui <- function() {
     h4("Abnormal values included on purpose"),
     p("A few abnormal values were included, to show how they are handled:"),
     tags$ul(
-      tags$li(strong("Proteins: "), "a well with a double deposit of extract, above the calibration range (excluded from the mean by default)."),
+      tags$li(strong("Proteins: "), "a well loaded twice with extract, above the calibration range (excluded from the mean by default)."),
       tags$li(strong("AChE: "), "a well with an air bubble (erratic kinetics), flagged by the R\u00b2 threshold, to be removed in the regression table."),
       tags$li(strong("GST: "), "a well in which the extract was not dispensed (slope close to the Blank wells): visible in the technical replicate results, to be removed."),
       tags$li(strong("LOOH: "), "an extract (T5-I3) with an abnormally high value, flagged as a potential outlier in the Statistical models module.")
