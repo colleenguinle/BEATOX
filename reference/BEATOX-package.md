@@ -1,4 +1,4 @@
-# BEATOX: Biochemical Endpoint Analysis Toolkit for Ecotoxicology
+# BEATOX: Biochemical Endpoint Analysis toolkit for Ecotoxicology
 
 BEATOX simplifies and automates the analysis of data from biochemical
 assays commonly used in ecotoxicology (quantification of proteins and

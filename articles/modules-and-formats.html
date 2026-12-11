@@ -175,9 +175,9 @@ multi-sheet Excel workbook records every intermediate table and all
 analysis parameters.</p>
 <p>The Univariate tests module follows the conventional approach
 (assumption tests, global test and pairwise comparisons): the test is
-chosen from the normality of the residuals and the homogeneity of the
-variances, and potential outliers are listed (Tukey’s rule) but never
-removed automatically.</p>
+chosen based on the normality of the residuals and the homogeneity of
+the variances, and potential outliers are listed (Tukey’s rule) but
+never removed automatically.</p>
 <p>The Statistical models module compares experimental groups for each
 variable with a pre-specified strategy that follows the current
 recommendations for ecotoxicity data (Daniels et al., 2026; Moe et al.,
@@ -236,9 +236,10 @@ analysis.</p>
 <h2 id="installation-on-a-computer-without-internet-access">Installation on a computer without internet access<a class="anchor" aria-label="anchor" href="#installation-on-a-computer-without-internet-access"></a>
 </h2>
 <p>To use BEATOX on a computer without internet access, build the
-package once on a connected computer (<code>R CMD build BEATOX</code>,
-or download the release <code>.tar.gz</code>), copy it with the binaries
-of its dependencies, and install it with
+package once on a connected computer (<code>devtools::build()</code> in
+the BEATOX project, or <code>R CMD build BEATOX</code>), copy the file
+obtained (<code>BEATOX_1.0.0.tar.gz</code>) with the binaries of its
+dependencies, and install it with
 <code>install.packages("BEATOX_1.0.0.tar.gz", repos = NULL)</code>.</p>
 </div>
 <div class="section level2">
@@ -338,7 +339,7 @@ are both accepted.</p>
 <thead><tr class="header">
 <th>Module</th>
 <th>Result per volume of extract</th>
-<th>Result normalized to the proteins</th>
+<th>Result normalized to protein content</th>
 </tr></thead>
 <tbody>
 <tr class="odd">

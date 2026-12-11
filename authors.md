@@ -11,12 +11,12 @@
 Source:
 [`inst/CITATION`](https://github.com/colleenguinle/BEATOX/blob/main/inst/CITATION)
 
-Guinle C (2026). BEATOX: Biochemical Endpoint Analysis Toolkit for
+Guinle C (2026). BEATOX: Biochemical Endpoint Analysis toolkit for
 Ecotoxicology. R package version 1.0.0.
 https://github.com/colleenguinle/BEATOX
 
     @Manual{,
-      title = {{BEATOX}: Biochemical Endpoint Analysis Toolkit for Ecotoxicology},
+      title = {{BEATOX}: Biochemical Endpoint Analysis toolkit for Ecotoxicology},
       author = {Colleen Guinle},
       year = {2026},
       note = {R package version 1.0.0},

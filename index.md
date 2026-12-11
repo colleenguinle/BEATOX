@@ -1,6 +1,6 @@
 # BEATOX
 
-**BEATOX** (Biochemical Endpoint Analysis Toolkit for ecoTOXicology) is
+**BEATOX** (Biochemical Endpoint Analysis toolkit for ecoTOXicology) is
 an R package and Shiny application for the analysis of biochemical
 assays commonly used in ecotoxicology, from the raw exports of
 microplate readers and spectrophotometers to the statistical comparison

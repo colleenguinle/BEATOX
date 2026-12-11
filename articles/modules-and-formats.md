@@ -41,9 +41,9 @@ analysis parameters.
 
 The Univariate tests module follows the conventional approach
 (assumption tests, global test and pairwise comparisons): the test is
-chosen from the normality of the residuals and the homogeneity of the
-variances, and potential outliers are listed (Tukey’s rule) but never
-removed automatically.
+chosen based on the normality of the residuals and the homogeneity of
+the variances, and potential outliers are listed (Tukey’s rule) but
+never removed automatically.
 
 The Statistical models module compares experimental groups for each
 variable with a pre-specified strategy that follows the current
@@ -110,9 +110,10 @@ analysis.
 ## Installation on a computer without internet access
 
 To use BEATOX on a computer without internet access, build the package
-once on a connected computer (`R CMD build BEATOX`, or download the
-release `.tar.gz`), copy it with the binaries of its dependencies, and
-install it with `install.packages("BEATOX_1.0.0.tar.gz", repos = NULL)`.
+once on a connected computer (`devtools::build()` in the BEATOX project,
+or `R CMD build BEATOX`), copy the file obtained (`BEATOX_1.0.0.tar.gz`)
+with the binaries of its dependencies, and install it with
+`install.packages("BEATOX_1.0.0.tar.gz", repos = NULL)`.
 
 ## Example data
 
@@ -199,7 +200,7 @@ can be in any order; decimal commas and points are both accepted.
 
 ## Units of the results
 
-| Module | Result per volume of extract | Result normalized to the proteins |
+| Module | Result per volume of extract | Result normalized to protein content |
 |----|----|----|
 | Proteins | Protein concentration (mg/mL) | – |
 | CAT activity | CAT activity (U/mL); 1 U = 1 µmol H₂O₂ decomposed/min | CAT specific activity (U/mg protein) |

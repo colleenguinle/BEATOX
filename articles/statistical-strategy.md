@@ -61,7 +61,7 @@ transformed. Effects are then expressed as % change relative to the
 reference condition. The Gaussian model is the documented alternative,
 used only when the Gamma model clearly does not fit.
 
-The distribution is chosen from (randomized) quantile residuals (Dunn
+The distribution is chosen using (randomized) quantile residuals (Dunn
 and Smyth, 1996) computed within the full model, without showing any
 treatment p-value (tab 02). The distribution of the pooled raw values is
 not checked, because a treatment effect alone would widen it.
@@ -135,7 +135,7 @@ or 3 tanks of 3 individuals) and, with tanks, at least 2 individuals per
 tank. The module warns when the variability is estimated from fewer than
 4 degrees of freedom.
 
-## 10. Responses normalized to the proteins
+## 10. Responses normalized to protein content
 
 Specific activities and concentrations per mg of protein are analyzed as
 such. With a Gamma model and a log link, this is equivalent to a model

@@ -54,4 +54,4 @@
 
 - [`BEATOX`](https://colleenguinle.github.io/BEATOX/reference/BEATOX-package.md)
   [`BEATOX-package`](https://colleenguinle.github.io/BEATOX/reference/BEATOX-package.md)
-  : BEATOX: Biochemical Endpoint Analysis Toolkit for Ecotoxicology
+  : BEATOX: Biochemical Endpoint Analysis toolkit for Ecotoxicology

@@ -138,10 +138,11 @@ link describes this directly; it is the default, and the data are never
 transformed. Effects are then expressed as % change relative to the
 reference condition. The Gaussian model is the documented alternative,
 used only when the Gamma model clearly does not fit.</p>
-<p>The distribution is chosen from (randomized) quantile residuals (Dunn
-and Smyth, 1996) computed within the full model, without showing any
-treatment p-value (tab 02). The distribution of the pooled raw values is
-not checked, because a treatment effect alone would widen it.</p>
+<p>The distribution is chosen using (randomized) quantile residuals
+(Dunn and Smyth, 1996) computed within the full model, without showing
+any treatment p-value (tab 02). The distribution of the pooled raw
+values is not checked, because a treatment effect alone would widen
+it.</p>
 </div>
 <div class="section level2">
 <h2 id="model-checking">4. Model checking<a class="anchor" aria-label="anchor" href="#model-checking"></a>
@@ -227,7 +228,7 @@ tank. The module warns when the variability is estimated from fewer than
 4 degrees of freedom.</p>
 </div>
 <div class="section level2">
-<h2 id="responses-normalized-to-the-proteins">10. Responses normalized to the proteins<a class="anchor" aria-label="anchor" href="#responses-normalized-to-the-proteins"></a>
+<h2 id="responses-normalized-to-protein-content">10. Responses normalized to protein content<a class="anchor" aria-label="anchor" href="#responses-normalized-to-protein-content"></a>
 </h2>
 <p>Specific activities and concentrations per mg of protein are analyzed
 as such. With a Gamma model and a log link, this is equivalent to a
