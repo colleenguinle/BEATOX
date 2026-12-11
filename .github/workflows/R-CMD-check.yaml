@@ -1,8 +1,8 @@
-# R CMD check on Windows, macOS and Linux at every push and pull request
+# R CMD check on Windows and Linux at every push and pull request
 # (workflow of r-lib/actions, https://github.com/r-lib/actions).
-# While the repository is private, macOS is skipped automatically (its
-# minutes count 10 times on a free account); it runs as soon as the
-# repository is public. Nothing to change when the visibility changes.
+# macOS is not included: the GitHub macOS runners were repeatedly
+# unavailable (capacity limits), which made the check fail without any
+# problem in the package.
 on:
   push:
     branches: [main, master]
@@ -19,7 +19,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config: ${{ fromJSON(github.event.repository.private && '[{"os":"windows-latest","r":"release"},{"os":"ubuntu-latest","r":"release"},{"os":"ubuntu-latest","r":"oldrel-1"}]' || '[{"os":"windows-latest","r":"release"},{"os":"macos-latest","r":"release"},{"os":"ubuntu-latest","r":"release"},{"os":"ubuntu-latest","r":"oldrel-1"}]') }}
+        config:
+          - {os: windows-latest, r: 'release'}
+          - {os: ubuntu-latest,  r: 'release'}
+          - {os: ubuntu-latest,  r: 'oldrel-1'}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
