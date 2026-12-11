@@ -32,6 +32,10 @@ The modules are independent: the statistical modules can be used on
 their own with any data table (one row per individual, one column per
 variable).
 
+Although developed for ecotoxicology, BEATOX can be used in any field
+where these assays are measured, such as ecophysiology or stress
+ecology, and its statistical modules accept any data table.
+
 ## Installation
 
 BEATOX requires R (≥ 4.1); RStudio is recommended. Install BEATOX once
