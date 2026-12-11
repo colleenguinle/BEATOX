@@ -24,7 +24,7 @@ No programming is needed beyond installing the package.
 * **Offline**: the application runs locally, and the data never leave the
   computer.
 
-![Workflow of BEATOX: input data, data processing, output data, then data handling and statistical analyses.](man/figures/README-workflow.png)
+![Workflow of BEATOX: input data, data processing, output data, then data visualization and statistical analyses.](man/figures/README-workflow.png)
 
 The modules are independent: the statistical modules can be used on their own
 with any data table (one row per individual, one column per variable).
