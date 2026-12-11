@@ -9,7 +9,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/colleenguinle/BEATOX/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/colleenguinle/BEATOX/blob/v1.0.0/inst/CITATION)
 
 Guinle C (2026). BEATOX: Biochemical Endpoint Analysis toolkit for
 Ecotoxicology. R package version 1.0.0.
