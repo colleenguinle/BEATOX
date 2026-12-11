@@ -183,6 +183,12 @@ page gives a script that reproduces the analysis in R.
 
 ## Citation
 
+Guinle C (2026). BEATOX: Biochemical Endpoint Analysis toolkit for
+Ecotoxicology. R package version 1.0.0.
+<https://doi.org/10.5281/zenodo.25087578>
+
+In R:
+
 ``` r
 
 citation("BEATOX")
