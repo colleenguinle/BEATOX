@@ -22,11 +22,11 @@ package.
   the computer.
 
 ![Workflow of BEATOX: input data, data processing, output data, then
-data handling and statistical
+data visualization and statistical
 analyses.](reference/figures/README-workflow.png)
 
 Workflow of BEATOX: input data, data processing, output data, then data
-handling and statistical analyses.
+visualization and statistical analyses.
 
 The modules are independent: the statistical modules can be used on
 their own with any data table (one row per individual, one column per
